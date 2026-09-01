@@ -1,0 +1,27 @@
+topic_id,name,class,group
+T10247,Perovskite Materials and Applications,clean,materials
+T10624,Silicon and Solar Cell Technologies,clean,materials
+T10468,Photovoltaic System Optimization Techniques,clean,systems
+T10905,Solar Thermal and Photovoltaic Systems,clean,other_clean
+T11276,Solar Radiation and Photovoltaics,clean,systems
+T10680,Wind Energy Research and Development,clean,other_clean
+T10740,Wind Turbine Control Systems,clean,systems
+T10018,Advancements in Battery Materials,clean,materials
+T10281,Advanced Battery Materials and Technologies,clean,materials
+T10663,Advanced Battery Technologies Research,clean,materials
+T11690,Advanced battery technologies research,clean,materials
+T10030,Electrocatalysts for Energy Conversion,clean,materials
+T10223,Microgrid Control and Optimization,clean,systems
+T10603,Smart Grid Energy Management,clean,systems
+T11185,Integrated Energy Systems Optimization,clean,systems
+T10454,Optimal Power Flow Distribution,clean,systems
+T14444,Power Systems and Renewable Energy,clean,systems
+T11007,Hybrid Renewable Energy Systems,clean,systems
+T14481,Renewable Energy and Sustainability,clean,other_clean
+T11225,Geothermal Energy Systems and Applications,clean,other_clean
+T10768,Electric Vehicles and Infrastructure,clean,other_clean
+T10892,Drilling and Well Engineering,fossil,fossil
+T10491,Enhanced Oil Recovery Techniques,fossil,fossil
+T10635,Hydraulic Fracturing and Reservoir Analysis,fossil,fossil
+T10117,Advanced Combustion Engine Technologies,fossil,fossil
+T13094,Mining and Gasification Technologies,fossil,fossil

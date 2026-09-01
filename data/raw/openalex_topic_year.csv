@@ -1,0 +1,755 @@
+topic_id,topic_name,group,year,n_all,n_ai
+T10247,Perovskite Materials and Applications,materials,1996,90,0
+T10247,Perovskite Materials and Applications,materials,1997,77,0
+T10247,Perovskite Materials and Applications,materials,1998,80,0
+T10247,Perovskite Materials and Applications,materials,1999,85,0
+T10247,Perovskite Materials and Applications,materials,2000,69,0
+T10247,Perovskite Materials and Applications,materials,2001,92,0
+T10247,Perovskite Materials and Applications,materials,2002,98,0
+T10247,Perovskite Materials and Applications,materials,2003,111,0
+T10247,Perovskite Materials and Applications,materials,2004,125,0
+T10247,Perovskite Materials and Applications,materials,2005,139,1
+T10247,Perovskite Materials and Applications,materials,2006,128,1
+T10247,Perovskite Materials and Applications,materials,2007,123,0
+T10247,Perovskite Materials and Applications,materials,2008,133,0
+T10247,Perovskite Materials and Applications,materials,2009,172,0
+T10247,Perovskite Materials and Applications,materials,2010,155,0
+T10247,Perovskite Materials and Applications,materials,2011,198,0
+T10247,Perovskite Materials and Applications,materials,2012,228,0
+T10247,Perovskite Materials and Applications,materials,2013,331,0
+T10247,Perovskite Materials and Applications,materials,2014,1079,0
+T10247,Perovskite Materials and Applications,materials,2015,2238,0
+T10247,Perovskite Materials and Applications,materials,2016,3782,2
+T10247,Perovskite Materials and Applications,materials,2017,5038,1
+T10247,Perovskite Materials and Applications,materials,2018,6569,20
+T10247,Perovskite Materials and Applications,materials,2019,8006,35
+T10247,Perovskite Materials and Applications,materials,2020,8656,67
+T10247,Perovskite Materials and Applications,materials,2021,9868,86
+T10247,Perovskite Materials and Applications,materials,2022,10649,134
+T10247,Perovskite Materials and Applications,materials,2023,11666,192
+T10247,Perovskite Materials and Applications,materials,2024,13511,244
+T10624,Silicon and Solar Cell Technologies,materials,1996,1401,0
+T10624,Silicon and Solar Cell Technologies,materials,1997,1298,3
+T10624,Silicon and Solar Cell Technologies,materials,1998,1173,0
+T10624,Silicon and Solar Cell Technologies,materials,1999,1195,0
+T10624,Silicon and Solar Cell Technologies,materials,2000,1138,1
+T10624,Silicon and Solar Cell Technologies,materials,2001,1298,1
+T10624,Silicon and Solar Cell Technologies,materials,2002,2113,1
+T10624,Silicon and Solar Cell Technologies,materials,2003,1836,0
+T10624,Silicon and Solar Cell Technologies,materials,2004,1244,2
+T10624,Silicon and Solar Cell Technologies,materials,2005,1701,0
+T10624,Silicon and Solar Cell Technologies,materials,2006,1585,2
+T10624,Silicon and Solar Cell Technologies,materials,2007,1377,1
+T10624,Silicon and Solar Cell Technologies,materials,2008,1758,1
+T10624,Silicon and Solar Cell Technologies,materials,2009,1797,5
+T10624,Silicon and Solar Cell Technologies,materials,2010,2082,2
+T10624,Silicon and Solar Cell Technologies,materials,2011,2284,3
+T10624,Silicon and Solar Cell Technologies,materials,2012,2426,2
+T10624,Silicon and Solar Cell Technologies,materials,2013,2461,0
+T10624,Silicon and Solar Cell Technologies,materials,2014,2491,1
+T10624,Silicon and Solar Cell Technologies,materials,2015,2225,3
+T10624,Silicon and Solar Cell Technologies,materials,2016,2283,2
+T10624,Silicon and Solar Cell Technologies,materials,2017,2097,1
+T10624,Silicon and Solar Cell Technologies,materials,2018,2057,3
+T10624,Silicon and Solar Cell Technologies,materials,2019,1786,9
+T10624,Silicon and Solar Cell Technologies,materials,2020,1677,10
+T10624,Silicon and Solar Cell Technologies,materials,2021,1383,12
+T10624,Silicon and Solar Cell Technologies,materials,2022,1283,17
+T10624,Silicon and Solar Cell Technologies,materials,2023,1364,19
+T10624,Silicon and Solar Cell Technologies,materials,2024,1420,29
+T10468,Photovoltaic System Optimization Techniques,systems,1996,134,0
+T10468,Photovoltaic System Optimization Techniques,systems,1997,115,1
+T10468,Photovoltaic System Optimization Techniques,systems,1998,92,3
+T10468,Photovoltaic System Optimization Techniques,systems,1999,131,3
+T10468,Photovoltaic System Optimization Techniques,systems,2000,136,2
+T10468,Photovoltaic System Optimization Techniques,systems,2001,114,0
+T10468,Photovoltaic System Optimization Techniques,systems,2002,400,13
+T10468,Photovoltaic System Optimization Techniques,systems,2003,380,6
+T10468,Photovoltaic System Optimization Techniques,systems,2004,299,9
+T10468,Photovoltaic System Optimization Techniques,systems,2005,348,9
+T10468,Photovoltaic System Optimization Techniques,systems,2006,432,10
+T10468,Photovoltaic System Optimization Techniques,systems,2007,361,8
+T10468,Photovoltaic System Optimization Techniques,systems,2008,665,12
+T10468,Photovoltaic System Optimization Techniques,systems,2009,822,22
+T10468,Photovoltaic System Optimization Techniques,systems,2010,1176,40
+T10468,Photovoltaic System Optimization Techniques,systems,2011,1500,39
+T10468,Photovoltaic System Optimization Techniques,systems,2012,2018,55
+T10468,Photovoltaic System Optimization Techniques,systems,2013,2441,68
+T10468,Photovoltaic System Optimization Techniques,systems,2014,2921,114
+T10468,Photovoltaic System Optimization Techniques,systems,2015,2947,87
+T10468,Photovoltaic System Optimization Techniques,systems,2016,3247,118
+T10468,Photovoltaic System Optimization Techniques,systems,2017,3539,139
+T10468,Photovoltaic System Optimization Techniques,systems,2018,3811,173
+T10468,Photovoltaic System Optimization Techniques,systems,2019,3943,262
+T10468,Photovoltaic System Optimization Techniques,systems,2020,4213,337
+T10468,Photovoltaic System Optimization Techniques,systems,2021,4338,433
+T10468,Photovoltaic System Optimization Techniques,systems,2022,4155,499
+T10468,Photovoltaic System Optimization Techniques,systems,2023,4357,604
+T10468,Photovoltaic System Optimization Techniques,systems,2024,3984,634
+T10905,Solar Thermal and Photovoltaic Systems,other_clean,1996,256,0
+T10905,Solar Thermal and Photovoltaic Systems,other_clean,1997,241,1
+T10905,Solar Thermal and Photovoltaic Systems,other_clean,1998,242,2
+T10905,Solar Thermal and Photovoltaic Systems,other_clean,1999,273,1
+T10905,Solar Thermal and Photovoltaic Systems,other_clean,2000,326,5
+T10905,Solar Thermal and Photovoltaic Systems,other_clean,2001,257,1
+T10905,Solar Thermal and Photovoltaic Systems,other_clean,2002,357,0
+T10905,Solar Thermal and Photovoltaic Systems,other_clean,2003,382,3
+T10905,Solar Thermal and Photovoltaic Systems,other_clean,2004,498,6
+T10905,Solar Thermal and Photovoltaic Systems,other_clean,2005,466,4
+T10905,Solar Thermal and Photovoltaic Systems,other_clean,2006,510,2
+T10905,Solar Thermal and Photovoltaic Systems,other_clean,2007,586,2
+T10905,Solar Thermal and Photovoltaic Systems,other_clean,2008,778,3
+T10905,Solar Thermal and Photovoltaic Systems,other_clean,2009,718,4
+T10905,Solar Thermal and Photovoltaic Systems,other_clean,2010,1121,5
+T10905,Solar Thermal and Photovoltaic Systems,other_clean,2011,1387,3
+T10905,Solar Thermal and Photovoltaic Systems,other_clean,2012,1549,6
+T10905,Solar Thermal and Photovoltaic Systems,other_clean,2013,1755,8
+T10905,Solar Thermal and Photovoltaic Systems,other_clean,2014,2108,9
+T10905,Solar Thermal and Photovoltaic Systems,other_clean,2015,2072,10
+T10905,Solar Thermal and Photovoltaic Systems,other_clean,2016,2342,11
+T10905,Solar Thermal and Photovoltaic Systems,other_clean,2017,2495,13
+T10905,Solar Thermal and Photovoltaic Systems,other_clean,2018,2668,15
+T10905,Solar Thermal and Photovoltaic Systems,other_clean,2019,2704,32
+T10905,Solar Thermal and Photovoltaic Systems,other_clean,2020,2871,34
+T10905,Solar Thermal and Photovoltaic Systems,other_clean,2021,2865,54
+T10905,Solar Thermal and Photovoltaic Systems,other_clean,2022,2736,57
+T10905,Solar Thermal and Photovoltaic Systems,other_clean,2023,3194,86
+T10905,Solar Thermal and Photovoltaic Systems,other_clean,2024,3198,86
+T11276,Solar Radiation and Photovoltaics,systems,1996,255,2
+T11276,Solar Radiation and Photovoltaics,systems,1997,228,2
+T11276,Solar Radiation and Photovoltaics,systems,1998,232,5
+T11276,Solar Radiation and Photovoltaics,systems,1999,217,8
+T11276,Solar Radiation and Photovoltaics,systems,2000,313,3
+T11276,Solar Radiation and Photovoltaics,systems,2001,282,5
+T11276,Solar Radiation and Photovoltaics,systems,2002,377,8
+T11276,Solar Radiation and Photovoltaics,systems,2003,410,8
+T11276,Solar Radiation and Photovoltaics,systems,2004,436,19
+T11276,Solar Radiation and Photovoltaics,systems,2005,421,17
+T11276,Solar Radiation and Photovoltaics,systems,2006,429,17
+T11276,Solar Radiation and Photovoltaics,systems,2007,430,20
+T11276,Solar Radiation and Photovoltaics,systems,2008,598,36
+T11276,Solar Radiation and Photovoltaics,systems,2009,617,30
+T11276,Solar Radiation and Photovoltaics,systems,2010,905,45
+T11276,Solar Radiation and Photovoltaics,systems,2011,929,67
+T11276,Solar Radiation and Photovoltaics,systems,2012,1194,94
+T11276,Solar Radiation and Photovoltaics,systems,2013,1352,84
+T11276,Solar Radiation and Photovoltaics,systems,2014,1571,123
+T11276,Solar Radiation and Photovoltaics,systems,2015,1592,157
+T11276,Solar Radiation and Photovoltaics,systems,2016,1742,201
+T11276,Solar Radiation and Photovoltaics,systems,2017,1922,220
+T11276,Solar Radiation and Photovoltaics,systems,2018,2094,303
+T11276,Solar Radiation and Photovoltaics,systems,2019,2232,413
+T11276,Solar Radiation and Photovoltaics,systems,2020,2331,545
+T11276,Solar Radiation and Photovoltaics,systems,2021,2454,687
+T11276,Solar Radiation and Photovoltaics,systems,2022,2509,765
+T11276,Solar Radiation and Photovoltaics,systems,2023,3021,976
+T11276,Solar Radiation and Photovoltaics,systems,2024,3076,1165
+T10680,Wind Energy Research and Development,other_clean,1996,161,1
+T10680,Wind Energy Research and Development,other_clean,1997,127,1
+T10680,Wind Energy Research and Development,other_clean,1998,142,0
+T10680,Wind Energy Research and Development,other_clean,1999,157,0
+T10680,Wind Energy Research and Development,other_clean,2000,235,2
+T10680,Wind Energy Research and Development,other_clean,2001,253,1
+T10680,Wind Energy Research and Development,other_clean,2002,262,1
+T10680,Wind Energy Research and Development,other_clean,2003,319,2
+T10680,Wind Energy Research and Development,other_clean,2004,331,3
+T10680,Wind Energy Research and Development,other_clean,2005,390,5
+T10680,Wind Energy Research and Development,other_clean,2006,465,1
+T10680,Wind Energy Research and Development,other_clean,2007,626,0
+T10680,Wind Energy Research and Development,other_clean,2008,675,1
+T10680,Wind Energy Research and Development,other_clean,2009,974,6
+T10680,Wind Energy Research and Development,other_clean,2010,1192,5
+T10680,Wind Energy Research and Development,other_clean,2011,1579,10
+T10680,Wind Energy Research and Development,other_clean,2012,1842,16
+T10680,Wind Energy Research and Development,other_clean,2013,2027,11
+T10680,Wind Energy Research and Development,other_clean,2014,2259,17
+T10680,Wind Energy Research and Development,other_clean,2015,2265,14
+T10680,Wind Energy Research and Development,other_clean,2016,2454,14
+T10680,Wind Energy Research and Development,other_clean,2017,2380,27
+T10680,Wind Energy Research and Development,other_clean,2018,2498,23
+T10680,Wind Energy Research and Development,other_clean,2019,2730,38
+T10680,Wind Energy Research and Development,other_clean,2020,2923,70
+T10680,Wind Energy Research and Development,other_clean,2021,3090,105
+T10680,Wind Energy Research and Development,other_clean,2022,3153,132
+T10680,Wind Energy Research and Development,other_clean,2023,3286,136
+T10680,Wind Energy Research and Development,other_clean,2024,2861,160
+T10740,Wind Turbine Control Systems,systems,1996,40,0
+T10740,Wind Turbine Control Systems,systems,1997,35,1
+T10740,Wind Turbine Control Systems,systems,1998,33,0
+T10740,Wind Turbine Control Systems,systems,1999,39,3
+T10740,Wind Turbine Control Systems,systems,2000,49,2
+T10740,Wind Turbine Control Systems,systems,2001,50,0
+T10740,Wind Turbine Control Systems,systems,2002,173,3
+T10740,Wind Turbine Control Systems,systems,2003,147,1
+T10740,Wind Turbine Control Systems,systems,2004,248,6
+T10740,Wind Turbine Control Systems,systems,2005,288,5
+T10740,Wind Turbine Control Systems,systems,2006,424,6
+T10740,Wind Turbine Control Systems,systems,2007,478,2
+T10740,Wind Turbine Control Systems,systems,2008,681,9
+T10740,Wind Turbine Control Systems,systems,2009,894,18
+T10740,Wind Turbine Control Systems,systems,2010,1033,23
+T10740,Wind Turbine Control Systems,systems,2011,1257,35
+T10740,Wind Turbine Control Systems,systems,2012,1477,28
+T10740,Wind Turbine Control Systems,systems,2013,1444,36
+T10740,Wind Turbine Control Systems,systems,2014,1611,54
+T10740,Wind Turbine Control Systems,systems,2015,1518,44
+T10740,Wind Turbine Control Systems,systems,2016,1488,43
+T10740,Wind Turbine Control Systems,systems,2017,1555,47
+T10740,Wind Turbine Control Systems,systems,2018,1579,54
+T10740,Wind Turbine Control Systems,systems,2019,1548,75
+T10740,Wind Turbine Control Systems,systems,2020,1470,65
+T10740,Wind Turbine Control Systems,systems,2021,1450,75
+T10740,Wind Turbine Control Systems,systems,2022,1267,106
+T10740,Wind Turbine Control Systems,systems,2023,1349,98
+T10740,Wind Turbine Control Systems,systems,2024,979,94
+T10018,Advancements in Battery Materials,materials,1996,356,0
+T10018,Advancements in Battery Materials,materials,1997,480,0
+T10018,Advancements in Battery Materials,materials,1998,548,0
+T10018,Advancements in Battery Materials,materials,1999,703,0
+T10018,Advancements in Battery Materials,materials,2000,708,0
+T10018,Advancements in Battery Materials,materials,2001,890,0
+T10018,Advancements in Battery Materials,materials,2002,1185,0
+T10018,Advancements in Battery Materials,materials,2003,1322,0
+T10018,Advancements in Battery Materials,materials,2004,1350,0
+T10018,Advancements in Battery Materials,materials,2005,1587,0
+T10018,Advancements in Battery Materials,materials,2006,2180,0
+T10018,Advancements in Battery Materials,materials,2007,2150,0
+T10018,Advancements in Battery Materials,materials,2008,2195,1
+T10018,Advancements in Battery Materials,materials,2009,2359,0
+T10018,Advancements in Battery Materials,materials,2010,3308,0
+T10018,Advancements in Battery Materials,materials,2011,3866,1
+T10018,Advancements in Battery Materials,materials,2012,5018,0
+T10018,Advancements in Battery Materials,materials,2013,6379,1
+T10018,Advancements in Battery Materials,materials,2014,7914,1
+T10018,Advancements in Battery Materials,materials,2015,7932,1
+T10018,Advancements in Battery Materials,materials,2016,9068,1
+T10018,Advancements in Battery Materials,materials,2017,8673,1
+T10018,Advancements in Battery Materials,materials,2018,9527,10
+T10018,Advancements in Battery Materials,materials,2019,10658,10
+T10018,Advancements in Battery Materials,materials,2020,11824,18
+T10018,Advancements in Battery Materials,materials,2021,11019,38
+T10018,Advancements in Battery Materials,materials,2022,12414,49
+T10018,Advancements in Battery Materials,materials,2023,12835,71
+T10018,Advancements in Battery Materials,materials,2024,15348,121
+T10281,Advanced Battery Materials and Technologies,materials,1996,272,0
+T10281,Advanced Battery Materials and Technologies,materials,1997,264,0
+T10281,Advanced Battery Materials and Technologies,materials,1998,318,1
+T10281,Advanced Battery Materials and Technologies,materials,1999,314,0
+T10281,Advanced Battery Materials and Technologies,materials,2000,363,0
+T10281,Advanced Battery Materials and Technologies,materials,2001,357,1
+T10281,Advanced Battery Materials and Technologies,materials,2002,490,0
+T10281,Advanced Battery Materials and Technologies,materials,2003,454,0
+T10281,Advanced Battery Materials and Technologies,materials,2004,497,0
+T10281,Advanced Battery Materials and Technologies,materials,2005,509,0
+T10281,Advanced Battery Materials and Technologies,materials,2006,558,0
+T10281,Advanced Battery Materials and Technologies,materials,2007,456,0
+T10281,Advanced Battery Materials and Technologies,materials,2008,489,0
+T10281,Advanced Battery Materials and Technologies,materials,2009,535,0
+T10281,Advanced Battery Materials and Technologies,materials,2010,643,0
+T10281,Advanced Battery Materials and Technologies,materials,2011,766,1
+T10281,Advanced Battery Materials and Technologies,materials,2012,1029,1
+T10281,Advanced Battery Materials and Technologies,materials,2013,1289,0
+T10281,Advanced Battery Materials and Technologies,materials,2014,1746,0
+T10281,Advanced Battery Materials and Technologies,materials,2015,1860,0
+T10281,Advanced Battery Materials and Technologies,materials,2016,2520,0
+T10281,Advanced Battery Materials and Technologies,materials,2017,2552,2
+T10281,Advanced Battery Materials and Technologies,materials,2018,3050,4
+T10281,Advanced Battery Materials and Technologies,materials,2019,3766,9
+T10281,Advanced Battery Materials and Technologies,materials,2020,4408,17
+T10281,Advanced Battery Materials and Technologies,materials,2021,4757,14
+T10281,Advanced Battery Materials and Technologies,materials,2022,5590,41
+T10281,Advanced Battery Materials and Technologies,materials,2023,5957,63
+T10281,Advanced Battery Materials and Technologies,materials,2024,6808,65
+T10663,Advanced Battery Technologies Research,materials,1996,389,3
+T10663,Advanced Battery Technologies Research,materials,1997,461,3
+T10663,Advanced Battery Technologies Research,materials,1998,480,3
+T10663,Advanced Battery Technologies Research,materials,1999,484,4
+T10663,Advanced Battery Technologies Research,materials,2000,531,4
+T10663,Advanced Battery Technologies Research,materials,2001,493,3
+T10663,Advanced Battery Technologies Research,materials,2002,1402,10
+T10663,Advanced Battery Technologies Research,materials,2003,921,3
+T10663,Advanced Battery Technologies Research,materials,2004,763,8
+T10663,Advanced Battery Technologies Research,materials,2005,1033,9
+T10663,Advanced Battery Technologies Research,materials,2006,1045,11
+T10663,Advanced Battery Technologies Research,materials,2007,1008,11
+T10663,Advanced Battery Technologies Research,materials,2008,1152,15
+T10663,Advanced Battery Technologies Research,materials,2009,1316,15
+T10663,Advanced Battery Technologies Research,materials,2010,1680,20
+T10663,Advanced Battery Technologies Research,materials,2011,2125,30
+T10663,Advanced Battery Technologies Research,materials,2012,2577,40
+T10663,Advanced Battery Technologies Research,materials,2013,3021,42
+T10663,Advanced Battery Technologies Research,materials,2014,3524,71
+T10663,Advanced Battery Technologies Research,materials,2015,3624,49
+T10663,Advanced Battery Technologies Research,materials,2016,3812,61
+T10663,Advanced Battery Technologies Research,materials,2017,4272,94
+T10663,Advanced Battery Technologies Research,materials,2018,4547,169
+T10663,Advanced Battery Technologies Research,materials,2019,5355,263
+T10663,Advanced Battery Technologies Research,materials,2020,5986,453
+T10663,Advanced Battery Technologies Research,materials,2021,6870,692
+T10663,Advanced Battery Technologies Research,materials,2022,8042,1047
+T10663,Advanced Battery Technologies Research,materials,2023,10304,1557
+T10663,Advanced Battery Technologies Research,materials,2024,12057,2085
+T11690,Advanced battery technologies research,materials,1996,50,0
+T11690,Advanced battery technologies research,materials,1997,44,0
+T11690,Advanced battery technologies research,materials,1998,34,0
+T11690,Advanced battery technologies research,materials,1999,52,0
+T11690,Advanced battery technologies research,materials,2000,49,0
+T11690,Advanced battery technologies research,materials,2001,61,0
+T11690,Advanced battery technologies research,materials,2002,94,0
+T11690,Advanced battery technologies research,materials,2003,96,0
+T11690,Advanced battery technologies research,materials,2004,87,0
+T11690,Advanced battery technologies research,materials,2005,87,0
+T11690,Advanced battery technologies research,materials,2006,102,0
+T11690,Advanced battery technologies research,materials,2007,129,0
+T11690,Advanced battery technologies research,materials,2008,170,0
+T11690,Advanced battery technologies research,materials,2009,175,0
+T11690,Advanced battery technologies research,materials,2010,196,0
+T11690,Advanced battery technologies research,materials,2011,296,0
+T11690,Advanced battery technologies research,materials,2012,373,0
+T11690,Advanced battery technologies research,materials,2013,538,2
+T11690,Advanced battery technologies research,materials,2014,672,1
+T11690,Advanced battery technologies research,materials,2015,789,1
+T11690,Advanced battery technologies research,materials,2016,914,0
+T11690,Advanced battery technologies research,materials,2017,1042,1
+T11690,Advanced battery technologies research,materials,2018,1342,3
+T11690,Advanced battery technologies research,materials,2019,1622,3
+T11690,Advanced battery technologies research,materials,2020,2325,3
+T11690,Advanced battery technologies research,materials,2021,2765,18
+T11690,Advanced battery technologies research,materials,2022,3896,16
+T11690,Advanced battery technologies research,materials,2023,4711,31
+T11690,Advanced battery technologies research,materials,2024,5946,33
+T10030,Electrocatalysts for Energy Conversion,materials,1996,284,0
+T10030,Electrocatalysts for Energy Conversion,materials,1997,283,0
+T10030,Electrocatalysts for Energy Conversion,materials,1998,303,0
+T10030,Electrocatalysts for Energy Conversion,materials,1999,320,0
+T10030,Electrocatalysts for Energy Conversion,materials,2000,341,0
+T10030,Electrocatalysts for Energy Conversion,materials,2001,388,0
+T10030,Electrocatalysts for Energy Conversion,materials,2002,453,0
+T10030,Electrocatalysts for Energy Conversion,materials,2003,550,0
+T10030,Electrocatalysts for Energy Conversion,materials,2004,636,0
+T10030,Electrocatalysts for Energy Conversion,materials,2005,745,1
+T10030,Electrocatalysts for Energy Conversion,materials,2006,1133,0
+T10030,Electrocatalysts for Energy Conversion,materials,2007,1316,1
+T10030,Electrocatalysts for Energy Conversion,materials,2008,1489,0
+T10030,Electrocatalysts for Energy Conversion,materials,2009,1716,1
+T10030,Electrocatalysts for Energy Conversion,materials,2010,2056,0
+T10030,Electrocatalysts for Energy Conversion,materials,2011,2499,1
+T10030,Electrocatalysts for Energy Conversion,materials,2012,2717,0
+T10030,Electrocatalysts for Energy Conversion,materials,2013,3296,0
+T10030,Electrocatalysts for Energy Conversion,materials,2014,3845,1
+T10030,Electrocatalysts for Energy Conversion,materials,2015,4453,1
+T10030,Electrocatalysts for Energy Conversion,materials,2016,5203,0
+T10030,Electrocatalysts for Energy Conversion,materials,2017,5964,2
+T10030,Electrocatalysts for Energy Conversion,materials,2018,7121,2
+T10030,Electrocatalysts for Energy Conversion,materials,2019,8327,12
+T10030,Electrocatalysts for Energy Conversion,materials,2020,9400,24
+T10030,Electrocatalysts for Energy Conversion,materials,2021,9807,39
+T10030,Electrocatalysts for Energy Conversion,materials,2022,11604,57
+T10030,Electrocatalysts for Energy Conversion,materials,2023,12498,89
+T10030,Electrocatalysts for Energy Conversion,materials,2024,13508,121
+T10223,Microgrid Control and Optimization,systems,1996,56,1
+T10223,Microgrid Control and Optimization,systems,1997,59,2
+T10223,Microgrid Control and Optimization,systems,1998,77,2
+T10223,Microgrid Control and Optimization,systems,1999,87,1
+T10223,Microgrid Control and Optimization,systems,2000,88,0
+T10223,Microgrid Control and Optimization,systems,2001,95,0
+T10223,Microgrid Control and Optimization,systems,2002,474,6
+T10223,Microgrid Control and Optimization,systems,2003,321,3
+T10223,Microgrid Control and Optimization,systems,2004,317,2
+T10223,Microgrid Control and Optimization,systems,2005,393,4
+T10223,Microgrid Control and Optimization,systems,2006,522,2
+T10223,Microgrid Control and Optimization,systems,2007,606,10
+T10223,Microgrid Control and Optimization,systems,2008,777,4
+T10223,Microgrid Control and Optimization,systems,2009,1067,5
+T10223,Microgrid Control and Optimization,systems,2010,1416,11
+T10223,Microgrid Control and Optimization,systems,2011,1752,18
+T10223,Microgrid Control and Optimization,systems,2012,2276,15
+T10223,Microgrid Control and Optimization,systems,2013,2672,25
+T10223,Microgrid Control and Optimization,systems,2014,3740,41
+T10223,Microgrid Control and Optimization,systems,2015,3988,50
+T10223,Microgrid Control and Optimization,systems,2016,4819,44
+T10223,Microgrid Control and Optimization,systems,2017,5731,60
+T10223,Microgrid Control and Optimization,systems,2018,6249,80
+T10223,Microgrid Control and Optimization,systems,2019,7048,142
+T10223,Microgrid Control and Optimization,systems,2020,7534,207
+T10223,Microgrid Control and Optimization,systems,2021,8037,298
+T10223,Microgrid Control and Optimization,systems,2022,7992,343
+T10223,Microgrid Control and Optimization,systems,2023,8889,563
+T10223,Microgrid Control and Optimization,systems,2024,6970,495
+T10603,Smart Grid Energy Management,systems,1996,310,1
+T10603,Smart Grid Energy Management,systems,1997,232,3
+T10603,Smart Grid Energy Management,systems,1998,240,2
+T10603,Smart Grid Energy Management,systems,1999,279,3
+T10603,Smart Grid Energy Management,systems,2000,292,1
+T10603,Smart Grid Energy Management,systems,2001,291,3
+T10603,Smart Grid Energy Management,systems,2002,528,6
+T10603,Smart Grid Energy Management,systems,2003,497,9
+T10603,Smart Grid Energy Management,systems,2004,466,8
+T10603,Smart Grid Energy Management,systems,2005,620,15
+T10603,Smart Grid Energy Management,systems,2006,571,7
+T10603,Smart Grid Energy Management,systems,2007,681,11
+T10603,Smart Grid Energy Management,systems,2008,866,18
+T10603,Smart Grid Energy Management,systems,2009,1129,17
+T10603,Smart Grid Energy Management,systems,2010,1449,22
+T10603,Smart Grid Energy Management,systems,2011,2025,33
+T10603,Smart Grid Energy Management,systems,2012,2574,59
+T10603,Smart Grid Energy Management,systems,2013,3149,74
+T10603,Smart Grid Energy Management,systems,2014,3907,128
+T10603,Smart Grid Energy Management,systems,2015,4308,113
+T10603,Smart Grid Energy Management,systems,2016,4684,148
+T10603,Smart Grid Energy Management,systems,2017,5293,186
+T10603,Smart Grid Energy Management,systems,2018,5661,275
+T10603,Smart Grid Energy Management,systems,2019,6295,444
+T10603,Smart Grid Energy Management,systems,2020,6258,593
+T10603,Smart Grid Energy Management,systems,2021,6344,760
+T10603,Smart Grid Energy Management,systems,2022,6173,820
+T10603,Smart Grid Energy Management,systems,2023,6933,1053
+T10603,Smart Grid Energy Management,systems,2024,7033,1195
+T11185,Integrated Energy Systems Optimization,systems,1996,180,0
+T11185,Integrated Energy Systems Optimization,systems,1997,165,1
+T11185,Integrated Energy Systems Optimization,systems,1998,177,0
+T11185,Integrated Energy Systems Optimization,systems,1999,152,0
+T11185,Integrated Energy Systems Optimization,systems,2000,189,0
+T11185,Integrated Energy Systems Optimization,systems,2001,177,0
+T11185,Integrated Energy Systems Optimization,systems,2002,253,1
+T11185,Integrated Energy Systems Optimization,systems,2003,315,0
+T11185,Integrated Energy Systems Optimization,systems,2004,327,0
+T11185,Integrated Energy Systems Optimization,systems,2005,364,0
+T11185,Integrated Energy Systems Optimization,systems,2006,422,0
+T11185,Integrated Energy Systems Optimization,systems,2007,441,0
+T11185,Integrated Energy Systems Optimization,systems,2008,524,1
+T11185,Integrated Energy Systems Optimization,systems,2009,656,1
+T11185,Integrated Energy Systems Optimization,systems,2010,706,1
+T11185,Integrated Energy Systems Optimization,systems,2011,941,1
+T11185,Integrated Energy Systems Optimization,systems,2012,1096,2
+T11185,Integrated Energy Systems Optimization,systems,2013,1107,2
+T11185,Integrated Energy Systems Optimization,systems,2014,1382,2
+T11185,Integrated Energy Systems Optimization,systems,2015,1539,5
+T11185,Integrated Energy Systems Optimization,systems,2016,1665,5
+T11185,Integrated Energy Systems Optimization,systems,2017,2132,7
+T11185,Integrated Energy Systems Optimization,systems,2018,2332,10
+T11185,Integrated Energy Systems Optimization,systems,2019,2734,23
+T11185,Integrated Energy Systems Optimization,systems,2020,3095,60
+T11185,Integrated Energy Systems Optimization,systems,2021,3568,80
+T11185,Integrated Energy Systems Optimization,systems,2022,3428,85
+T11185,Integrated Energy Systems Optimization,systems,2023,4048,113
+T11185,Integrated Energy Systems Optimization,systems,2024,3936,149
+T10454,Optimal Power Flow Distribution,systems,1996,135,5
+T10454,Optimal Power Flow Distribution,systems,1997,138,4
+T10454,Optimal Power Flow Distribution,systems,1998,101,4
+T10454,Optimal Power Flow Distribution,systems,1999,120,8
+T10454,Optimal Power Flow Distribution,systems,2000,144,1
+T10454,Optimal Power Flow Distribution,systems,2001,158,4
+T10454,Optimal Power Flow Distribution,systems,2002,556,14
+T10454,Optimal Power Flow Distribution,systems,2003,365,4
+T10454,Optimal Power Flow Distribution,systems,2004,316,5
+T10454,Optimal Power Flow Distribution,systems,2005,501,8
+T10454,Optimal Power Flow Distribution,systems,2006,520,17
+T10454,Optimal Power Flow Distribution,systems,2007,473,8
+T10454,Optimal Power Flow Distribution,systems,2008,621,8
+T10454,Optimal Power Flow Distribution,systems,2009,756,8
+T10454,Optimal Power Flow Distribution,systems,2010,819,15
+T10454,Optimal Power Flow Distribution,systems,2011,909,19
+T10454,Optimal Power Flow Distribution,systems,2012,1253,18
+T10454,Optimal Power Flow Distribution,systems,2013,1335,19
+T10454,Optimal Power Flow Distribution,systems,2014,1636,30
+T10454,Optimal Power Flow Distribution,systems,2015,1665,20
+T10454,Optimal Power Flow Distribution,systems,2016,1880,19
+T10454,Optimal Power Flow Distribution,systems,2017,2011,34
+T10454,Optimal Power Flow Distribution,systems,2018,2183,29
+T10454,Optimal Power Flow Distribution,systems,2019,2272,63
+T10454,Optimal Power Flow Distribution,systems,2020,2312,89
+T10454,Optimal Power Flow Distribution,systems,2021,2518,150
+T10454,Optimal Power Flow Distribution,systems,2022,2502,184
+T10454,Optimal Power Flow Distribution,systems,2023,2745,239
+T10454,Optimal Power Flow Distribution,systems,2024,1817,126
+T14444,Power Systems and Renewable Energy,systems,1996,188,2
+T14444,Power Systems and Renewable Energy,systems,1997,211,5
+T14444,Power Systems and Renewable Energy,systems,1998,160,4
+T14444,Power Systems and Renewable Energy,systems,1999,308,1
+T14444,Power Systems and Renewable Energy,systems,2000,772,5
+T14444,Power Systems and Renewable Energy,systems,2001,1025,2
+T14444,Power Systems and Renewable Energy,systems,2002,1468,6
+T14444,Power Systems and Renewable Energy,systems,2003,1883,10
+T14444,Power Systems and Renewable Energy,systems,2004,2201,20
+T14444,Power Systems and Renewable Energy,systems,2005,2582,12
+T14444,Power Systems and Renewable Energy,systems,2006,3126,16
+T14444,Power Systems and Renewable Energy,systems,2007,3336,19
+T14444,Power Systems and Renewable Energy,systems,2008,3874,12
+T14444,Power Systems and Renewable Energy,systems,2009,4279,27
+T14444,Power Systems and Renewable Energy,systems,2010,4665,30
+T14444,Power Systems and Renewable Energy,systems,2011,5190,24
+T14444,Power Systems and Renewable Energy,systems,2012,4715,41
+T14444,Power Systems and Renewable Energy,systems,2013,4403,39
+T14444,Power Systems and Renewable Energy,systems,2014,3556,42
+T14444,Power Systems and Renewable Energy,systems,2015,2636,34
+T14444,Power Systems and Renewable Energy,systems,2016,1501,21
+T14444,Power Systems and Renewable Energy,systems,2017,1475,22
+T14444,Power Systems and Renewable Energy,systems,2018,1607,31
+T14444,Power Systems and Renewable Energy,systems,2019,1709,33
+T14444,Power Systems and Renewable Energy,systems,2020,1756,68
+T14444,Power Systems and Renewable Energy,systems,2021,1563,42
+T14444,Power Systems and Renewable Energy,systems,2022,1490,63
+T14444,Power Systems and Renewable Energy,systems,2023,2170,121
+T14444,Power Systems and Renewable Energy,systems,2024,5247,429
+T11007,Hybrid Renewable Energy Systems,systems,1996,152,0
+T11007,Hybrid Renewable Energy Systems,systems,1997,159,0
+T11007,Hybrid Renewable Energy Systems,systems,1998,178,0
+T11007,Hybrid Renewable Energy Systems,systems,1999,139,1
+T11007,Hybrid Renewable Energy Systems,systems,2000,194,0
+T11007,Hybrid Renewable Energy Systems,systems,2001,183,0
+T11007,Hybrid Renewable Energy Systems,systems,2002,317,1
+T11007,Hybrid Renewable Energy Systems,systems,2003,389,0
+T11007,Hybrid Renewable Energy Systems,systems,2004,465,0
+T11007,Hybrid Renewable Energy Systems,systems,2005,520,1
+T11007,Hybrid Renewable Energy Systems,systems,2006,551,1
+T11007,Hybrid Renewable Energy Systems,systems,2007,610,1
+T11007,Hybrid Renewable Energy Systems,systems,2008,737,1
+T11007,Hybrid Renewable Energy Systems,systems,2009,797,2
+T11007,Hybrid Renewable Energy Systems,systems,2010,991,5
+T11007,Hybrid Renewable Energy Systems,systems,2011,1116,5
+T11007,Hybrid Renewable Energy Systems,systems,2012,1250,2
+T11007,Hybrid Renewable Energy Systems,systems,2013,1415,6
+T11007,Hybrid Renewable Energy Systems,systems,2014,1476,4
+T11007,Hybrid Renewable Energy Systems,systems,2015,1775,8
+T11007,Hybrid Renewable Energy Systems,systems,2016,1975,9
+T11007,Hybrid Renewable Energy Systems,systems,2017,2106,8
+T11007,Hybrid Renewable Energy Systems,systems,2018,2326,9
+T11007,Hybrid Renewable Energy Systems,systems,2019,2603,21
+T11007,Hybrid Renewable Energy Systems,systems,2020,2881,22
+T11007,Hybrid Renewable Energy Systems,systems,2021,3369,30
+T11007,Hybrid Renewable Energy Systems,systems,2022,3603,70
+T11007,Hybrid Renewable Energy Systems,systems,2023,4687,90
+T11007,Hybrid Renewable Energy Systems,systems,2024,5898,184
+T14481,Renewable Energy and Sustainability,other_clean,1996,172,0
+T14481,Renewable Energy and Sustainability,other_clean,1997,151,0
+T14481,Renewable Energy and Sustainability,other_clean,1998,194,0
+T14481,Renewable Energy and Sustainability,other_clean,1999,192,0
+T14481,Renewable Energy and Sustainability,other_clean,2000,235,0
+T14481,Renewable Energy and Sustainability,other_clean,2001,197,0
+T14481,Renewable Energy and Sustainability,other_clean,2002,222,0
+T14481,Renewable Energy and Sustainability,other_clean,2003,236,0
+T14481,Renewable Energy and Sustainability,other_clean,2004,296,0
+T14481,Renewable Energy and Sustainability,other_clean,2005,285,0
+T14481,Renewable Energy and Sustainability,other_clean,2006,330,0
+T14481,Renewable Energy and Sustainability,other_clean,2007,371,0
+T14481,Renewable Energy and Sustainability,other_clean,2008,457,0
+T14481,Renewable Energy and Sustainability,other_clean,2009,486,0
+T14481,Renewable Energy and Sustainability,other_clean,2010,567,0
+T14481,Renewable Energy and Sustainability,other_clean,2011,633,0
+T14481,Renewable Energy and Sustainability,other_clean,2012,630,0
+T14481,Renewable Energy and Sustainability,other_clean,2013,653,0
+T14481,Renewable Energy and Sustainability,other_clean,2014,755,0
+T14481,Renewable Energy and Sustainability,other_clean,2015,758,0
+T14481,Renewable Energy and Sustainability,other_clean,2016,662,0
+T14481,Renewable Energy and Sustainability,other_clean,2017,638,0
+T14481,Renewable Energy and Sustainability,other_clean,2018,544,0
+T14481,Renewable Energy and Sustainability,other_clean,2019,617,0
+T14481,Renewable Energy and Sustainability,other_clean,2020,728,0
+T14481,Renewable Energy and Sustainability,other_clean,2021,475,0
+T14481,Renewable Energy and Sustainability,other_clean,2022,414,1
+T14481,Renewable Energy and Sustainability,other_clean,2023,372,0
+T14481,Renewable Energy and Sustainability,other_clean,2024,419,1
+T11225,Geothermal Energy Systems and Applications,other_clean,1996,199,0
+T11225,Geothermal Energy Systems and Applications,other_clean,1997,178,0
+T11225,Geothermal Energy Systems and Applications,other_clean,1998,158,0
+T11225,Geothermal Energy Systems and Applications,other_clean,1999,178,1
+T11225,Geothermal Energy Systems and Applications,other_clean,2000,198,0
+T11225,Geothermal Energy Systems and Applications,other_clean,2001,162,2
+T11225,Geothermal Energy Systems and Applications,other_clean,2002,213,1
+T11225,Geothermal Energy Systems and Applications,other_clean,2003,274,0
+T11225,Geothermal Energy Systems and Applications,other_clean,2004,263,0
+T11225,Geothermal Energy Systems and Applications,other_clean,2005,413,3
+T11225,Geothermal Energy Systems and Applications,other_clean,2006,394,0
+T11225,Geothermal Energy Systems and Applications,other_clean,2007,382,1
+T11225,Geothermal Energy Systems and Applications,other_clean,2008,517,3
+T11225,Geothermal Energy Systems and Applications,other_clean,2009,644,2
+T11225,Geothermal Energy Systems and Applications,other_clean,2010,819,6
+T11225,Geothermal Energy Systems and Applications,other_clean,2011,973,3
+T11225,Geothermal Energy Systems and Applications,other_clean,2012,1134,5
+T11225,Geothermal Energy Systems and Applications,other_clean,2013,1238,4
+T11225,Geothermal Energy Systems and Applications,other_clean,2014,1261,6
+T11225,Geothermal Energy Systems and Applications,other_clean,2015,1382,2
+T11225,Geothermal Energy Systems and Applications,other_clean,2016,1401,5
+T11225,Geothermal Energy Systems and Applications,other_clean,2017,1228,3
+T11225,Geothermal Energy Systems and Applications,other_clean,2018,1294,9
+T11225,Geothermal Energy Systems and Applications,other_clean,2019,1397,19
+T11225,Geothermal Energy Systems and Applications,other_clean,2020,1337,17
+T11225,Geothermal Energy Systems and Applications,other_clean,2021,1500,28
+T11225,Geothermal Energy Systems and Applications,other_clean,2022,1501,25
+T11225,Geothermal Energy Systems and Applications,other_clean,2023,1620,48
+T11225,Geothermal Energy Systems and Applications,other_clean,2024,1736,56
+T10768,Electric Vehicles and Infrastructure,other_clean,1996,150,0
+T10768,Electric Vehicles and Infrastructure,other_clean,1997,149,0
+T10768,Electric Vehicles and Infrastructure,other_clean,1998,124,0
+T10768,Electric Vehicles and Infrastructure,other_clean,1999,152,0
+T10768,Electric Vehicles and Infrastructure,other_clean,2000,164,0
+T10768,Electric Vehicles and Infrastructure,other_clean,2001,139,0
+T10768,Electric Vehicles and Infrastructure,other_clean,2002,248,0
+T10768,Electric Vehicles and Infrastructure,other_clean,2003,215,0
+T10768,Electric Vehicles and Infrastructure,other_clean,2004,188,0
+T10768,Electric Vehicles and Infrastructure,other_clean,2005,237,0
+T10768,Electric Vehicles and Infrastructure,other_clean,2006,273,0
+T10768,Electric Vehicles and Infrastructure,other_clean,2007,302,0
+T10768,Electric Vehicles and Infrastructure,other_clean,2008,482,0
+T10768,Electric Vehicles and Infrastructure,other_clean,2009,623,2
+T10768,Electric Vehicles and Infrastructure,other_clean,2010,967,1
+T10768,Electric Vehicles and Infrastructure,other_clean,2011,1302,4
+T10768,Electric Vehicles and Infrastructure,other_clean,2012,1849,6
+T10768,Electric Vehicles and Infrastructure,other_clean,2013,2117,12
+T10768,Electric Vehicles and Infrastructure,other_clean,2014,2281,16
+T10768,Electric Vehicles and Infrastructure,other_clean,2015,2384,14
+T10768,Electric Vehicles and Infrastructure,other_clean,2016,2564,23
+T10768,Electric Vehicles and Infrastructure,other_clean,2017,2652,16
+T10768,Electric Vehicles and Infrastructure,other_clean,2018,3140,52
+T10768,Electric Vehicles and Infrastructure,other_clean,2019,3667,92
+T10768,Electric Vehicles and Infrastructure,other_clean,2020,4190,168
+T10768,Electric Vehicles and Infrastructure,other_clean,2021,4697,245
+T10768,Electric Vehicles and Infrastructure,other_clean,2022,5245,366
+T10768,Electric Vehicles and Infrastructure,other_clean,2023,6344,549
+T10768,Electric Vehicles and Infrastructure,other_clean,2024,7195,665
+T10892,Drilling and Well Engineering,fossil,1996,1225,11
+T10892,Drilling and Well Engineering,fossil,1997,1041,10
+T10892,Drilling and Well Engineering,fossil,1998,1212,13
+T10892,Drilling and Well Engineering,fossil,1999,1175,19
+T10892,Drilling and Well Engineering,fossil,2000,1511,13
+T10892,Drilling and Well Engineering,fossil,2001,1419,32
+T10892,Drilling and Well Engineering,fossil,2002,1648,25
+T10892,Drilling and Well Engineering,fossil,2003,1784,19
+T10892,Drilling and Well Engineering,fossil,2004,1791,8
+T10892,Drilling and Well Engineering,fossil,2005,2143,23
+T10892,Drilling and Well Engineering,fossil,2006,2168,43
+T10892,Drilling and Well Engineering,fossil,2007,2562,42
+T10892,Drilling and Well Engineering,fossil,2008,2421,26
+T10892,Drilling and Well Engineering,fossil,2009,2722,16
+T10892,Drilling and Well Engineering,fossil,2010,2999,32
+T10892,Drilling and Well Engineering,fossil,2011,3167,45
+T10892,Drilling and Well Engineering,fossil,2012,3237,36
+T10892,Drilling and Well Engineering,fossil,2013,3280,50
+T10892,Drilling and Well Engineering,fossil,2014,3411,33
+T10892,Drilling and Well Engineering,fossil,2015,3259,41
+T10892,Drilling and Well Engineering,fossil,2016,3139,46
+T10892,Drilling and Well Engineering,fossil,2017,3174,56
+T10892,Drilling and Well Engineering,fossil,2018,3707,131
+T10892,Drilling and Well Engineering,fossil,2019,3831,199
+T10892,Drilling and Well Engineering,fossil,2020,4002,246
+T10892,Drilling and Well Engineering,fossil,2021,3932,359
+T10892,Drilling and Well Engineering,fossil,2022,3536,370
+T10892,Drilling and Well Engineering,fossil,2023,3918,481
+T10892,Drilling and Well Engineering,fossil,2024,4235,564
+T10491,Enhanced Oil Recovery Techniques,fossil,1996,456,6
+T10491,Enhanced Oil Recovery Techniques,fossil,1997,439,2
+T10491,Enhanced Oil Recovery Techniques,fossil,1998,477,4
+T10491,Enhanced Oil Recovery Techniques,fossil,1999,485,2
+T10491,Enhanced Oil Recovery Techniques,fossil,2000,561,6
+T10491,Enhanced Oil Recovery Techniques,fossil,2001,626,5
+T10491,Enhanced Oil Recovery Techniques,fossil,2002,701,9
+T10491,Enhanced Oil Recovery Techniques,fossil,2003,733,4
+T10491,Enhanced Oil Recovery Techniques,fossil,2004,763,4
+T10491,Enhanced Oil Recovery Techniques,fossil,2005,870,5
+T10491,Enhanced Oil Recovery Techniques,fossil,2006,894,10
+T10491,Enhanced Oil Recovery Techniques,fossil,2007,972,7
+T10491,Enhanced Oil Recovery Techniques,fossil,2008,1051,2
+T10491,Enhanced Oil Recovery Techniques,fossil,2009,1059,2
+T10491,Enhanced Oil Recovery Techniques,fossil,2010,1492,9
+T10491,Enhanced Oil Recovery Techniques,fossil,2011,1554,4
+T10491,Enhanced Oil Recovery Techniques,fossil,2012,1741,8
+T10491,Enhanced Oil Recovery Techniques,fossil,2013,1883,11
+T10491,Enhanced Oil Recovery Techniques,fossil,2014,1995,9
+T10491,Enhanced Oil Recovery Techniques,fossil,2015,2027,24
+T10491,Enhanced Oil Recovery Techniques,fossil,2016,2108,18
+T10491,Enhanced Oil Recovery Techniques,fossil,2017,2322,26
+T10491,Enhanced Oil Recovery Techniques,fossil,2018,2748,35
+T10491,Enhanced Oil Recovery Techniques,fossil,2019,2829,50
+T10491,Enhanced Oil Recovery Techniques,fossil,2020,2804,61
+T10491,Enhanced Oil Recovery Techniques,fossil,2021,2872,97
+T10491,Enhanced Oil Recovery Techniques,fossil,2022,2937,104
+T10491,Enhanced Oil Recovery Techniques,fossil,2023,2862,130
+T10491,Enhanced Oil Recovery Techniques,fossil,2024,2632,140
+T10635,Hydraulic Fracturing and Reservoir Analysis,fossil,1996,1156,10
+T10635,Hydraulic Fracturing and Reservoir Analysis,fossil,1997,1090,10
+T10635,Hydraulic Fracturing and Reservoir Analysis,fossil,1998,1158,7
+T10635,Hydraulic Fracturing and Reservoir Analysis,fossil,1999,881,9
+T10635,Hydraulic Fracturing and Reservoir Analysis,fossil,2000,1146,21
+T10635,Hydraulic Fracturing and Reservoir Analysis,fossil,2001,1155,12
+T10635,Hydraulic Fracturing and Reservoir Analysis,fossil,2002,1230,16
+T10635,Hydraulic Fracturing and Reservoir Analysis,fossil,2003,1212,18
+T10635,Hydraulic Fracturing and Reservoir Analysis,fossil,2004,1209,14
+T10635,Hydraulic Fracturing and Reservoir Analysis,fossil,2005,1474,16
+T10635,Hydraulic Fracturing and Reservoir Analysis,fossil,2006,1509,26
+T10635,Hydraulic Fracturing and Reservoir Analysis,fossil,2007,1714,38
+T10635,Hydraulic Fracturing and Reservoir Analysis,fossil,2008,1344,7
+T10635,Hydraulic Fracturing and Reservoir Analysis,fossil,2009,1767,9
+T10635,Hydraulic Fracturing and Reservoir Analysis,fossil,2010,2033,19
+T10635,Hydraulic Fracturing and Reservoir Analysis,fossil,2011,2033,20
+T10635,Hydraulic Fracturing and Reservoir Analysis,fossil,2012,2261,13
+T10635,Hydraulic Fracturing and Reservoir Analysis,fossil,2013,2853,30
+T10635,Hydraulic Fracturing and Reservoir Analysis,fossil,2014,2829,24
+T10635,Hydraulic Fracturing and Reservoir Analysis,fossil,2015,3171,29
+T10635,Hydraulic Fracturing and Reservoir Analysis,fossil,2016,2933,29
+T10635,Hydraulic Fracturing and Reservoir Analysis,fossil,2017,3077,42
+T10635,Hydraulic Fracturing and Reservoir Analysis,fossil,2018,3481,54
+T10635,Hydraulic Fracturing and Reservoir Analysis,fossil,2019,3449,85
+T10635,Hydraulic Fracturing and Reservoir Analysis,fossil,2020,3329,111
+T10635,Hydraulic Fracturing and Reservoir Analysis,fossil,2021,3069,172
+T10635,Hydraulic Fracturing and Reservoir Analysis,fossil,2022,3037,187
+T10635,Hydraulic Fracturing and Reservoir Analysis,fossil,2023,3271,212
+T10635,Hydraulic Fracturing and Reservoir Analysis,fossil,2024,3594,280
+T10117,Advanced Combustion Engine Technologies,fossil,1996,1041,8
+T10117,Advanced Combustion Engine Technologies,fossil,1997,1017,4
+T10117,Advanced Combustion Engine Technologies,fossil,1998,1082,5
+T10117,Advanced Combustion Engine Technologies,fossil,1999,1187,16
+T10117,Advanced Combustion Engine Technologies,fossil,2000,1539,19
+T10117,Advanced Combustion Engine Technologies,fossil,2001,1568,11
+T10117,Advanced Combustion Engine Technologies,fossil,2002,1592,17
+T10117,Advanced Combustion Engine Technologies,fossil,2003,1809,21
+T10117,Advanced Combustion Engine Technologies,fossil,2004,1978,22
+T10117,Advanced Combustion Engine Technologies,fossil,2005,2235,31
+T10117,Advanced Combustion Engine Technologies,fossil,2006,2240,27
+T10117,Advanced Combustion Engine Technologies,fossil,2007,2564,31
+T10117,Advanced Combustion Engine Technologies,fossil,2008,2742,23
+T10117,Advanced Combustion Engine Technologies,fossil,2009,2960,33
+T10117,Advanced Combustion Engine Technologies,fossil,2010,3046,34
+T10117,Advanced Combustion Engine Technologies,fossil,2011,3373,36
+T10117,Advanced Combustion Engine Technologies,fossil,2012,3463,27
+T10117,Advanced Combustion Engine Technologies,fossil,2013,3590,45
+T10117,Advanced Combustion Engine Technologies,fossil,2014,3896,37
+T10117,Advanced Combustion Engine Technologies,fossil,2015,3938,29
+T10117,Advanced Combustion Engine Technologies,fossil,2016,3876,34
+T10117,Advanced Combustion Engine Technologies,fossil,2017,4171,45
+T10117,Advanced Combustion Engine Technologies,fossil,2018,4181,52
+T10117,Advanced Combustion Engine Technologies,fossil,2019,4154,66
+T10117,Advanced Combustion Engine Technologies,fossil,2020,4108,127
+T10117,Advanced Combustion Engine Technologies,fossil,2021,3942,142
+T10117,Advanced Combustion Engine Technologies,fossil,2022,3743,151
+T10117,Advanced Combustion Engine Technologies,fossil,2023,3888,161
+T10117,Advanced Combustion Engine Technologies,fossil,2024,4218,220
+T13094,Mining and Gasification Technologies,fossil,1996,243,1
+T13094,Mining and Gasification Technologies,fossil,1997,208,0
+T13094,Mining and Gasification Technologies,fossil,1998,232,0
+T13094,Mining and Gasification Technologies,fossil,1999,228,0
+T13094,Mining and Gasification Technologies,fossil,2000,300,0
+T13094,Mining and Gasification Technologies,fossil,2001,261,0
+T13094,Mining and Gasification Technologies,fossil,2002,324,0
+T13094,Mining and Gasification Technologies,fossil,2003,376,0
+T13094,Mining and Gasification Technologies,fossil,2004,391,0
+T13094,Mining and Gasification Technologies,fossil,2005,356,0
+T13094,Mining and Gasification Technologies,fossil,2006,467,0
+T13094,Mining and Gasification Technologies,fossil,2007,496,2
+T13094,Mining and Gasification Technologies,fossil,2008,626,0
+T13094,Mining and Gasification Technologies,fossil,2009,823,0
+T13094,Mining and Gasification Technologies,fossil,2010,944,0
+T13094,Mining and Gasification Technologies,fossil,2011,1205,5
+T13094,Mining and Gasification Technologies,fossil,2012,1311,2
+T13094,Mining and Gasification Technologies,fossil,2013,1530,5
+T13094,Mining and Gasification Technologies,fossil,2014,1674,3
+T13094,Mining and Gasification Technologies,fossil,2015,1618,3
+T13094,Mining and Gasification Technologies,fossil,2016,1451,3
+T13094,Mining and Gasification Technologies,fossil,2017,1655,5
+T13094,Mining and Gasification Technologies,fossil,2018,1950,9
+T13094,Mining and Gasification Technologies,fossil,2019,1991,12
+T13094,Mining and Gasification Technologies,fossil,2020,1945,12
+T13094,Mining and Gasification Technologies,fossil,2021,2087,10
+T13094,Mining and Gasification Technologies,fossil,2022,1799,11
+T13094,Mining and Gasification Technologies,fossil,2023,1995,15
+T13094,Mining and Gasification Technologies,fossil,2024,1324,19

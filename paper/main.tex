@@ -1,0 +1,2538 @@
+%=============================================================================
+%  The Invisible Plateau
+%  Experience Curves, Artificial Intelligence, and the Terminal Cost
+%  of the Green Transition
+%
+%  Compile:  latexmk -pdf main.tex     (uses biber)
+%=============================================================================
+\documentclass[11pt]{article}
+
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{setspace}
+\usepackage{natbib}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{longtable}
+
+\hypersetup{colorlinks=true, linkcolor=black, citecolor=black,
+            urlcolor=[rgb]{0,0.35,0.6}, breaklinks=true}
+\bibliographystyle{plainnat}
+\setcitestyle{authoryear,round}
+
+\captionsetup[figure]{font=small,labelfont=bf,width=0.95\textwidth}
+\captionsetup[table]{font=small,labelfont=bf,width=0.95\textwidth}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{assumption}{Assumption}
+
+\graphicspath{{../output/figures/}}
+
+\onehalfspacing
+
+\title{\textbf{The Invisible Plateau}\\[0.35em]
+\large Experience Curves, Artificial Intelligence, and the\\
+Terminal Cost of the Green Transition}
+
+\author{James Rice\thanks{University of Essex.
+Correspondence: \texttt{ricejames0@gmail.com}. The complete replication
+package --- all raw data, code and output --- accompanies this paper. All data
+are drawn from public sources requiring no licence or registration: Our World
+in Data (compiling IRENA, Ember and the Energy Institute), OpenAlex, Epoch AI
+and the World Bank. All errors are my own.}}
+
+\date{31 August 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Integrated assessment models, national decarbonisation plans and the ratchet
+mechanism of the Paris Agreement all rest on a projection of where clean
+energy costs eventually stop falling --- the technological plateau that follows
+an exponential growth cycle. This paper asks whether that plateau can be seen
+in the data at all, and what artificial intelligence does to it. We first
+establish a theoretical result: when a technology's cost is the sum of
+components with heterogeneous learning rates, its measured learning elasticity
+must decline monotonically, at a rate exactly equal to the share-weighted
+variance of component learning rates, converging to the slowest component's
+rate. Saturation is generic, not exceptional. In the data, however, the
+opposite happens. Using seven energy technologies over 1975--2024, we find that
+measured learning elasticities are \emph{rising}: for onshore wind the
+fifteen-year rolling elasticity climbs from 0.09 to 0.81. We show this is an
+identification artefact rather than an acceleration of technical progress. The
+experience-curve slope is arithmetically the ratio of the cost-decline trend to
+the deployment-growth trend; the correlation between the estimated elasticity
+and that ratio is 0.999, and deployment growth has decelerated significantly in
+every technology we examine. Log cumulative deployment and calendar time are
+nearly collinear (variance inflation factors up to 134), and a pure time trend
+forecasts onshore wind costs almost twice as accurately as Wright's law out of
+sample, while the reverse holds for solar modules. Monte Carlo experiments
+calibrated to the real deployment paths show that a cost floor is essentially
+undetectable until a technology is already most of the way to it: the power to
+detect a floor set at a quarter of terminal cost is 0.16 for solar modules and
+0.02 for onshore wind, and for onshore wind eighty per cent power is not
+reached this century. We therefore report the plateau as an identified set
+rather than a point forecast; it spans zero to 13\% of current cost for solar
+modules and zero to 96\% for offshore wind. Turning to artificial
+intelligence, we document that AI methods have diffused rapidly into energy
+research --- from 0.2\% of clean-energy papers in 1996 to 7.0\% in 2024 --- but
+that this diffusion is not clean-directed: fossil-technology research is the
+more AI-intensive field in 24 of 29 years, by 32 log points on average. Within
+clean energy, AI effort has accumulated in the system-integration domains that
+correspond to the slow-learning cost components --- 11.5\% of systems papers
+against 3.9\% of materials papers in 2024 --- which our theory identifies as
+the only place innovation can move the terminal cost; but its recent growth has
+been fastest in materials, shifting the margin toward the component that can
+change the transition's timing and not its endpoint. We draw
+out what an unidentified plateau implies for the treatment of endogenous
+technical change in climate-economy models and for the design of international
+environmental agreements.
+
+\medskip
+\noindent\textbf{Keywords:} experience curves, learning by doing, directed
+technical change, artificial intelligence, climate policy, partial
+identification.
+
+\noindent\textbf{JEL:} O33, Q42, Q55, Q58, O44, C52.
+\end{abstract}
+
+\newpage
+
+%=============================================================================
+\section{Introduction}
+%=============================================================================
+
+The central quantitative input to climate-economy analysis is not the damage
+function, the discount rate, or the climate sensitivity. It is the projected
+cost of clean energy. Whether decarbonising the world economy costs a few
+tenths of a percentage point of output or an order of magnitude more depends
+almost entirely on where the cost of clean generation eventually settles, and
+when it gets there. Integrated assessment models embed this projection in their
+technology modules; national decarbonisation plans embed it in their capital
+budgets; and the Paris Agreement's ratchet mechanism embeds it implicitly,
+since a country's willingness to tighten its Nationally Determined
+Contribution depends on what it expects abatement to cost in the decade after
+it commits.
+
+Call the level at which clean energy costs stop falling the \emph{technological
+plateau}. Every projection of the green transition is, at bottom, a projection
+of that plateau. This paper asks two questions about it. First: given the data
+we actually have, can the plateau be identified at all? Second: does artificial
+intelligence move it?
+
+Our answers are, respectively, ``much less than the literature supposes'' and
+``not in the direction the optimistic account assumes.''
+
+\paragraph{A theory of composite experience curves.}
+We begin with a theoretical result that, to our knowledge, has not been stated
+in this literature. Suppose a technology's unit cost is the sum of $K$
+components, each of which independently obeys Wright's law with its own
+learning elasticity $b_k$. Then the \emph{aggregate} does not obey Wright's
+law. Its local learning elasticity is the cost-share-weighted mean of the
+component elasticities, and --- this is the substantive part --- it declines
+over time at a rate exactly equal to the share-weighted \emph{variance} of the
+component elasticities:
+\[
+\frac{d\beta(Q)}{d\ln Q} \;=\; -\operatorname{Var}_s(b) \;\le\; 0 .
+\]
+This is the same algebra that generates Fisher's fundamental theorem and the
+Price equation, applied to cost shares rather than gene frequencies. Its
+economic content is that saturation is \emph{generic}: any composite technology
+whose parts improve at different rates must exhibit a declining measured
+learning rate, converging to the rate of its slowest-improving component. If
+any component does not improve at all --- balance-of-system costs, permitting,
+land acquisition, grid connection, financing --- the technology has a finite
+cost floor, and the plateau is real. Baumol's cost disease, transposed from
+sectors to components.
+
+The corollary matters for how one thinks about innovation policy. Because
+$\lim_{Q\to\infty}\beta(Q)=\min_k b_k$, an innovation that accelerates a
+fast-learning component --- a better photovoltaic cell, a cheaper cathode ---
+brings the plateau \emph{forward} but does not move it \emph{down}. Only an
+innovation that speeds up the slowest component changes the terminal state. The
+marginal value of innovation, evaluated against the terminal cost of the
+transition, is highest exactly where learning has historically been slowest.
+
+\paragraph{The data reject the prediction --- and the reason is instructive.}
+Proposition~\ref{prop:sat} makes a sharp prediction: measured learning
+elasticities should fall. Across seven technologies and half a century of data
+they do the opposite. The fifteen-year rolling elasticity for onshore wind
+rises from 0.09 to 0.81; for solar modules from 0.43 to 0.57; for offshore
+wind from $-0.03$ to 0.34. All three trends are significant at the 1\% level.
+Formal curvature tests agree: adding a quadratic term in log cumulative
+deployment yields a \emph{negative} and significant coefficient for four of
+seven technologies, indicating acceleration rather than saturation. Structural
+two-component models, which nest Wright's law, are rejected against it on the
+Bayesian information criterion for every technology, and lose badly out of
+sample --- for solar modules the ten-year-ahead root mean squared forecast
+error is 0.49 log points under Wright's law and 0.86 under the two-component
+alternative.
+
+A naive reading would be that clean technologies are learning ever faster. The
+correct reading is that the experience-curve slope is not a structural
+parameter at all. If log cost falls at $g$ per year and log deployment grows at
+$m$ per year, the ordinary least squares regression of log cost on log
+deployment returns $g/m$ by construction, whether or not any learning-by-doing
+mechanism operates. The elasticity therefore rises mechanically whenever
+deployment growth decelerates. In our data the correlation between the
+estimated elasticity and $g/m$ across rolling windows is 0.9987 for solar
+modules, 0.9993 for onshore wind and 0.9998 for offshore wind; and deployment
+growth has decelerated significantly for both wind technologies (onshore wind:
+from 0.43 to 0.12 log points per year, $t=-9.07$). The entire ``acceleration''
+is deployment deceleration in disguise.
+
+This is Nordhaus's \citeyearpar{nordhaus2014learning} identification critique,
+sharpened and quantified. Because log cumulative deployment is close to linear
+in calendar time, experience and time are nearly collinear: the variance
+inflation factor in a specification containing both reaches 134 for geothermal,
+86 for bioenergy and 66 for solar modules. When the two are horse-raced out of
+sample, which one wins is technology-specific and economically consequential: a
+pure calendar-time trend forecasts onshore wind costs \emph{roughly twice as
+accurately} as Wright's law at every horizon from one to ten years (RMSE ratio
+0.55--0.58), whereas for solar modules Wright's law is roughly twice as
+accurate as the time trend (ratio 1.58--1.93). Since the learning-by-doing
+rationale for deployment subsidies rests on costs responding to cumulative
+deployment rather than to the calendar, this asymmetry has direct policy
+content.
+
+\paragraph{The plateau is invisible.}
+If the elasticity is not identified, neither is the floor. We quantify this
+with Monte Carlo experiments calibrated to each technology's actual deployment
+path, sample size and residual variance. We simulate technologies that
+genuinely do have a cost floor and ask how often the standard tests find it.
+For solar modules --- fifty annual observations spanning fifteen log points of
+cumulative capacity, about as favourable a case as this literature offers --- a
+floor set at 25\% of terminal cost is detected 16\% of the time. For onshore
+wind it is detected 2\% of the time, which is to say never: below the nominal
+size of the test. Extending the deployment path forward, solar modules reach
+80\% power after roughly four further doublings of cumulative capacity, about
+twelve years at current growth. Onshore wind does not reach 80\% power after
+twelve further doublings, which at its current and decelerating growth rate is
+roughly seventy-six years.
+
+We therefore decline to report a point estimate of the plateau and report an
+identified set instead: the range of cost floors the data cannot reject at
+conventional levels. That set runs from zero to 13\% of the 2024 cost for solar
+modules, zero to 38\% for onshore wind, and zero to 96\% for offshore wind. For
+offshore wind the data cannot distinguish a technology with decades of cost
+decline ahead of it from one that has already arrived at its floor.
+
+\paragraph{Artificial intelligence is not clean-directed.}
+The optimistic account holds that AI will lower the plateau by accelerating
+materials discovery. We test the premise on which any such effect depends:
+that AI research effort is actually being directed at clean technology. Using
+OpenAlex, we construct counts of scholarly works whose primary topic is a clean
+or fossil energy technology and whose title or abstract indicates the use of
+machine-learning methods, by country and year, 1996--2024.
+
+AI has indeed diffused into energy research, and fast: the AI-intensive share of
+clean-energy research rises thirty-fold, from 0.23\% in 1996 to 6.98\% in 2024.
+But it has diffused at least as fast into fossil-energy research, which stands
+at 8.70\% in 2024. Fossil research is the more AI-intensive field in 24 of the
+29 years in our sample, by 32 log points on average ($t=-2.81$), and the gap
+shows no tendency to close ($t=-0.09$). This is what the theory of directed
+technical change predicts \citep{acemoglu2012,aghion2016}: absent a policy
+wedge, research follows market size, and hydrocarbon markets remain large. AI
+is no exception to the rule; it is an instance of it.
+
+Corollary~\ref{cor:traverse} sharpens the question one level further. Within
+clean energy, only innovation in the slowest-learning component can change the
+terminal cost; innovation in the fast-learning module or cell merely brings the
+plateau forward. Splitting the clean corpus into materials topics and
+system-integration topics, we find the accumulated effort is in the right
+place --- 11.5\% of systems papers are AI-flagged in 2024 against 3.9\% of
+materials papers, with solar resource forecasting at 37.9\% against 1.8\% for
+perovskites --- but that the margin is moving the wrong way. Materials AI
+intensity has grown thirty-seven-fold since 1996 against fifteen-fold for
+systems, and the materials share of AI-flagged clean-energy work tripled from
+11\% in 2012 to 33\% in 2024. On our theory, that is a shift from the margin
+that could lower the plateau toward the margin that can only bring it forward.
+
+We also examine whether national AI research intensity predicts faster cost
+declines, faster deployment, or falling grid carbon intensity, in a panel of up
+to 78 countries. It does not, robustly. A shift-share instrument built from
+pre-2006 research exposure interacted with the global compute frontier is weak
+in every specification (first-stage $F$ between 0.4 and 4.6), so we report
+these results as inconclusive rather than as evidence of a null.
+
+\paragraph{Implications.}
+Three follow. First, for climate-economy modelling: the practice of imposing a
+floor cost, or of calibrating an endogenous learning module to a point estimate
+of the learning rate, is imposing rather than estimating. The honest object is a
+set, and it is wide. Since \citet{nordhaus2014learning} showed that overstated
+learning coefficients bias optimisation models toward the technologies that are
+misspecified as fast learners, and \citet{baumgartner2024} showed that
+saturating models which pass in-sample tests routinely fail out of sample, the
+discipline we propose --- report the identified set, validate out of sample ---
+is a natural synthesis of both critiques.
+
+Second, for the direction of innovation policy: because only the slowest
+component governs the terminal cost, and because AI is currently no more
+directed at clean technology than at fossil technology, there is no mechanism
+by which AI lowers the plateau automatically. If policymakers want AI to change
+the terminal cost of the transition rather than merely its timing, the target
+is the stagnant, information- and coordination-intensive components of system
+cost, and the direction of effort has to be induced rather than assumed.
+
+Third, for international environmental policy: the relevant question is not
+where the plateau sits in the abstract but where it sits relative to the fossil
+alternative. On this the news is better than the identification results might
+suggest. Using the latest IRENA national cost data, the cheapest clean option
+already undercuts the \emph{cheapest} new fossil generation in 17 of 46
+countries, covering 63\% of world electricity demand, and undercuts the average
+new fossil plant in 44 of 46, covering 84\%. Where that inequality holds,
+decarbonising the power sector ceases to be a public-goods problem: no
+transfer, sanction or club is needed to sustain what is already privately
+optimal. Our estimates locate the binding constraint elsewhere --- in
+integration costs, which at the high end of the plausible range ($4\phantom{.}$
+US cents per kWh) are sufficient to reverse the comparison against cheap gas in
+every country in the sample.
+
+\paragraph{Related literature.}
+The paper sits at the intersection of four strands. On experience curves it
+builds on \citet{wright1936}, \citet{arrow1962}, \citet{nemet2006},
+\citet{rubin2015}, \citet{kavlak2018} and the forecasting programme of
+\citet{farmer2016}, \citet{lafond2018} and \citet{way2022}. Our identification
+results extend \citet{nordhaus2014learning} and connect to
+\citet{witajewski2015}; the emphasis on out-of-sample validation follows
+\citet{baumgartner2024}, and our finding that wind and solar are described by
+different laws complements the component-level decomposition of
+\citet{baumgartner2026}, who reach a floor for wind by a different and, we
+argue, more informative route --- component data rather than aggregate curves.
+On directed technical change we draw on \citet{acemoglu2012},
+\citet{acemoglu2016}, \citet{aghion2016} and \citet{popp2002}. On AI and
+innovation we engage \citet{cockburn2019}, \citet{aghion2019ai},
+\citet{acemoglu2025ai} and, on the contested question of AI's actual yield in
+materials science, the contrast between \citet{merchant2023} and the sceptical
+reassessment of \citet{cheetham2024}. On climate policy under technological
+uncertainty we build on \citet{goulder2000}, \citet{fischer2008},
+\citet{gillingham2018} and, for the international dimension,
+\citet{barrett1994} and \citet{nordhaus2015clubs}.
+
+Section~\ref{sec:theory} develops the theory. Section~\ref{sec:data} describes
+the data. Section~\ref{sec:curves} estimates experience curves and documents
+the anomaly. Section~\ref{sec:ident} explains it and establishes the
+invisibility of the plateau. Section~\ref{sec:ai} turns to artificial
+intelligence. Section~\ref{sec:policy} projects the plateau and draws out the
+policy content. Section~\ref{sec:conclusion} concludes.
+
+%=============================================================================
+\section{A Theory of Composite Experience Curves}
+\label{sec:theory}
+%=============================================================================
+
+\subsection{Setup}
+
+Consider a technology whose unit cost at cumulative experience $Q$ is the sum
+of $K$ component costs,
+\begin{equation}
+c(Q) \;=\; \sum_{k=1}^{K} c_k(Q), \qquad
+c_k(Q) \;=\; a_k\,Q^{-b_k},
+\label{eq:setup}
+\end{equation}
+with $a_k>0$ and learning elasticities ordered
+$b_1 > b_2 > \cdots > b_K \ge 0$. Each component independently obeys Wright's
+law. For a photovoltaic system the components are the module, the inverter and
+mounting hardware, the installation labour, the permitting and interconnection
+process, and the cost of capital; for a wind farm, the turbine, the foundation
+and balance of plant, and operation and maintenance. The assumption that each
+component obeys Wright's law is the maintained hypothesis of the entire
+experience-curve literature, applied one level further down.
+
+Define cost shares $s_k(Q) \equiv c_k(Q)/c(Q)$, and let $\mathbb{E}_s$ and
+$\operatorname{Var}_s$ denote the mean and variance taken with respect to the
+share distribution $\{s_k\}$. The object of interest is the \emph{local
+learning elasticity},
+\begin{equation}
+\beta(Q) \;\equiv\; -\frac{d\ln c(Q)}{d\ln Q},
+\end{equation}
+which is what an econometrician recovers from a log-log regression of cost on
+cumulative deployment over a short window.
+
+\subsection{Compositional saturation}
+
+\begin{proposition}[Compositional saturation]
+\label{prop:sat}
+Under \eqref{eq:setup}:
+\begin{enumerate}
+\item[(i)] $\beta(Q) = \mathbb{E}_s[b] = \sum_k s_k(Q)\,b_k$;
+\item[(ii)] $\dfrac{d\beta(Q)}{d\ln Q} = -\operatorname{Var}_s(b) \le 0$, with
+equality if and only if all $b_k$ are equal;
+\item[(iii)] $\lim_{Q\to\infty}\beta(Q) = b_K = \min_k b_k$, and
+$\lim_{Q\to\infty} s_K(Q) = 1$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (i), $d c/d\ln Q = \sum_k dc_k/d\ln Q = -\sum_k b_k c_k$, so
+$\beta = -d\ln c/d\ln Q = \sum_k b_k c_k / c = \sum_k s_k b_k$.
+For (ii), note $d\ln c_k/d\ln Q = -b_k$ and $d \ln c / d\ln Q = -\beta$, hence
+$d\ln s_k/d\ln Q = \beta - b_k$ and $ds_k/d\ln Q = s_k(\beta - b_k)$.
+Therefore
+\[
+\frac{d\beta}{d\ln Q} = \sum_k b_k \frac{ds_k}{d\ln Q}
+= \sum_k b_k s_k(\beta - b_k)
+= \beta\sum_k s_k b_k - \sum_k s_k b_k^2
+= \beta^2 - \mathbb{E}_s[b^2] = -\operatorname{Var}_s(b).
+\]
+For (iii), for $j<K$ the ratio $c_j/c_K = (a_j/a_K)Q^{-(b_j-b_K)}\to 0$ since
+$b_j > b_K$; hence $s_K \to 1$ and $\beta \to b_K$.
+\end{proof}
+
+Part (ii) is the substantive result. The measured learning elasticity of any
+composite technology is a share-weighted mean that must fall, and it falls at a
+rate given by the dispersion of the underlying component rates. The mechanism
+is selection: fast-learning components shrink as a share of cost precisely
+because they are fast, so the aggregate is progressively dominated by its
+laggards. Nothing about diminishing returns to research, exhaustion of ideas
+\citep{bloom2020}, or physical limits is required. Heterogeneity alone
+suffices.
+
+It is worth being clear about how this differs from the two standard accounts
+of technological saturation. In the diffusion tradition running from
+\citet{griliches1957}, the S-curve arises because adoption is bounded by market
+size; saturation is a statement about quantities, not costs. In the endogenous
+growth tradition \citep{romer1990,jones1995}, the rate of progress falls
+because research runs into diminishing returns in the production of ideas.
+Proposition~\ref{prop:sat} requires neither. It is a pure aggregation result:
+even if every component's research technology is stationary and every market
+unbounded, the measured elasticity of the composite falls, because the weights
+move.
+
+\begin{corollary}[The plateau]
+\label{cor:plateau}
+If $b_K = 0$ --- some component does not improve with experience --- then
+$c(Q)\to a_K > 0$. The technology has a finite cost floor and its cost path
+plateaus. If $b_K>0$, cost falls to zero, but the log-log experience curve is
+strictly convex throughout.
+\end{corollary}
+
+\begin{corollary}[Traverse versus frontier]
+\label{cor:traverse}
+$\partial \beta(Q)/\partial b_k = s_k(Q) > 0$ for all $k$, but
+$\partial \left[\lim_{Q\to\infty}\beta\right]/\partial b_k = 0$ for all $k<K$.
+An innovation raising the learning rate of any component other than the slowest
+accelerates the approach to the plateau without lowering it. Only an
+innovation raising $b_K$ alters the terminal cost.
+\end{corollary}
+
+Corollary~\ref{cor:traverse} is where the paper's treatment of artificial
+intelligence begins. It says that the widely-discussed channel through which AI
+improves the green transition --- machine-learning-accelerated discovery of
+photovoltaic absorbers, catalysts and battery chemistries, in the manner that
+\citet{jumper2021} achieved for protein structure
+\citep{merchant2023,szymanski2023} --- operates, if it operates at all, on a
+component whose cost share is already falling and heading to zero. Such
+innovation is valuable: it brings the transition forward, and in a
+carbon-budget world timing is worth a great deal. But it cannot change where
+the transition ends. Only progress on the components that have historically
+refused to improve can do that.
+
+\subsection{Plateau timing}
+
+With two components the model is tractable in closed form. Writing
+$s_1(Q) = \left[1 + (a_2/a_1)Q^{\,b_1-b_2}\right]^{-1}$ and
+$\beta(Q) = b_2 + (b_1-b_2)s_1(Q)$:
+
+\begin{proposition}[Plateau date]
+\label{prop:date}
+Fix a threshold $\bar\beta \in (b_2, b_1)$ and define the plateau as the
+experience level $Q^*$ at which $\beta(Q^*) = \bar\beta$. Then
+\begin{equation}
+Q^* \;=\; \left[\frac{a_1}{a_2}\cdot\frac{b_1-\bar\beta}
+{\bar\beta-b_2}\right]^{\frac{1}{b_1-b_2}} .
+\label{eq:qstar}
+\end{equation}
+$Q^*$ is increasing in the initial cost share of the fast component $a_1/a_2$
+and decreasing in the spread $b_1 - b_2$.
+\end{proposition}
+
+Two comparative statics are worth stating. A technology dominated at the outset
+by a fast-learning component plateaus late, because it takes many doublings for
+the laggard to take over. And a technology whose components learn at similar
+rates plateaus late as well, because $\operatorname{Var}_s(b)$ is small and the
+elasticity erodes slowly. The technologies that plateau early are those with a
+large spread and an early-dominant laggard --- which is, empirically, what
+onshore wind looks like once the turbine is separated from the balance of
+plant \citep{baumgartner2026}.
+
+\subsection{What the econometrician recovers}
+
+Proposition~\ref{prop:sat} is a statement about a structural object. What can be
+recovered from data? The following negative result organises
+Section~\ref{sec:ident} and is, we think, the practical heart of the paper.
+
+\begin{proposition}[Non-identification of the learning elasticity]
+\label{prop:ident}
+Suppose log deployment and log cost are each log-linear in calendar time over
+the sample,
+\[
+\ln Q_t = q_0 + m t, \qquad \ln c_t = k_0 - g t, \qquad m>0,
+\]
+and let $\hat b$ be the ordinary least squares slope from regressing
+$-\ln c_t$ on $\ln Q_t$. Then:
+\begin{enumerate}
+\item[(i)] $\hat b = g/m$ exactly, for any data-generating process consistent
+with these two trends, whether or not cumulative experience causally affects
+cost;
+\item[(ii)] if $g$ is constant and $m$ declines over time, $\hat b$ computed on
+rolling windows rises monotonically;
+\item[(iii)] the Wright specification $\ln c = \alpha + \beta \ln Q$ and the
+Moore specification $\ln c = \alpha' - \gamma t$ are observationally
+equivalent, and the parameters of a specification containing both are not
+separately identified.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(i) With $\ln Q_t$ an affine function of $t$ and $\ln c_t$ an affine function
+of $t$, both series lie exactly on a line in $(\ln Q, -\ln c)$ space with slope
+$g/m$; OLS recovers it exactly. (ii) Immediate from (i). (iii) $\ln Q_t$ and
+$t$ are perfectly collinear, so the design matrix of the encompassing
+regression is singular.
+\end{proof}
+
+Identification of $b$ separately from a calendar-time trend therefore requires
+variation in $\ln Q$ that is orthogonal to $t$: episodes in which deployment
+departs from log-linear growth. Such episodes exist --- the German feed-in
+tariff, the Chinese manufacturing build-out, the post-2010 collapse in module
+prices --- but they are few, and Section~\ref{sec:ident} shows they are not
+enough.
+
+%=============================================================================
+\section{Data}
+\label{sec:data}
+%=============================================================================
+
+Every dataset used here is public and free of licensing or registration
+requirements, which makes the results replicable by anyone with an internet
+connection. The replication package downloads each source from its canonical
+endpoint and records a SHA-256 hash of every file, so that a future replicator
+can detect whether an upstream source has been revised.
+
+\paragraph{Technology costs and deployment.}
+Solar photovoltaic module prices and cumulative installed capacity, 1975--2024,
+come from Our World in Data's compilation of \citet{nemet2006},
+\citet{farmer2016} and IRENA. This is the canonical long series in this
+literature: fifty annual observations spanning module prices from
+\$128.27 to \$0.26 per watt and cumulative capacity from 0.54~MW to
+1{,}852{,}359~MW, or 15.0 natural log points of experience.
+
+Levelised costs of electricity by technology, 1984--2024, come from IRENA
+\citep{irena2024} via Our World in Data, covering onshore wind (41 years),
+offshore wind (25),
+concentrated solar power, solar photovoltaics, geothermal and bioenergy (15--18
+years each), for the world and for 46 individual countries. Cumulative
+installed capacity by technology, 2000--2024, is IRENA's. Lithium-ion battery
+cell prices, 1991--2024, come from \citet{ziegler2021} and BloombergNEF via Our
+World in Data.
+
+Onshore wind LCOE begins in 1984 but IRENA's capacity series begins in 2000. We
+extend cumulative wind capacity backwards using global wind generation, which
+is available from the 1980s, and the identity $G_t = Q_t \cdot \mathrm{CF}
+\cdot 8760/1000$. Estimating a single capacity factor on the 2000--2024 overlap
+gives $\mathrm{CF}=0.269$ with an overlap $R^2$ of 0.993; the back-cast is used
+only for the pre-2000 years.
+
+\paragraph{Innovation.}
+We measure the diffusion of artificial intelligence into energy research with
+OpenAlex \citep{priem2022}, a fully open bibliographic index. We define a
+\emph{clean} corpus as all works whose OpenAlex primary topic is one of 21
+low-carbon energy topics --- photovoltaic materials and systems, wind energy
+and turbine control, battery materials, electrocatalysis, microgrids, smart
+grids, power-system optimisation, geothermal and electric vehicles --- and a
+\emph{fossil} corpus as all works whose primary topic is one of five
+hydrocarbon topics: drilling and well engineering, enhanced oil recovery,
+hydraulic fracturing, combustion engines, and mining and gasification. A work
+is flagged as AI-using if its title or abstract contains any of nine
+machine-learning phrases. Counts are collected by country and year for
+1996--2024. Full topic identifiers and query strings are in the replication
+package's configuration file.
+
+Two measurement concerns deserve statement. First, one clean topic
+(``Solar Radiation and Photovoltaics'') is classified by OpenAlex within the
+artificial intelligence subfield, so its AI share is mechanically high; we
+report all results with and without it, and the qualitative conclusions are
+unchanged (the 2024 clean AI share falls from 6.98\% to 6.09\%). Second,
+keyword flags capture stated method, not method quality or importance. Our
+claims are accordingly about the \emph{direction of research effort}, not about
+realised productivity.
+
+The global frontier of AI capability is measured by the maximum training
+compute of any model published in a given year, from Epoch AI's Notable AI
+Models database \citep{epoch2024,sevilla2022}, taken as a running maximum.
+
+\paragraph{Macroeconomic, energy and emissions data.}
+Country-year GDP at purchasing power parity, population and research and
+development expenditure come from the World Bank's World Development
+Indicators. Electricity generation by source, electricity demand and grid
+carbon intensity come from Our World in Data's energy and emissions datasets,
+which compile the Energy Institute Statistical Review, Ember and the Global
+Carbon Project \citep{owid2025energy,friedlingstein2023}. The assembled
+country-year panel contains 2{,}349 observations on 81 countries; 562
+country-years have both an AI intensity measure and an onshore wind LCOE, and
+1{,}172 have both AI intensity and grid carbon intensity.
+
+%=============================================================================
+\section{Experience Curves for Clean Energy Technologies}
+\label{sec:curves}
+%=============================================================================
+
+\subsection{Wright's law and a test for curvature}
+
+We begin with the standard specification,
+$\ln c_t = \alpha + \beta \ln Q_t + \varepsilon_t$, estimated with
+Newey--West standard errors \citep{newey1987}, and its natural extension,
+\begin{equation}
+\ln c_t = \alpha + \beta\,\widetilde{\ln Q}_t
++ \gamma\,\widetilde{\ln Q}_t^{\,2} + \varepsilon_t,
+\label{eq:curv}
+\end{equation}
+where $\widetilde{\ln Q}$ is centred. Proposition~\ref{prop:sat} predicts
+$\gamma > 0$: the log-log curve should be convex, flattening as experience
+accumulates. Wright's law is the restriction $\gamma = 0$.
+
+Table~\ref{tab:wright} reports both. The Wright fits are unremarkable and
+consistent with the literature: a learning elasticity of 0.387 for solar
+modules, implying a 23.5\% cost reduction per doubling of cumulative capacity,
+and 0.194 for onshore wind, implying 12.6\%. Figure~\ref{fig:curve}(a) plots
+the solar experience curve, which is as close to a textbook straight line as
+this literature possesses ($R^2 = 0.979$ over fifty years and fifteen log
+points).
+
+The curvature tests, however, go decisively the wrong way. The estimated
+$\gamma$ is \emph{negative} and significant at the 1\% level for concentrated
+solar power, geothermal, offshore wind and onshore wind, and negative and
+marginally significant for solar modules. Only bioenergy and utility solar
+show the predicted positive sign, and neither is significant. Rather than
+flattening, the experience curves are steepening.
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{Wright's law and tests for curvature}
+\label{tab:wright}
+\small
+\begin{tabular}{lrcccccc}
+\toprule
+& & & \multicolumn{2}{c}{Wright's law} & \multicolumn{2}{c}{Curvature}
+& \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Technology & $N$ & Years & $\hat b$ & $R^2$ & $\hat\gamma$ & $p$
+& $\rho(\ln Q,t)$ \\
+\midrule
+Solar PV module    & 50 & 1975--2024 & 0.387 & 0.979 & $-0.006$ & 0.069 & 0.992 \\
+                   &    &            & (0.012) &     & (0.003)  &       &       \\
+Onshore wind       & 41 & 1984--2024 & 0.194 & 0.822 & $-0.022$ & 0.000 & 0.965 \\
+                   &    &            & (0.030) &     & (0.005)  &       &       \\
+Offshore wind      & 25 & 2000--2024 & 0.124 & 0.513 & $-0.046$ & 0.000 & 0.989 \\
+                   &    &            & (0.037) &     & (0.008)  &       &       \\
+Solar PV (utility) & 15 & 2010--2024 & 0.665 & 0.987 & $\phantom{-}0.029$ & 0.190 & 0.994 \\
+                   &    &            & (0.025) &     & (0.022)  &       &       \\
+CSP                & 15 & 2010--2024 & 0.759 & 0.690 & $-0.848$ & 0.000 & 0.879 \\
+                   &    &            & (0.148) &     & (0.143)  &       &       \\
+Geothermal         & 17 & 2007--2024 & 0.060 & 0.004 & $-3.006$ & 0.003 & 0.996 \\
+                   &    &            & (0.213) &     & (1.000)  &       &       \\
+Bioenergy          & 15 & 2010--2024 & 0.194 & 0.177 & $\phantom{-}0.284$ & 0.541 & 0.994 \\
+                   &    &            & (0.080) &     & (0.466)  &       &       \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} Dependent variable is log unit cost (2023 USD per watt for
+solar modules, per kWh otherwise). $\hat b$ is the Wright learning elasticity;
+$\hat\gamma$ is the coefficient on the squared centred log of cumulative
+deployment in \eqref{eq:curv}. Newey--West standard errors in parentheses,
+lag length $4(N/100)^{2/9}$. Proposition~\ref{prop:sat} predicts
+$\gamma>0$. The last column reports the correlation between log cumulative
+deployment and calendar time.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_experience_curve.pdf}
+\caption{The solar photovoltaic experience curve, 1975--2024. Panel (a) plots
+module price against cumulative installed capacity on log scales, shaded by
+year, with the fitted Wright's law. Panel (b) plots the residuals from that fit
+against calendar time; the long, slow swings are the departures from a constant
+learning rate that Section~\ref{sec:ident} shows are uninformative about
+saturation.}
+\label{fig:curve}
+\end{figure}
+
+\subsection{Rolling learning elasticities}
+
+Curvature tests impose a functional form. A more transparent look at the same
+question estimates Wright's law on rolling fifteen-year windows and asks
+whether the elasticity trends. Proposition~\ref{prop:sat} predicts a decline.
+
+Figure~\ref{fig:rolling} shows the opposite, unambiguously. For onshore wind
+the elasticity rises from 0.093 in the earliest window to 0.812 in the latest;
+for solar modules from 0.426 to 0.570; for offshore wind from $-0.031$ to
+0.340. Regressing the rolling elasticity on mean log experience within
+technology gives positive slopes significant at the 1\% level in all three
+cases (offshore wind 0.155, $t=17.6$; onshore wind 0.077, $t=3.30$; solar
+modules 0.026, $t=2.58$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{fig2_rolling_learning.pdf}
+\caption{Rolling fifteen-year learning elasticities. Shaded bands are 95\%
+Newey--West confidence intervals. Proposition~\ref{prop:sat} predicts these
+lines should slope downward; all three slope upward, significantly.}
+\label{fig:rolling}
+\end{figure}
+
+\subsection{Structural models and out-of-sample validation}
+
+We next estimate the two-component model of Section~\ref{sec:theory} directly,
+\[
+\ln c_t = \ln\!\left[a_1 Q_t^{-b_1} + a_2 Q_t^{-b_2}\right] + \varepsilon_t,
+\]
+by nonlinear least squares in logs, alongside an explicit floor model
+$c = \phi + (c_0-\phi)Q^{-\beta}$. Confidence intervals come from a
+moving-block bootstrap \citep{kunsch1989}, which preserves the strong serial
+dependence in cost residuals, and from profile likelihood for $b_2$, whose
+profile is markedly asymmetric.
+
+Table~\ref{tab:struct} reports the results, and they are uniformly negative for
+saturation. The two-component model never improves on Wright's law by a
+margin that would justify its two extra parameters: the Bayesian information
+criterion prefers Wright's law for every technology, and the nested $F$ test
+never rejects ($p = 0.89$ for solar modules, $p = 1.00$ for both wind
+technologies). The estimated floor $\hat\phi$ is zero in every case. The
+profile-likelihood interval for the asymptotic learning rate $b_2$ spans the
+entire admissible grid $[0, 1.2]$ for all three technologies: the data are
+consistent with essentially any terminal behaviour.
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{Structural estimates: two-component and floor models}
+\label{tab:struct}
+\small
+\begin{tabular}{lrccccccc}
+\toprule
+& & \multicolumn{2}{c}{Two-component} & \multicolumn{2}{c}{Tests vs.\ Wright}
+& \multicolumn{3}{c}{BIC} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-9}
+Technology & $N$ & $\hat b_1$ & $\hat b_2$ \,[profile 95\%]
+& $F$ & $p$ & Wright & 2-comp. & Floor \\
+\midrule
+Solar PV module & 50 & 2.330 & 0.386 \,[0.00, 1.20] & 0.11 & 0.892
+& $-138.1$ & $-130.5$ & $-134.2$ \\
+Onshore wind    & 41 & 0.970 & 0.194 \,[0.00, 1.20] & 0.00 & 1.000
+& $-97.2$  & $-89.8$  & $-93.5$ \\
+Offshore wind   & 25 & 1.386 & 0.124 \,[0.00, 1.20] & 0.00 & 1.000
+& $-63.1$  & $-56.7$  & $-59.9$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} Nonlinear least squares in logs, multi-start. $b_1$ and
+$b_2$ are the fast and slow component learning elasticities; the bracketed
+interval is a profile-likelihood 95\% interval for $b_2$ over the grid
+$[0,1.2]$, and covers the whole grid in every case. $F$ and $p$ test the
+two-parameter Wright restriction. Lower BIC is preferred. The estimated
+explicit floor $\hat\phi$ is zero for all three technologies.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Following \citet{baumgartner2024}, we also validate out of sample, using
+expanding windows with a minimum training length of fifteen observations.
+Table~\ref{tab:backtest} reports root mean squared forecast errors in log
+points. For solar modules Wright's law dominates at every horizon, and the
+margin widens with the horizon: at ten years ahead the RMSE is 0.49 log points
+under Wright's law against 0.86 for the two-component model and 1.12 for the
+floor model. Saturating models do not merely fail to improve on Wright's law;
+extrapolated forward, they are actively worse. For the two wind technologies
+the three models are statistically indistinguishable, with paired tests in the
+spirit of \citet{diebold1995} never rejecting at the 5\% level.
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{Out-of-sample forecast accuracy (RMSE, log points)}
+\label{tab:backtest}
+\small
+\begin{tabular}{llrccccc}
+\toprule
+Technology & Horizon & $N$ & Wright & Two-comp. & Floor & $p$ (2-comp.\ vs.\ Wright) \\
+\midrule
+Solar PV module & 1 yr  & 34 & \textbf{0.289} & 0.305 & 0.314 & 0.73 \\
+                & 3 yr  & 33 & \textbf{0.350} & 0.442 & 0.477 & 0.29 \\
+                & 5 yr  & 31 & \textbf{0.402} & 0.588 & 0.644 & 0.22 \\
+                & 10 yr & 26 & \textbf{0.492} & 0.862 & 1.117 & 0.11 \\
+\addlinespace
+Onshore wind    & 1 yr  & 25 & \textbf{0.346} & 0.347 & 0.346 & 0.09 \\
+                & 5 yr  & 22 & \textbf{0.485} & 0.489 & 0.486 & 0.12 \\
+                & 10 yr & 17 & \textbf{0.619} & 0.623 & 0.621 & 0.09 \\
+\addlinespace
+Offshore wind   & 1 yr  &  9 & 0.390 & \textbf{0.381} & \textbf{0.381} & 0.20 \\
+                & 5 yr  &  6 & 0.690 & \textbf{0.663} & \textbf{0.663} & 0.17 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} Expanding-window forecasts, minimum training sample fifteen
+observations. Bold marks the lowest RMSE in each row. The final column reports
+the $p$-value of a paired test of equal squared forecast error between the
+two-component model and Wright's law, with HAC standard errors.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{A component decomposition for solar}
+
+Corollary~\ref{cor:plateau} says a plateau requires a stagnant component. We
+can look for one directly in solar, where the fast component is observed. The
+levelised cost of a capital-intensive generator is
+$L = (I\cdot\mathrm{CRF} + O)/Y$, with $I$ the installed cost, $\mathrm{CRF}$
+the capital recovery factor, $O$ annual operating cost and $Y$ annual yield.
+Splitting $I$ into the module $M$ and everything else gives
+$L = M\cdot\mathrm{CRF}/Y + L_{\text{residual}}$. Using IRENA's global
+weighted-average assumptions (7.5\% cost of capital, 25-year life, 16.5\%
+capacity factor) and the observed module price series, we recover the residual
+by subtraction.
+
+The result cuts against a near-term solar plateau. Over 2010--2024 the module
+component's experience elasticity is 0.570 and the residual's is 0.718: the
+non-module part of solar cost has been falling \emph{faster} than the module,
+not slower. The module's share of levelised cost is essentially flat, 36.4\% in
+2010 and 37.6\% in 2024. There is, on this evidence, no stagnant component in
+solar --- which is exactly what \citet{baumgartner2026} find with far richer
+component data, and is the reason their projections have solar continuing to
+fall exponentially while wind approaches a floor.
+
+%=============================================================================
+\section{Identification: The Invisible Plateau}
+\label{sec:ident}
+%=============================================================================
+
+\subsection{The elasticity is a ratio of two trends}
+
+Proposition~\ref{prop:ident} says that if both series are log-linear in time,
+the estimated experience elasticity is mechanically $g/m$, the ratio of the
+cost-decline rate to the deployment-growth rate. We test this directly. For
+each rolling window we estimate three numbers: the annual log cost decline $g$,
+the annual log deployment growth $m$, and the Wright elasticity $\hat b$.
+
+Figure~\ref{fig:ident}(a) plots $\hat b$ against $g/m$. The points lie on the
+45-degree line. The correlation is 0.9987 for solar modules, 0.9993 for onshore
+wind and 0.9998 for offshore wind. The experience-curve slope contains no
+information beyond the two trends.
+
+Figure~\ref{fig:ident}(b) supplies the other half of the explanation.
+Deployment growth has decelerated markedly: for onshore wind from 0.427 to
+0.122 log points per year across windows ($t=-9.07$), for offshore wind from
+0.330 to 0.242 ($t=-6.10$). Solar module deployment growth shows no significant
+trend ($p=0.32$) --- and solar's rise in measured elasticity is correspondingly
+the smallest of the three. The ``acceleration of learning'' documented in
+Section~\ref{sec:curves} is deployment deceleration, arithmetically transformed.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3_identification.pdf}
+\caption{Why measured learning elasticities rise. Panel (a): the estimated
+elasticity plotted against the ratio of the cost-decline trend to the
+deployment-growth trend, across rolling windows; the points lie on the
+45-degree line. Panel (b): deployment growth rates over time, which have
+decelerated significantly for both wind technologies.}
+\label{fig:ident}
+\end{figure}
+
+\subsection{Wright versus Moore}
+
+If experience and time are nearly collinear, which of the two a modeller
+chooses is close to arbitrary in sample --- but not out of sample.
+Table~\ref{tab:horse} reports the horse race. The collinearity is severe:
+variance inflation factors of 134 for geothermal, 85 for bioenergy, 77 for
+utility solar and 66 for solar modules. In a specification containing both
+regressors the coefficients flip signs and significance in ways that have no
+economic interpretation, which is the standard signature of collinearity rather
+than of a substantive finding.
+
+Out of sample the two laws separate cleanly, and in opposite directions for
+different technologies. For onshore wind a pure calendar-time trend has a root
+mean squared error of 0.193 log points at one year against 0.346 for Wright's
+law --- a ratio of 0.56, sustained at every horizon out to ten years. For solar
+modules the ranking reverses just as sharply: 0.492 for Wright's law against
+0.950 for the time trend at ten years, a ratio of 1.93. Figure~\ref{fig:horse}
+displays this.
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{Wright's law versus a calendar-time trend}
+\label{tab:horse}
+\small
+\begin{tabular}{lrcccccc}
+\toprule
+& & \multicolumn{2}{c}{In-sample $R^2$} & \multicolumn{2}{c}{BIC}
+& & \multicolumn{1}{c}{OOS RMSE ratio} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){8-8}
+Technology & $N$ & Wright & Time & Wright & Time & VIF & (time $\div$ Wright), 10 yr \\
+\midrule
+Solar PV module & 50 & \textbf{0.979} & 0.949 & $\mathbf{-138.1}$ & $-93.1$
+& 65.6 & 1.93 \\
+Onshore wind    & 41 & 0.822 & \textbf{0.945} & $-97.2$ & $\mathbf{-145.1}$
+& 14.7 & 0.55 \\
+Offshore wind   & 25 & 0.513 & \textbf{0.584} & $-63.1$ & $\mathbf{-67.0}$
+& 46.3 & 1.08 \\
+Solar PV (util.)& 15 & \textbf{0.987} & 0.973 & $\mathbf{-68.5}$ & $-58.0$
+& 76.7 & --- \\
+CSP             & 15 & 0.690 & \textbf{0.906} & $-34.9$ & $\mathbf{-52.8}$
+& 4.4  & --- \\
+Geothermal      & 17 & 0.004 & \textbf{0.006} & $-54.1$ & $\mathbf{-54.2}$
+& 134.2 & --- \\
+Bioenergy       & 15 & \textbf{0.177} & 0.147 & $\mathbf{-62.0}$ & $-61.4$
+& 85.2 & --- \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} ``Wright'' regresses log cost on log cumulative deployment;
+``Time'' regresses log cost on calendar year. VIF is the variance inflation
+factor from including both regressors, $1/(1-\rho^2)$. The final column is the
+ratio of ten-year-ahead out-of-sample RMSE, time trend divided by Wright; a
+value above one favours Wright's law. Bold marks the preferred model.
+Technologies with too few observations for a ten-year backtest are shown with
+a dash.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{fig4_horserace.pdf}
+\caption{Out-of-sample accuracy of a calendar-time trend relative to Wright's
+law. Values above one favour Wright's law; below one favour the time trend.
+Solar and onshore wind are described by different laws.}
+\label{fig:horse}
+\end{figure}
+
+This asymmetry has a direct policy reading. The learning-by-doing case for
+deployment subsidies presumes that costs fall \emph{because} of cumulative
+deployment. For solar modules the data are consistent with that presumption and
+inconsistent with a pure time trend. For onshore wind they point the other way:
+the calendar-time model is markedly the better description and the better
+forecaster, which is what one would expect if wind cost reductions were driven
+by an exogenous flow of engineering advance --- larger rotors, taller towers,
+better siting software --- rather than by the accumulation of installed base.
+\citet{bolinger2022} reach a compatible conclusion for the United States by
+decomposing levelised costs into their drivers, finding that much of the
+apparent learning in wind is attributable to rising capacity factors rather
+than to falling capital costs.
+We state this as a robust description rather than as a causal claim: with a
+correlation of 0.965 between the two regressors, no observational design can
+settle the question definitively.
+
+\subsection{How much power is there to detect a plateau?}
+
+We now ask the question the literature has not: given the data that exist, how
+often would we \emph{find} a cost floor if one were really there?
+
+We simulate cost paths on each technology's actual deployment path, with its
+actual sample size and its actual residual standard deviation, under a
+data-generating process that genuinely has a floor. The floor is parameterised
+as a fraction of the terminal cost on the noiseless path, so ``0.50'' means the
+technology is already halfway to its floor by the end of the sample. We then
+apply the same three tests used in Section~\ref{sec:curves} --- the nested $F$
+test, the BIC comparison, and the curvature test --- and record how often each
+detects the floor.
+
+Table~\ref{tab:power} and Figure~\ref{fig:power}(a) report the results. Under
+the null of no floor all three tests have approximately correct size (rejection
+rates of 0.010--0.023). Under the alternative they have almost no power where
+it matters. For solar modules --- fifty observations over fifteen log points of
+experience, the most favourable case available --- a floor at 25\% of terminal
+cost is detected by the $F$ test 16\% of the time. For onshore wind it is
+detected 1.75\% of the time, which is below the nominal size of the test: the
+procedure is literally uninformative. Only when a technology is already at
+three-quarters of its floor does detection become reliable for solar, and even
+then onshore wind reaches only 9.5\%.\footnote{Power for onshore wind is
+non-monotonic in the floor fraction, peaking at 0.75 and falling at 0.90. At
+very high floor fractions the simulated cost path is nearly flat, and a flat
+path is fitted about equally well by Wright's law with a small elasticity, so
+the nested test loses power again at the top of the range.}
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{Monte Carlo power to detect a genuine cost floor}
+\label{tab:power}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{Solar PV module ($N=50$)}
+& \multicolumn{3}{c}{Onshore wind ($N=41$)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+True floor (\% of terminal cost) & $F$ test & BIC & Curvature
+& $F$ test & BIC & Curvature \\
+\midrule
+0\ \ (no floor: size) & 0.020 & 0.010 & 0.023 & 0.018 & 0.018 & 0.018 \\
+25\%                  & 0.160 & 0.113 & 0.210 & 0.018 & 0.018 & 0.043 \\
+50\%                  & 0.655 & 0.565 & 0.738 & 0.065 & 0.040 & 0.093 \\
+75\%                  & 1.000 & 0.990 & 1.000 & 0.095 & 0.075 & 0.160 \\
+90\%                  & 1.000 & 1.000 & 1.000 & 0.048 & 0.038 & 0.123 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} 400 replications per cell. Simulated cost paths use each
+technology's observed deployment path, sample size, Wright elasticity and
+residual standard deviation, with a genuine floor imposed at the stated
+fraction of terminal cost. Entries are rejection rates at the 5\% level (for
+BIC, the frequency with which the saturating model is preferred). The first
+row reports test size under the null of no floor.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{The detection horizon}
+
+How much more data would be needed? We extend each technology's deployment path
+forward by a growing number of doublings of cumulative capacity, at its own
+recent growth rate, and recompute power for a floor at 50\% of terminal cost.
+Figure~\ref{fig:power}(b) shows the result.
+
+Solar modules reach 80\% power after roughly four further doublings, which at
+current growth is about twelve additional years --- call it 2036. Onshore wind
+does not reach 80\% power within the range we simulate. After twelve further
+doublings, which at its current and decelerating growth rate is roughly
+seventy-six years, power has reached only 0.56. On the evidence of aggregate
+experience curves alone, \emph{whether onshore wind has a cost floor at half of
+today's cost is a question that will not be settled this century}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig5_power.pdf}
+\caption{The invisibility of the plateau. Panel (a): probability of detecting a
+genuine cost floor, by the size of the floor. Panel (b): how much additional
+deployment would be needed to reach 80\% power for a floor at half of terminal
+cost. Onshore wind does not get there.}
+\label{fig:power}
+\end{figure}
+
+This is a statement about a method, not about the world. It does not say that
+clean technologies have no floors; it says that aggregate experience curves
+cannot find them. The constructive implication is that the plateau must be
+identified from \emph{component-level} data --- from evidence that some
+specific input to system cost has stopped improving --- rather than from the
+curvature of an aggregate. That is precisely the route taken by
+\citet{baumgartner2026}, and our results should be read as an argument for
+generalising their approach rather than against their conclusion.
+
+%=============================================================================
+\section{The Direction of Artificial Intelligence in Energy Research}
+\label{sec:ai}
+%=============================================================================
+
+\subsection{Diffusion}
+
+Artificial intelligence has entered energy research at remarkable speed.
+Figure~\ref{fig:ai}(a) plots the share of works in each corpus that report using
+machine-learning methods. In the clean-energy corpus that share rises from
+0.23\% in 1996 to 6.98\% in 2024, a factor of thirty. Restricting the flag to
+deep-learning-era methods only --- deep learning, reinforcement learning,
+convolutional and graph neural networks, transformers --- gives a rise from
+0.03\% to 2.57\%, a factor of seventy-nine. Excluding the one topic that
+OpenAlex classifies inside the artificial-intelligence subfield leaves the
+picture essentially unchanged (0.24\% to 6.09\%).
+
+\subsection{But not toward clean technology}
+
+The premise of the optimistic account is that this effort is being directed at
+the green transition. It is not, at least not preferentially.
+Figure~\ref{fig:ai}(b) plots the gap between clean and fossil AI intensity. It
+is negative in 24 of the 29 years in the sample. Fossil-energy research was
+five times as AI-intensive as clean-energy research in 1996 (1.20\% against
+0.23\%), and in 2024 it remains more AI-intensive (8.70\% against 6.98\%). The
+mean log ratio is $-0.380$, significantly different from zero
+($t=-2.81$): over the sample as a whole, a clean-energy paper is about 32 log
+points less likely to use machine-learning methods than a fossil-energy paper.
+The gap shows no tendency to close: a linear trend in the gap is
+indistinguishable from zero ($t=-0.09$, $p=0.93$).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig6_ai_direction.pdf}
+\caption{Artificial intelligence in energy research, 1996--2024. Panel (a): the
+share of works using machine-learning methods, by corpus. Panel (b): the
+clean-minus-fossil gap in AI intensity, which is negative in 24 of 29 years and
+shows no trend.}
+\label{fig:ai}
+\end{figure}
+
+This is exactly what directed technical change predicts. In
+\citet{acemoglu2012} the direction of innovation responds to relative market
+size and relative prices; absent a corrective policy wedge, effort flows to the
+larger market, which reinforces incumbency. \citet{aghion2016} show the
+mechanism operating in the automobile industry, where clean innovation responds
+to tax-inclusive fuel prices. Our result extends the logic to a general-purpose
+research technology: AI does not escape the direction problem simply by being
+general-purpose. If anything, a general-purpose method should be expected to
+diffuse fastest where the commercial return is largest, which in energy still
+means hydrocarbons.
+
+The finding also sits naturally alongside the more cautious macroeconomic
+assessments of AI's aggregate effect. \citet{nordhaus2021singularity} finds
+that the information-technology-driven acceleration predicted by singularity
+arguments is not visible in the growth data, and \citet{acemoglu2025ai} argues
+that the measurable total factor productivity gains from AI over the coming
+decade are likely to be modest and concentrated in a narrow set of tasks. A
+technology whose aggregate productivity effect is modest, and whose direction
+within energy research is if anything tilted toward hydrocarbons, is not a
+candidate for moving the terminal cost of the green transition on its own.
+
+Two qualifications. First, our measure captures the stated use of methods, not
+their scientific value; a large volume of AI-flagged reservoir-engineering
+papers may embody less genuine advance than a small volume of AI-flagged
+photovoltaic papers. Second, the fossil corpus is a fifth to a tenth the size
+of the clean corpus throughout, so the comparison is of intensities, not
+volumes: in absolute numbers there were 9{,}936 AI-flagged clean-energy works in
+2024 against 1{,}416 fossil ones. The claim is about \emph{relative direction of
+effort within field}, which is the object the directed-technical-change
+literature is about.
+
+\subsection{Within clean energy: materials or systems?}
+\label{sec:matsys}
+
+Corollary~\ref{cor:traverse} makes the direction question sharper than
+clean-versus-dirty. Within clean energy, an innovation that speeds up a
+fast-learning component brings the plateau forward but cannot lower it; only
+innovation in the slowest component changes the terminal cost. The fast
+component is the module or cell itself, the object of \emph{materials}
+research. The slow components --- balance of system, siting, permitting,
+interconnection, dispatch, operation and maintenance --- are the object of
+\emph{systems and operations} research. So: where has AI actually gone?
+
+We split the clean corpus into seven materials topics and nine
+systems topics, holding the remaining five aside, and measure AI intensity
+within each. Full results are in Appendix~\ref{app:matsys}; the answer has two
+parts.
+
+The stock of effort is in systems. In 2024 the AI-intensive share is 11.5\% in
+systems topics against 3.9\% in materials, with fossil topics in between at
+7.6\%. The extremes are stark: solar resource forecasting is 37.9\% AI-flagged
+and smart-grid management 17.0\%, against 1.8\% for perovskite materials and
+0.9\% for electrocatalysis. Fifty-five per cent of all AI-flagged clean-energy
+work in 2024 sits in systems topics. On the face of it, AI has been aimed at
+precisely the components whose learning rate governs the terminal cost.
+
+The flow is moving the other way. Level differences of this size partly reflect
+disciplinary composition --- control engineering is a computational field and
+electrochemistry is not --- so the informative comparison is within topic over
+time. On that comparison materials is catching up fast: its AI intensity rose
+thirty-seven-fold between 1996 and 2024 against fifteen-fold for systems, its
+share of AI-flagged clean-energy work tripled from 11\% in 2012 to 33\% in
+2024, and an event study of the within-topic gap (Figure~\ref{fig:f1}b) shows
+it peaking around 2016 and falling significantly thereafter. The estimated
+differential trend is negative and significant in count and weighted
+specifications, though it flips sign and loses significance unweighted, so we
+read the direction of the shift as established and its magnitude as not.
+
+The implication for the plateau is mixed rather than reassuring. AI's
+accumulated effort in clean energy has been concentrated where it could in
+principle move the terminal cost; its marginal effort is moving toward where it
+can only move the timing.
+
+\subsection{Does AI intensity predict outcomes?}
+
+A natural next question is whether national AI research intensity predicts
+faster cost declines, faster deployment, or falling grid carbon intensity. We
+have estimated two-way fixed effects and shift-share instrumental-variables
+specifications on a panel of up to 78 countries, and report them in
+Appendix~\ref{app:panel}. They are uninformative. Of ten fixed-effects
+specifications two reach the 5\% level with opposite signs, and every
+first-stage $F$ statistic lies between 0.43 and 4.57, far below any
+conventional weak-instrument threshold \citep{stock2005}, so the
+second-stage coefficients cannot be interpreted \citep{goldsmithpinkham2020}.
+
+We flag this as a limitation rather than a finding. Given the identification
+problems documented in Section~\ref{sec:ident}, a country panel spanning at
+most 29 years, in which national costs largely track a global frontier while
+national deployment follows domestic policy on its own schedule, is unlikely to
+settle whether AI has changed the rate of technical progress in energy. Nothing
+elsewhere in the paper rests on it. The evidence we do rely on --- the
+\emph{direction} of research effort documented above --- is descriptive, and we
+claim no more for it than that.
+
+\subsection{Artificial intelligence's own electricity demand}
+
+Whatever AI contributes to the transition, it also consumes electricity.
+Estimates of data-centre electricity use have a contested history:
+\citet{masanet2020} showed that earlier projections had badly overstated
+growth once efficiency gains were properly accounted for, while
+\citet{devries2023} argues that generative AI marks a genuine break in that
+trend. Applying the grid-average carbon intensity of 471~gCO$_2$/kWh to the
+IEA's \citeyearpar{iea2025ai} estimate of 415~TWh of global data-centre demand
+in 2024 gives an emissions debit of 0.195~GtCO$_2$, equivalent to 1.34\% of world
+electricity demand. On the IEA's base-case projection of 945~TWh by 2030 the
+debit rises to 0.445~GtCO$_2$, or 3.06\% of current world demand. Offsetting
+the 2030 debit requires displacing roughly 543~TWh of coal generation, or
+909~TWh of gas --- respectively about 4.3\% and 7.2\% of current global
+low-carbon generation.
+
+These magnitudes are neither negligible nor decisive. They do establish a clear
+break-even condition: for AI to be carbon-neutral in the power sector on its own
+terms, its contribution to the transition must be large enough to bring forward
+several hundred terawatt-hours of clean generation per year by 2030. Our panel
+results provide no evidence that a contribution of that size is currently being
+realised, and Section~\ref{sec:ai} shows the direction of research effort is
+not preferentially clean. This is a case for policy directing AI toward
+decarbonisation, not for assuming it.
+
+%=============================================================================
+\section{Projecting the Plateau and Its Policy Content}
+\label{sec:policy}
+%=============================================================================
+
+\subsection{The plateau as an identified set}
+
+Given Section~\ref{sec:ident}, a point forecast of the plateau would be false
+precision. We report instead the \emph{identified set}: the range of cost
+floors the data cannot reject at the 5\% level. For a grid of candidate floors
+$\phi$ we fit the remaining parameters of the floor model and test the
+restriction against the unconstrained fit. Figure~\ref{fig:idset} plots the
+resulting $p$-value against the candidate floor expressed as a percentage of
+2024 cost.
+
+This is deep uncertainty in the sense of \citet{weitzman2009}: not risk over a
+known distribution of terminal costs, but ignorance of which distribution
+applies. It is also consistent with the finding of \citet{meng2021} that
+model-based and expert-elicited technology cost forecasts diverge widely and
+that neither has a good calibration record.
+
+The sets are wide, and their width is the finding:
+\begin{itemize}
+\item \textbf{Solar PV modules}: the data reject floors above 13\% of the 2024
+module price. This is the tightest set in our sample and reflects fifty years
+of data over fifteen log points of experience.
+\item \textbf{Onshore wind}: floors up to 38\% of the 2024 LCOE cannot be
+rejected.
+\item \textbf{Offshore wind}: floors up to 96\% of the 2024 LCOE cannot be
+rejected. The data cannot distinguish a technology with decades of decline
+ahead of it from one that has already arrived.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{fig8_identified_set.pdf}
+\caption{Cost floors the data cannot reject. The horizontal axis is the
+candidate floor as a percentage of 2024 cost; the vertical axis is the
+$p$-value of the restriction. Everything to the left of where a curve crosses
+the 5\% line is admissible.}
+\label{fig:idset}
+\end{figure}
+
+\subsection{Projections}
+
+Table~\ref{tab:proj} projects each technology to 2060 under the extremes of its
+identified set, anchoring at the observed 2024 cost and letting deployment
+growth decay at 3\% per year --- a deliberate conservatism, since assuming
+constant growth would mechanically deliver faster cost declines under Wright's
+law. Figure~\ref{fig:proj} plots the paths.
+
+For solar modules, cost in 2050 lies between 20\% and 30\% of its 2024 level
+--- between \$0.052 and \$0.079 per watt --- and no plateau is reached within
+the horizon under either bound. For onshore wind, 2050 cost lies between 68\%
+and 79\% of the 2024 level, with the plateau arriving somewhere between 2035
+and 2050. For offshore wind the bounds are 59\% and 98\%, with the plateau
+arriving between 2025 and 2060: an interval that contains both ``already
+finished'' and ``still a third of the way to go.''
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{Projected costs and plateau dates under the identified set}
+\label{tab:proj}
+\small
+\begin{tabular}{llccccc}
+\toprule
+Technology & Bound & Floor $\phi$ & 2024 & 2035 & 2050 & Plateau year \\
+\midrule
+Solar PV module & no floor       & 0     & 0.258 & 0.112 & 0.052 (20\%) & beyond 2060 \\
+(2023 USD/W)    & highest floor  & 0.035 & 0.258 & 0.130 & 0.079 (30\%) & beyond 2060 \\
+\addlinespace
+Onshore wind    & no floor       & 0     & 0.034 & 0.028 & 0.023 (68\%) & 2050 \\
+(2023 USD/kWh)  & highest floor  & 0.013 & 0.034 & 0.030 & 0.027 (79\%) & 2035 \\
+\addlinespace
+Offshore wind   & no floor       & 0     & 0.079 & 0.060 & 0.047 (59\%) & 2060 \\
+(2023 USD/kWh)  & highest floor  & 0.076 & 0.079 & 0.078 & 0.077 (98\%) & 2025 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} ``No floor'' is the Wright projection; ``highest floor'' uses
+the largest floor not rejected at the 5\% level. Percentages in the 2050 column
+express cost relative to 2024. Projections are anchored at the observed 2024
+cost; only the projected rate of change comes from the model. Deployment growth
+is extrapolated from the last eleven years with the growth rate decaying at 3\%
+per year. The plateau is the first year in which the annual rate of cost
+decline falls below 1\%.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig7_plateau.pdf}
+\caption{Observed costs and projected paths to 2060. The shaded region between
+the two projections is the range consistent with the identified set for the
+cost floor. For offshore wind it spans almost the entire space of possible
+futures.}
+\label{fig:proj}
+\end{figure}
+
+\subsection{What matters is the crossover, not the floor}
+
+The width of these sets might seem to make the transition unforecastable. It
+does not, because the economically relevant question is not where the plateau
+sits in absolute terms but whether it sits below the fossil alternative. That
+comparison turns out to be far more robust than the plateau itself, because
+clean costs have already fallen past the fossil benchmark in much of the world.
+
+Using the latest available IRENA national cost data and taking the cheaper of
+solar and onshore wind in each country, Table~\ref{tab:cross} and
+Figure~\ref{fig:cross} report where the crossover has occurred. Against the
+global average cost of new fossil generation (11.8~US cents per kWh), clean is
+already cheaper in 44 of 46 countries, covering 84\% of world electricity
+demand. Against the \emph{cheapest} new fossil generation (4.5 cents), the
+demanding comparison, clean wins in 17 countries covering 63\% of demand.
+
+Integration costs are what bind. Adding one cent per kWh for integration barely
+changes the comparison against average fossil (43 of 46 countries) but cuts the
+count against cheap fossil from 17 to 5. Adding four cents --- the high end of
+plausible estimates at deep penetration --- leaves clean cheaper than average
+fossil in 36 countries but cheaper than \emph{cheap} fossil in none.
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{Where clean generation is already cheaper than fossil}
+\label{tab:cross}
+\small
+\begin{tabular}{lccccc}
+\toprule
+Integration cost & Fossil benchmark & Countries & of 46
+& \% of countries & \% of world demand \\
+\midrule
+None      & Cheapest (4.5c)  & 17 & 46 & 37.0  & 63.1 \\
+          & Average (11.8c)  & 44 & 46 & 95.7  & 83.8 \\
+          & Costliest (19.1c)& 46 & 46 & 100.0 & 87.1 \\
+\addlinespace
+1c/kWh    & Cheapest (4.5c)  &  5 & 46 & 10.9  & 37.3 \\
+          & Average (11.8c)  & 43 & 46 & 93.5  & 83.8 \\
+\addlinespace
+4c/kWh    & Cheapest (4.5c)  &  0 & 46 & 0.0   & 0.0 \\
+          & Average (11.8c)  & 36 & 46 & 78.3  & 75.7 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} ``Clean'' is the cheaper of national solar PV and onshore
+wind LCOE in the latest year available for each country (IRENA). Fossil
+benchmarks are IRENA's reported range for newly commissioned fossil-fired
+generation in 2023. Demand shares use 2024 national electricity demand.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{fig9_crossover.pdf}
+\caption{National levelised cost of the cheaper of solar and onshore wind,
+latest available year, against two fossil benchmarks.}
+\label{fig:cross}
+\end{figure}
+
+\subsection{Implications for international environmental policy}
+
+The crossover result reframes the coordination problem. Climate mitigation is
+conventionally modelled as a public good subject to free riding, with the
+familiar pessimistic conclusion that self-enforcing agreements sustain only
+small coalitions \citep{barrett1994} and require devices such as trade-linked
+clubs to do better \citep{nordhaus2015clubs}. That framing presumes abatement
+is costly to the abating country. Where clean generation is strictly cheaper
+than the fossil alternative, the presumption fails: building it is privately
+optimal, full participation is a Nash equilibrium in the power sector, and no
+transfer or sanction is required to sustain it.
+
+Our estimates suggest that condition already holds for a substantial majority
+of world electricity demand at plausible integration costs, and that the
+remaining gap is small in carbon-price terms. This is a more optimistic reading
+than \citet{covert2016}, who emphasised that fossil fuels were not being
+displaced on cost grounds; the intervening decade of cost decline has changed
+the arithmetic in the power sector, though not in the harder-to-abate sectors
+they also considered. It does not, however, imply that the optimal carbon price
+is low. The Pigouvian logic of \citet{golosov2014} is about pricing the
+externality, not about closing a private cost gap, and a price is still
+required wherever substitution is imperfect --- which, given the limited
+elasticity of substitution between clean and dirty energy inputs estimated by
+\citet{papageorgiou2017}, remains the general case outside electricity. Table~\ref{tab:carbon} translates
+the residual gap into the carbon price that would close it. Against average new
+fossil generation the required price is zero for solar and onshore wind at any
+integration cost we consider, and \$1.4 per tonne for offshore wind at high
+integration cost. Against the cheapest new fossil generation --- efficient gas
+in a gas-rich system --- the required prices are modest: \$9 per tonne of
+displaced coal for solar at low integration cost, rising to \$46 at high
+integration cost, and \$35 for onshore wind at high integration cost. These are
+an order of magnitude below most estimates of the social cost of carbon
+\citep{nordhaus2017}.
+
+\begin{table}[t]
+\centering
+\begin{threeparttable}
+\caption{Carbon price required to close the remaining clean--fossil gap}
+\label{tab:carbon}
+\small
+\begin{tabular}{llrrr}
+\toprule
+& & & \multicolumn{2}{c}{Required carbon price (2023 USD/tCO$_2$)} \\
+\cmidrule(lr){4-5}
+Technology & Integration cost & Gap (USD/kWh) & vs.\ coal & vs.\ gas \\
+\midrule
+\multicolumn{5}{l}{\emph{Against average new fossil generation (11.8c/kWh)}}\\
+Solar PV      & none & $-0.075$ & 0 & 0 \\
+Onshore wind  & none & $-0.084$ & 0 & 0 \\
+Offshore wind & high & $\phantom{-}0.001$ & 1.4 & 2.3 \\
+\addlinespace
+\multicolumn{5}{l}{\emph{Against cheapest new fossil generation (4.5c/kWh)}}\\
+Solar PV      & none & $-0.002$ & 0    & 0    \\
+Solar PV      & low  & $\phantom{-}0.008$ & 9.3  & 15.6 \\
+Solar PV      & high & $\phantom{-}0.038$ & 45.9 & 76.8 \\
+Onshore wind  & low  & $-0.001$ & 0    & 0    \\
+Onshore wind  & high & $\phantom{-}0.029$ & 35.3 & 59.1 \\
+Offshore wind & high & $\phantom{-}0.074$ & 90.4 & 151.3 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} Gap is clean LCOE plus integration cost minus the fossil
+benchmark; negative means clean is already cheaper and the required carbon
+price is zero. Integration costs are 0, 1 and 4 US cents per kWh. Carbon prices
+assume displaced generation at 820~gCO$_2$/kWh (coal) or 490 (gas).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+The policy conclusion is therefore not the pessimistic one that the plateau's
+invisibility makes planning impossible. It is that the plateau's location has
+become \emph{less} decision-relevant than it was, because clean costs have
+already fallen past the threshold at which the coordination problem changes
+character. What remains decision-relevant is the integration cost --- storage,
+transmission, firming, market design --- which is exactly the part of system
+cost that our component decomposition cannot resolve, that aggregate learning
+curves have never captured, and where, by Corollary~\ref{cor:traverse}, any
+innovation that does arrive would actually move the terminal state. That is
+also an argument for the granularity thesis of \citet{wilson2020}: small,
+modular, rapidly-iterated units accumulate experience faster and are less
+exposed to the site-specific, coordination-heavy costs that dominate the
+terminal state of large-scale generation.
+
+\subsection{Implications for climate-economy modelling}
+
+Three practices should change. First, integrated assessment models that impose
+a floor cost should report results across the identified set rather than at a
+calibrated point; our estimates suggest that set is wide enough to matter,
+spanning nearly the entire admissible range for offshore wind. Second, endogenous
+learning modules calibrated to a single elasticity inherit the identification
+problem of Proposition~\ref{prop:ident}: since $\hat b = g/m$, a model that
+takes $\hat b$ as structural and then projects a different deployment path $m'$
+is implicitly asserting a cost-decline rate $g' = \hat b m'$ that was never
+estimated. This is the mechanism behind Nordhaus's
+\citeyearpar{nordhaus2014learning} warning that learning models bias
+optimisation toward apparently fast-learning technologies. Third, technology
+choice between Wright and Moore specifications should be made on out-of-sample
+performance and made separately for each technology, since we find the ranking
+reverses between solar and onshore wind.
+
+%=============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+%=============================================================================
+
+We set out to project the technological plateau of clean energy --- the level
+at which costs settle once the exponential growth cycle is complete --- and to
+ask what artificial intelligence does to it. The honest answer to the first
+question is that the plateau cannot currently be seen. We showed theoretically
+that saturation is generic in composite technologies, at a rate equal to the
+share-weighted variance of component learning rates; we showed empirically that
+measured learning elasticities nevertheless rise, and that this rise is an
+arithmetic consequence of decelerating deployment rather than accelerating
+progress; and we showed by simulation that a genuine cost floor would go
+undetected in these data unless the technology were already most of the way to
+it. For onshore wind, eighty per cent power to detect a floor at half of today's
+cost is not attained this century.
+
+We therefore reported the plateau as a set: zero to 13\% of current cost for
+solar modules, zero to 38\% for onshore wind, zero to 96\% for offshore wind.
+The width of the third of those is the paper's central quantitative statement.
+
+On artificial intelligence, the finding is sobering rather than sceptical. AI
+has entered energy research at extraordinary speed --- a thirty-fold rise in
+intensity in three decades --- but it has not entered preferentially on the
+clean side. Fossil-technology research remains the more AI-intensive field, by
+32 log points on average, with no sign of convergence. The theory of directed
+technical change applies to general-purpose research methods as it does to
+anything else: effort follows market size, and the market wedge has to be
+created by policy rather than assumed away. Our theoretical results add a
+further discipline: even AI that is successfully directed at clean technology
+changes the terminal cost only if it is directed at the \emph{slowest-improving}
+components, which are the unglamorous ones --- permitting, interconnection,
+siting, financing, integration --- rather than the materials science that
+attracts most attention. On that test the record is better than we expected and
+deteriorating: AI has so far accumulated in the system-integration domains
+rather than in materials, by a factor of nearly three in 2024, but materials
+has been the faster-growing destination for a decade and has tripled its share
+of AI-flagged clean-energy work since 2012. If that reallocation continues, AI
+will increasingly be doing the thing our theory says cannot change where the
+transition ends.
+
+Three limitations bound these conclusions. Our innovation measure captures
+stated method rather than realised productivity, so we can speak to the
+direction of research effort but not to its yield. Our country panel is too
+short and our instruments too weak to identify the causal effect of AI on
+energy costs; we report that exercise as inconclusive and would caution against
+reading it either way. And our identification results are about aggregate
+experience curves specifically: they establish that this instrument cannot
+resolve the plateau, not that the plateau is unknowable. The constructive
+implication --- that progress requires component-level cost data of the kind
+\citet{baumgartner2026} have begun to assemble, rather than more sophisticated
+econometrics applied to the same aggregates --- seems to us the most useful
+thing this paper has to say about what to do next.
+
+\newpage
+\bibliography{references}
+
+\newpage
+\appendix
+
+% number appendix tables and figures A.1, A.2, B.1, ... so they are visibly
+% distinct from those in the main text
+\numberwithin{table}{section}
+\numberwithin{figure}{section}
+\setcounter{section}{0}
+
+\begin{center}
+\Large\textbf{Appendices}
+\end{center}
+
+\noindent
+The appendices report the robustness and corroborating evidence behind the
+results in the text. Appendix~\ref{app:meas} varies the measurement choices;
+Appendix~\ref{app:spec} varies the specification; Appendix~\ref{app:sim}
+varies the simulation and projection assumptions; Appendix~\ref{app:corr}
+brings additional evidence to bear from sources not used in the main
+estimation. Two of these exercises change conclusions rather than confirm them,
+and are flagged where they arise: the curvature evidence of
+Section~\ref{sec:curves} does not survive the inclusion of a calendar-time
+control for onshore wind (Appendix~\ref{app:spec}, Table~\ref{tab:b2}), and the
+width of the identified set is not invariant to the assumed deployment path
+(Appendix~\ref{app:sim}, Table~\ref{tab:c3}). Both cut in the direction of the
+paper's central argument rather than against it.
+
+%=============================================================================
+\section{Measurement}
+\label{app:meas}
+%=============================================================================
+
+\subsection{Alternative definitions of AI use}
+
+The AI-intensity measure flags a work if its title or abstract contains any of
+nine machine-learning phrases. Table~\ref{tab:a1} reports two alternatives: a
+narrow flag restricted to methods that postdate the deep-learning era, and a
+version that drops the one clean topic OpenAlex classifies inside its
+artificial-intelligence subfield, whose AI share is mechanically inflated.
+
+The thirty-fold rise in clean-energy AI intensity is not an artefact of the
+keyword list: the narrow definition gives a \emph{larger} proportional rise
+(seventy-nine-fold), because deep-learning methods start from a near-zero base.
+More importantly, the clean-minus-fossil gap --- the paper's substantive claim
+--- is negative and significant under all three definitions, and is
+\emph{strongest} under the narrow definition, where clean-energy research is
+less AI-intensive than fossil research in all 29 years of the sample rather
+than 24.
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{Alternative definitions of AI method use}
+\label{tab:a1}
+\small
+\begin{tabular}{llccc}
+\toprule
+Definition & Corpus & 1996 & 2024 & Ratio \\
+\midrule
+Baseline (nine ML phrases)      & Clean  & 0.226\% & 6.977\% & 30.8 \\
+Narrow (deep-learning era only) & Clean  & 0.032\% & 2.569\% & 79.4 \\
+Excluding AI-subfield topic     & Clean  & 0.236\% & 6.095\% & 25.8 \\
+Baseline (nine ML phrases)      & Fossil & 1.197\% & 8.698\% & \phantom{0}7.3 \\
+\midrule
+\multicolumn{5}{l}{\emph{Clean-minus-fossil gap, by clean definition}}\\
+\midrule
+& Mean gap (pp) & $t$ & $p$ & Years negative \\
+Baseline                    & $-0.559$ & $-3.50$ & 0.001 & 24 of 29 \\
+Narrow                      & $-1.885$ & $-4.37$ & 0.000 & 29 of 29 \\
+Excluding AI-subfield topic & $-0.845$ & $-4.29$ & 0.000 & 26 of 29 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} Shares are AI-flagged works as a percentage of all works
+whose primary topic falls in the relevant corpus. The gap is the clean share
+minus the fossil share in percentage points; $t$ and $p$ test the mean against
+zero with Newey--West standard errors.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Sample composition}
+
+Scholarly output is heavily concentrated, so the global gap could in principle
+be produced by a handful of large producers with unusual field mixes.
+Table~\ref{tab:a2} recomputes it dropping each of the five largest producers of
+clean-energy research in turn, and then dropping all five at once. The gap
+survives every exclusion. Dropping China raises both shares but leaves the gap
+at $-0.52$ percentage points; dropping all five of China, the United States,
+India, Germany and Japan --- which together account for the majority of the
+corpus --- narrows the gap to $-0.39$ points but leaves it significant
+($t=-2.85$).
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{The clean--fossil AI gap and sample composition}
+\label{tab:a2}
+\small
+\begin{tabular}{lcccrc}
+\toprule
+Sample & Clean 2024 & Fossil 2024 & Mean gap (pp) & $t$ & Years negative \\
+\midrule
+All countries        & 6.98\% & 8.70\% & $-0.559$ & $-3.50$ & 24 \\
+Excluding China      & 7.94\% & 9.12\% & $-0.519$ & $-3.39$ & 23 \\
+Excluding United States & 6.89\% & 8.37\% & $-0.442$ & $-3.32$ & 22 \\
+Excluding India      & 6.61\% & 8.57\% & $-0.610$ & $-3.49$ & 25 \\
+Excluding Germany    & 7.05\% & 8.73\% & $-0.529$ & $-3.38$ & 24 \\
+Excluding Japan      & 7.03\% & 8.77\% & $-0.579$ & $-3.56$ & 25 \\
+Excluding all five   & 7.72\% & 8.63\% & $-0.388$ & $-2.85$ & 19 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} The five excluded countries are the largest producers of
+clean-energy research over 1996--2024. Sample length is 29 years throughout.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{An alternative measure of experience}
+
+Cumulative installed capacity is the conventional experience variable, but
+cumulative \emph{output} is at least as defensible: learning in operation,
+maintenance and system integration accrues with production rather than with
+installation, and the two diverge whenever capacity factors move.
+Table~\ref{tab:a3} re-estimates Wright's law using cumulative generation.
+
+The two measures are highly correlated (0.97 for solar, 0.997 for wind) and the
+elasticities are close: 0.394 against 0.322 for solar modules, 0.194 against
+0.181 for onshore wind. Nothing in the paper turns on the choice. It is worth
+noting that for onshore wind the generation-based measure fits slightly
+\emph{better} ($R^2$ of 0.850 against 0.822), which is consistent with the
+\citet{bolinger2022} finding that much of the apparent learning in wind runs
+through rising capacity factors.
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{Cumulative capacity versus cumulative generation as the experience measure}
+\label{tab:a3}
+\small
+\begin{tabular}{lrlcccc}
+\toprule
+& & & \multicolumn{2}{c}{Cumulative capacity}
+& \multicolumn{2}{c}{Cumulative generation} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Technology & $N$ & Years & $\hat b$ & $R^2$ & $\hat b$ & $R^2$ \\
+\midrule
+Solar PV module & 42 & 1983--2024 & 0.394 & 0.967 & 0.322 & 0.893 \\
+                &    &            & (0.016) &     & (0.037) &     \\
+Onshore wind    & 41 & 1984--2024 & 0.194 & 0.822 & 0.181 & 0.850 \\
+                &    &            & (0.030) &     & (0.026) &     \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} Newey--West standard errors in parentheses. The correlation
+between the two log experience measures is 0.971 for solar and 0.997 for wind.
+The solar sample is shorter than in the main text because global generation
+data begin later than the module price series.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+%=============================================================================
+\section{Specification}
+\label{app:spec}
+%=============================================================================
+
+\subsection{Rolling window length}
+
+Figure~\ref{fig:rolling} reports rolling elasticities on fifteen-year windows.
+Table~\ref{tab:b1} and Figure~\ref{fig:a1} repeat the exercise on ten- and
+twenty-year windows. The rising trend is present, positive and significant at
+the 5\% level in all nine technology--window combinations. Window length trades
+precision within windows against the number of windows and shifts the estimated
+slope --- for onshore wind from 0.099 at ten years to 0.060 at twenty --- but
+does not affect the sign or the significance.
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{Trend in the rolling learning elasticity, by window length}
+\label{tab:b1}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+& \multicolumn{3}{c}{Slope of $\hat b$ on mean $\ln Q$}
+& & \multicolumn{2}{c}{Elasticity range} \\
+\cmidrule(lr){2-4}\cmidrule(lr){6-7}
+Technology & 10-year & 15-year & 20-year & & First & Last \\
+\midrule
+\multicolumn{7}{l}{\emph{Solar PV module}}\\
+\quad slope & 0.021 & 0.026 & 0.021 & & &\\
+\quad $t$   & 2.23  & 2.58  & 2.36  & & 0.394--0.446 & 0.488--0.570 \\
+\addlinespace
+\multicolumn{7}{l}{\emph{Onshore wind}}\\
+\quad slope & 0.099 & 0.077 & 0.060 & & &\\
+\quad $t$   & 3.07  & 3.30  & 4.34  & & 0.087--0.110 & 0.510--0.980 \\
+\addlinespace
+\multicolumn{7}{l}{\emph{Offshore wind}}\\
+\quad slope & 0.148 & 0.155 & 0.124 & & &\\
+\quad $t$   & 8.35  & 17.62 & 33.67 & & $-0.062$--0.061 & 0.225--0.340 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} Each slope is from regressing the rolling Wright
+elasticity on mean log cumulative deployment within technology, with
+Newey--West standard errors. All nine slopes are positive with $p<0.05$. The
+final two columns give the range across window lengths of the first and last
+rolling estimate.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figA1_window_length.pdf}
+\caption{Rolling learning elasticities at three window lengths. The upward
+trend is common to all three.}
+\label{fig:a1}
+\end{figure}
+
+\subsection{Curvature, controlling for calendar time}
+
+Table~\ref{tab:wright} reported a curvature test that came out negative ---
+evidence of acceleration rather than saturation. Table~\ref{tab:b2} adds a
+calendar-time control to that specification. The result is instructive and
+partly negative.
+
+For onshore wind the curvature coefficient \emph{changes sign}, from $-0.022$
+($p<0.001$) to $+0.014$ ($p=0.134$): once a linear time trend is included, the
+apparent acceleration disappears and the point estimate moves, insignificantly,
+toward the saturation prediction. For bioenergy the sign flips the other way.
+For solar modules, offshore wind, geothermal and CSP the sign is unchanged.
+
+We do not regard this as undermining Section~\ref{sec:curves}; we regard it as
+the same identification problem appearing in a third guise. With correlations
+between $\ln Q$ and $t$ of 0.965 to 0.996, a specification containing both a
+quadratic in $\ln Q$ and a linear trend is asking the data to separate three
+nearly-collinear functions of a single underlying trend. That the answer moves
+around under such a specification is exactly what Proposition~\ref{prop:ident}
+predicts. The correct inference is not that the curvature is positive after all,
+but that the curvature evidence --- in either direction --- is weak.
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{Curvature in the experience curve, with and without a time trend}
+\label{tab:b2}
+\small
+\begin{tabular}{lrcccc}
+\toprule
+& & \multicolumn{2}{c}{No time control}
+& \multicolumn{2}{c}{With linear time trend} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Technology & $N$ & $\hat\gamma$ & $p$ & $\hat\gamma$ & $p$ \\
+\midrule
+Solar PV module    & 50 & $-0.006$ & 0.069 & $-0.006$ & 0.013 \\
+Onshore wind       & 41 & $-0.022$ & 0.000 & $\phantom{-}0.014$ & 0.134 \\
+Offshore wind      & 25 & $-0.046$ & 0.000 & $-0.090$ & 0.000 \\
+Solar PV (utility) & 15 & $\phantom{-}0.029$ & 0.190 & $\phantom{-}0.116$ & 0.000 \\
+CSP                & 15 & $-0.848$ & 0.000 & $-0.174$ & 0.473 \\
+Geothermal         & 17 & $-3.006$ & 0.003 & $-2.748$ & 0.013 \\
+Bioenergy          & 15 & $\phantom{-}0.284$ & 0.541 & $-0.970$ & 0.068 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} $\hat\gamma$ is the coefficient on the squared centred log
+of cumulative deployment. Compositional saturation predicts $\gamma>0$. The
+sign changes between columns for onshore wind and bioenergy. Newey--West
+standard errors.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Sub-sample stability}
+
+If the learning elasticity were a structural parameter it should be stable
+across sub-samples. Table~\ref{tab:b3} splits each series at 2010 and applies a
+\citet{chow1960} test. Stability is rejected decisively for all three
+technologies. The onshore wind elasticity rises from 0.125 before 2010 to 0.812
+after, a more than six-fold change, with a Chow statistic of 148. Offshore wind
+moves from $-0.062$ --- costs \emph{rising} with cumulative deployment during
+the early build-out --- to 0.340.
+
+This is the rolling-window result in a coarser form, and it makes the same
+point: a single number labelled ``the learning rate of wind'' does not describe
+these data.
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{Sub-sample stability of the experience curve, split at 2010}
+\label{tab:b3}
+\small
+\begin{tabular}{lccccrr}
+\toprule
+& \multicolumn{2}{c}{Pre-2010} & \multicolumn{2}{c}{2010 onwards}
+& \multicolumn{2}{c}{Chow test} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Technology & $N$ & $\hat b$ & $N$ & $\hat b$ & $F$ & $p$ \\
+\midrule
+Solar PV module & 35 & 0.336 & 15 & 0.570 & \phantom{0}25.7 & 0.000 \\
+                &    & (0.025) &  & (0.047) & & \\
+Onshore wind    & 26 & 0.125 & 15 & 0.812 & 147.6 & 0.000 \\
+                &    & (0.009) &  & (0.063) & & \\
+Offshore wind   & 10 & $-0.062$ & 15 & 0.340 & \phantom{0}38.8 & 0.000 \\
+                &    & (0.041) &  & (0.014) & & \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} Newey--West standard errors in parentheses. The Chow
+statistic tests equality of the intercept and slope across sub-samples.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Influence}
+
+None of the results is driven by particular observations.
+Table~\ref{tab:b4} reports leave-one-out estimates of the Wright elasticity.
+The largest change from dropping any single year is 0.003 for solar modules,
+0.007 for onshore wind and 0.014 for offshore wind --- in every case an order
+of magnitude smaller than the sampling standard error. Dropping the entire
+2008--2012 window, which contains both the polysilicon price spike and the
+financial crisis, moves the solar elasticity from 0.387 to 0.396 and the
+onshore wind elasticity from 0.194 to 0.203.
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{Leave-one-out and event-window influence}
+\label{tab:b4}
+\small
+\begin{tabular}{lrccccc}
+\toprule
+Technology & $N$ & $\hat b$ (full) & LOO min & LOO max
+& Max $|\Delta\hat b|$ & Excl.\ 2008--12 \\
+\midrule
+Solar PV module & 50 & 0.387 & 0.384 & 0.389 & 0.003 & 0.396 \\
+Onshore wind    & 41 & 0.194 & 0.188 & 0.201 & 0.007 & 0.203 \\
+Offshore wind   & 25 & 0.124 & 0.115 & 0.138 & 0.014 & 0.116 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} LOO min and max are the smallest and largest estimates
+obtained by dropping one observation at a time. The most influential single
+year is 2021 for solar modules, 1984 for onshore wind and 2001 for offshore
+wind.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Are the experience-curve regressions spurious?}
+\label{app:spurious}
+
+This is the most consequential of the appendix exercises, and it reinforces
+Section~\ref{sec:ident} from an angle the main text does not use.
+
+Log cost and log cumulative deployment are both strongly trending. Regressing
+one trending series on another produces a high $R^2$ and apparently precise
+coefficients even when no relationship exists --- the classic result of
+\citet{granger1974}. The regression is meaningful only if the two series are
+cointegrated, so that the residual is stationary \citep{engle1987}.
+Table~\ref{tab:b5} reports augmented Dickey--Fuller tests \citep{dickey1979} on
+each series in levels and first differences, an Engle--Granger test on the
+regression residual, the Durbin--Watson statistic and a Breusch--Godfrey test.
+
+The results are not comfortable reading for the experience-curve literature.
+For all three headline technologies, log cost and log deployment are
+individually indistinguishable from unit-root processes in levels but
+stationary in first differences: they are $I(1)$. The Durbin--Watson statistics
+from the Wright regressions are 0.22 for solar modules, 0.10 for onshore wind
+and 0.31 for offshore wind. A Durbin--Watson far below the $R^2$ --- here 0.10
+against 0.82 for onshore wind --- is the textbook diagnostic of a spurious
+regression. The Engle--Granger test then fails to reject a unit root in the
+onshore wind residual ($p=0.155$), and rejects only marginally for solar
+modules ($p=0.055$). Offshore wind is comfortably cointegrated ($p<0.001$), as
+are the shorter LCOE series.
+
+Two qualifications are important. Unit-root and cointegration tests have low
+power in samples of 25 to 50 observations, so failure to reject is weak
+evidence. And $I(1)$ behaviour in log cost is exactly what a genuine experience
+curve driven by an $I(1)$ deployment process would produce, so non-stationarity
+is not itself evidence against learning. What the table establishes is narrower
+and sufficient for our purposes: the standard experience-curve regression
+cannot be distinguished, on these data, from a spurious regression between two
+trending series. That is the same conclusion Section~\ref{sec:ident} reaches
+through the arithmetic of $\hat b = g/m$, arrived at independently.
+Figure~\ref{fig:a2} shows the residuals; they wander in long swings rather than
+reverting, most visibly for onshore wind.
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{Unit-root, cointegration and serial-correlation diagnostics}
+\label{tab:b5}
+\small
+\begin{tabular}{lrcccccc}
+\toprule
+& & \multicolumn{2}{c}{ADF $p$, levels}
+& \multicolumn{2}{c}{ADF $p$, differences}
+& Engle--Granger & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Technology & $N$ & $\ln c$ & $\ln Q$ & $\Delta\ln c$ & $\Delta\ln Q$
+& residual $p$ & DW \\
+\midrule
+Solar PV module    & 50 & 0.640 & 0.013 & 0.001 & 0.097 & 0.055 & 0.22 \\
+Onshore wind       & 41 & 0.941 & 1.000 & 0.000 & 0.925 & \textbf{0.155} & 0.10 \\
+Offshore wind      & 25 & 0.797 & 0.905 & 0.000 & 0.004 & 0.000 & 0.31 \\
+Solar PV (utility) & 15 & 0.988 & 0.000 & 0.000 & 0.000 & 0.014 & 1.14 \\
+CSP                & 15 & 0.001 & 0.000 & 0.000 & 0.000 & 0.004 & 0.89 \\
+Geothermal         & 17 & 0.000 & 0.985 & 0.000 & 0.548 & 0.000 & 2.71 \\
+Bioenergy          & 15 & 0.299 & 1.000 & 0.000 & 1.000 & 0.000 & 1.71 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} ADF tests include a constant and trend in levels and a
+constant in differences. The Engle--Granger column reports the ADF $p$-value on
+the residual from the Wright regression; a high value fails to reject
+non-stationarity and therefore fails to establish cointegration. DW is the
+Durbin--Watson statistic from the same regression. Breusch--Godfrey tests reject
+the null of no residual serial correlation at $p<0.01$ for all three headline
+technologies. Bold marks the case where cointegration cannot be established.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figA2_spurious.pdf}
+\caption{Residuals from the Wright regressions. Long, slowly-reverting swings
+and Durbin--Watson statistics far below the regression $R^2$ are the
+signature of a spurious regression between trending series.}
+\label{fig:a2}
+\end{figure}
+
+%=============================================================================
+\section{Simulation and projection}
+\label{app:sim}
+%=============================================================================
+
+\subsection{Power under alternative noise levels}
+
+The power calculations in Table~\ref{tab:power} use each technology's observed
+residual variance. Table~\ref{tab:c1} and Figure~\ref{fig:a4} vary it, halving
+and doubling the residual standard deviation, to ask how much of the
+invisibility of the plateau is attributable to noise as against the shape of
+the deployment path.
+
+For solar modules noise matters a great deal: halving it raises the power to
+detect a floor at a quarter of terminal cost from 0.15 to 0.50, and makes a
+floor at half of terminal cost certain to be found. For onshore wind it barely
+matters at all. Even with residual noise halved --- a data quality no existing
+source approaches --- power against a floor at a quarter of terminal cost is
+0.05, and against a floor at half of terminal cost 0.19. The obstacle for wind
+is not measurement error. It is that the deployment path does not span enough
+experience for the curvature induced by a floor to be distinguishable from a
+straight line.
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{Power to detect a floor under alternative noise levels}
+\label{tab:c1}
+\small
+\begin{tabular}{lccccc}
+\toprule
+& & \multicolumn{2}{c}{Solar PV module} & \multicolumn{2}{c}{Onshore wind} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Residual noise & & Floor 25\% & Floor 50\% & Floor 25\% & Floor 50\% \\
+\midrule
+$0.5\times$ observed & & 0.495 & 1.000 & 0.050 & 0.185 \\
+$1.0\times$ observed & & 0.150 & 0.635 & 0.025 & 0.065 \\
+$2.0\times$ observed & & 0.065 & 0.155 & 0.040 & 0.045 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} 200 replications per cell; rejection rates of the nested
+$F$ test at the 5\% level. ``Floor 25\%'' means the true cost floor lies at
+25\% of terminal cost on the noiseless path.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figA4_power_noise.pdf}
+\caption{Power to detect a cost floor as residual noise varies. For onshore
+wind the curves are flat: better data would not solve the problem.}
+\label{fig:a4}
+\end{figure}
+
+\subsection{The definition of the plateau}
+
+The main text defines the plateau as the first year in which the annual rate of
+cost decline falls below 1\%. Table~\ref{tab:c2} reports plateau dates under
+thresholds of 0.5\% and 2\%.
+
+The dates are sensitive to the threshold, as they must be for a path that
+approaches its floor asymptotically: for onshore wind under the no-floor
+projection the plateau arrives in 2027 at a 2\% threshold and 2073 at a 0.5\%
+threshold. The \emph{ordering} across technologies and across the bounds of the
+identified set is preserved at every threshold, and the qualitative statement
+in the text --- that offshore wind may already have plateaued while solar
+modules have not --- holds throughout.
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{Plateau dates under alternative thresholds}
+\label{tab:c2}
+\small
+\begin{tabular}{llccc}
+\toprule
+& & \multicolumn{3}{c}{Annual decline falls below} \\
+\cmidrule(lr){3-5}
+Technology & Bound & 0.5\% & 1\% & 2\% \\
+\midrule
+Solar PV module & no floor       & beyond 2100 & 2097 & 2074 \\
+                & highest floor  & 2085 & 2069 & 2054 \\
+Onshore wind    & no floor       & 2073 & 2050 & 2027 \\
+                & highest floor  & 2054 & 2035 & 2025 \\
+Offshore wind   & no floor       & 2083 & 2060 & 2038 \\
+                & highest floor  & 2025 & 2025 & 2025 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} Projections to 2100 on the deployment path of
+Table~\ref{tab:proj}. ``Highest floor'' is the largest floor not rejected at
+the 5\% level.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{The assumed deployment path}
+
+Table~\ref{tab:proj} lets the deployment growth rate decay at 3\% per year.
+Table~\ref{tab:c3} reports projections under 0\% and 6\%.
+
+This exercise corrects a claim we would otherwise have been tempted to make.
+Slower assumed decay produces faster cost declines under both bounds, as
+expected --- solar modules reach 10\% of their 2024 cost by 2050 under no
+decay against 31\% under 6\% decay. But the \emph{width} of the identified-set
+band is not invariant to the assumption: for offshore wind it narrows from 50.0
+percentage points under no decay to 30.1 points under 6\% decay. Faster assumed
+deployment widens the band because it gives the no-floor path more room to run
+away from the floored path. The qualitative conclusion --- that the band is
+wide, and widest for offshore wind --- is unaffected, but the specific width
+quoted in the text is conditional on the deployment assumption and should be
+read that way.
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{Projected 2050 cost under alternative deployment-growth decay}
+\label{tab:c3}
+\small
+\begin{tabular}{lcccc}
+\toprule
+& & \multicolumn{2}{c}{2050 cost, \% of 2024} & Band width \\
+\cmidrule(lr){3-4}
+Technology & Decay rate & No floor & Highest floor & (pp) \\
+\midrule
+Solar PV module & 0\% & 10.0 & 21.9 & 11.9 \\
+                & 3\% & 19.9 & 30.4 & 10.5 \\
+                & 6\% & 30.8 & 39.7 & \phantom{0}9.0 \\
+\addlinespace
+Onshore wind    & 0\% & 57.6 & 72.1 & 14.5 \\
+                & 3\% & 68.0 & 78.8 & 10.8 \\
+                & 6\% & 75.4 & 83.7 & \phantom{0}8.3 \\
+\addlinespace
+Offshore wind   & 0\% & 47.2 & 97.2 & 50.0 \\
+                & 3\% & 59.1 & 97.7 & 38.7 \\
+                & 6\% & 68.0 & 98.2 & 30.1 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} The decay rate is the annual proportional decline in the
+log deployment growth rate. The 3\% row reproduces Table~\ref{tab:proj}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{The solar decomposition calibration}
+
+The module/residual split of Section~\ref{sec:curves} requires values for the
+cost of capital, asset life and capacity factor, which are calibrated to
+IRENA's global weighted averages rather than estimated. Table~\ref{tab:c4} and
+Figure~\ref{fig:a6} report the split across a grid spanning costs of capital of
+5--10\% and capacity factors of 14--19\%.
+
+The \emph{level} of the split moves substantially: the module's 2024 share of
+levelised cost ranges from 26\% to 54\% across the grid. The qualitative
+conclusion does not move at all. The module experience elasticity is 0.570 by
+construction in every cell, and the residual elasticity ranges from 0.695 to
+0.766 --- exceeding the module elasticity in all nine cells. Solar has no
+visible stagnant component under any calibration we consider.
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{The solar module/residual split across the calibration grid}
+\label{tab:c4}
+\small
+\begin{tabular}{lccccccc}
+\toprule
+& \multicolumn{3}{c}{Module share of 2024 LCOE}
+& & \multicolumn{3}{c}{Residual elasticity $\hat b$} \\
+\cmidrule(lr){2-4}\cmidrule(lr){6-8}
+Cost of capital & CF 14\% & CF 16.5\% & CF 19\%
+& & CF 14\% & CF 16.5\% & CF 19\% \\
+\midrule
+5.0\%  & 0.350 & 0.297 & 0.258 & & 0.712 & 0.702 & 0.695 \\
+7.5\%  & 0.443 & 0.376 & 0.326 & & 0.733 & 0.717 & 0.707 \\
+10.0\% & 0.544 & 0.461 & 0.401 & & 0.766 & 0.738 & 0.722 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} Asset life fixed at 25 years. The module elasticity is
+0.570 in every cell, since the module series does not depend on the
+calibration. The residual elasticity exceeds it in all nine cells. The
+7.5\%/16.5\% cell is the baseline used in the text.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figA6_calibration.pdf}
+\caption{The solar cost decomposition across the calibration grid. The module
+share varies widely; the ranking of the two elasticities does not.}
+\label{fig:a6}
+\end{figure}
+
+%=============================================================================
+\section{Corroborating evidence}
+\label{app:corr}
+%=============================================================================
+
+\subsection{National learning rates}
+
+The main text estimates a single global experience curve per technology.
+Table~\ref{tab:d1} and Figure~\ref{fig:a3} estimate one per country for
+onshore wind, using the 33 countries with at least ten country-years of both
+LCOE and cumulative capacity.
+
+The dispersion is extreme. National elasticities run from 0.070 in Portugal to
+1.330 in Denmark, with a median of 0.219 and an interquartile range of
+$[0.148, 0.377]$. Nineteen of the 33 exceed the global pooled estimate of
+0.194. An elasticity above one, as estimated for Denmark, implies costs falling
+faster than proportionally with cumulative capacity, which no learning
+mechanism can deliver in a closed system and which instead reflects the
+importance of spillovers from global deployment into national costs.
+
+This corroborates the identification argument from a different direction. If
+learning were a national technological process, national elasticities should
+cluster; they do not. If instead national costs largely track a global
+technological frontier while national deployment follows domestic policy on its
+own schedule, the national ``elasticity'' is again a ratio of two unrelated
+trends and should be dispersed --- which is what we observe. It also aligns with
+\citet{baumgartner2026}, who document order-of-magnitude cross-country cost
+variation and find that national costs revert to global costs on a five- to
+seven-year timescale.
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{National experience curves for onshore wind}
+\label{tab:d1}
+\small
+\begin{tabular}{lcc|lcc}
+\toprule
+\multicolumn{3}{c|}{Highest} & \multicolumn{3}{c}{Lowest} \\
+Country & $\hat b$ & $N$ & Country & $\hat b$ & $N$ \\
+\midrule
+Denmark      & 1.330 & 18 & Portugal    & 0.070 & 16 \\
+Greece       & 0.649 & 14 & Japan       & 0.084 & 17 \\
+Germany      & 0.640 & 25 & Mexico      & 0.095 & 16 \\
+Spain        & 0.416 & 25 & Poland      & 0.114 & 18 \\
+Norway       & 0.409 & 13 & Austria     & 0.116 & 11 \\
+South Korea  & 0.399 & 12 & Philippines & 0.141 & 10 \\
+\midrule
+\multicolumn{6}{l}{\emph{Distribution across all 33 countries}} \\
+\multicolumn{6}{l}{Median 0.219\quad IQR $[0.148,\,0.377]$\quad
+Range $[0.070,\,1.330]$\quad 19 of 33 above the global 0.194} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} Wright's law estimated separately by country on national
+onshore wind LCOE and national cumulative wind capacity, for countries with at
+least ten country-years of both. Mean sample length 18.2 years.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.74\textwidth]{figA3_national_learning.pdf}
+\caption{National learning elasticities for onshore wind, with 95\% confidence
+intervals. The global pooled estimate is marked.}
+\label{fig:a3}
+\end{figure}
+
+\subsection{Lithium-ion batteries}
+
+Batteries are excluded from the experience-curve analysis because no public
+series of cumulative cell production exists, so Wright's law cannot be
+estimated. The price series is nonetheless informative about saturation, since
+saturation should show up in calendar time as well.
+
+Cell prices fell from \$9{,}210 per kWh in 1991 to \$78 in 2024, a 118-fold
+decline, at an average of 13.3\% per year ($R^2 = 0.978$ on a log-linear
+trend). Table~\ref{tab:d2} and Figure~\ref{fig:a5} report rolling fifteen-year
+decline rates. They show no downward drift: the rate is 16.4\% in the earliest
+window, falls to 8.7\% in the window centred on 2009, and recovers to 13.9\% in
+the latest. A technology approaching a floor would show a monotonically
+declining rate. Batteries do not, over thirty-four years and more than two
+orders of magnitude of cost reduction.
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{Lithium-ion cell prices, 1991--2024}
+\label{tab:d2}
+\small
+\begin{tabular}{lc}
+\toprule
+Observations & 34 (1991--2024) \\
+Price, 1991 & \$9{,}210 per kWh \\
+Price, 2024 & \$78 per kWh \\
+Total decline & 118-fold \\
+Average annual decline & 13.3\% \\
+$R^2$, log-linear trend & 0.978 \\
+\addlinespace
+Rolling 15-year decline rate, earliest window (1998) & 16.4\% \\
+\quad minimum (2009) & \phantom{0}8.7\% \\
+\quad maximum (2001) & 17.4\% \\
+\quad latest window (2017) & 13.9\% \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} Prices in 2023 USD. Source: \citet{ziegler2021} and
+BloombergNEF via Our World in Data. Rolling windows are labelled by mid-point.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figA5_battery.pdf}
+\caption{Lithium-ion cell prices and their rolling rate of decline. The rate
+shows no downward drift over three decades.}
+\label{fig:a5}
+\end{figure}
+
+%=============================================================================
+\section{Materials versus systems}
+\label{app:matsys}
+%=============================================================================
+
+This appendix supports Section~\ref{sec:matsys}, the direct test of
+Corollary~\ref{cor:traverse}.
+
+\paragraph{Classification.} Of the 21 clean-energy topics, seven are classified
+as \emph{materials} --- perovskites, silicon and solar cells, three battery
+materials topics, and electrocatalysis --- and nine as \emph{systems}: solar
+resource forecasting, photovoltaic system optimisation, wind turbine control,
+microgrid control, smart-grid management, integrated energy systems, optimal
+power flow, power systems and renewable integration, and hybrid renewable
+systems. The remaining five (wind energy R\&D, solar thermal, geothermal,
+electric vehicles, general renewables) are held aside as they map cleanly onto
+neither component. The five fossil topics serve as a benchmark. The full
+classification, with 2024 AI shares by topic, is in Table~\ref{tab:f3}.
+
+\paragraph{Levels.} Table~\ref{tab:f1} gives AI intensity by domain. The
+ordering is stable throughout the sample: systems above fossil above materials,
+with the gap widening in absolute terms after 2012. By 2024 systems topics are
+almost three times as AI-intensive as materials topics.
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{AI intensity by research domain}
+\label{tab:f1}
+\small
+\begin{tabular}{lrrcccc}
+\toprule
+Domain & Topics & Works 2024 & 1996 & 2012 & 2024 & 2024/1996 \\
+\midrule
+Systems     & 9 & 38{,}940 & 0.76\% & 1.76\% & 11.48\% & 15.1 \\
+Fossil      & 5 & 16{,}003 & 0.87\% & 0.72\% & \phantom{0}7.64\% & \phantom{0}8.7 \\
+Other clean & 5 & 15{,}409 & 0.11\% & 0.47\% & \phantom{0}6.28\% & 58.9 \\
+Materials   & 7 & 68{,}598 & 0.11\% & 0.30\% & \phantom{0}3.93\% & 37.3 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} Percentages are AI-flagged works as a share of all works
+whose OpenAlex primary topic falls in the domain. Note that materials is the
+largest domain by volume but the least AI-intensive, and has the highest growth
+ratio from the lowest base.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\paragraph{Within-topic trends.} Level differences are not identifying, since
+the two domains sit in different disciplines. Table~\ref{tab:f2} therefore
+reports specifications with topic and year fixed effects, so that identification
+comes from within-topic change, with materials as the omitted group. Three of
+the four specifications put the systems trend \emph{below} the materials trend;
+the unweighted specification reverses the sign and is insignificant, and the
+post-2012 difference-in-differences is insignificant in both groups. We
+therefore treat the direction of the shift --- materials catching up --- as
+established by the descriptive composition shift and the event study, and the
+magnitude of the differential trend as not reliably estimated.
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{Differential trends in AI intensity, materials as the base group}
+\label{tab:f2}
+\small
+\begin{tabular}{llrrr}
+\toprule
+Specification & Term & Coefficient & $z$ & $p$ \\
+\midrule
+Poisson, offset $\ln$(works), topic + year FE
+  & Systems $\times$ trend & $-0.062$ & $-4.53$ & 0.000 \\
+  & Fossil $\times$ trend  & $-0.061$ & $-3.33$ & 0.001 \\
+\addlinespace
+WLS log-odds, topic + year FE
+  & Systems $\times$ trend & $-0.027$ & $-2.11$ & 0.035 \\
+  & Fossil $\times$ trend  & $-0.031$ & $-2.41$ & 0.016 \\
+\addlinespace
+OLS log-odds, unweighted
+  & Systems $\times$ trend & $\phantom{-}0.036$ & $\phantom{-}1.48$ & 0.138 \\
+  & Fossil $\times$ trend  & $\phantom{-}0.026$ & $\phantom{-}1.20$ & 0.232 \\
+\addlinespace
+WLS log-odds, post-2012 DiD
+  & Systems $\times$ post  & $\phantom{-}0.264$ & $\phantom{-}1.20$ & 0.230 \\
+  & Fossil $\times$ post   & $\phantom{-}0.004$ & $\phantom{-}0.02$ & 0.984 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} $N = 609$ topic-years throughout (21 clean and 5 fossil
+topics, 1996--2024). Standard errors clustered by topic. Weighted
+specifications use total works as weights. A negative coefficient means the
+domain's AI intensity grew more slowly than that of materials topics, from its
+own baseline.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\paragraph{Composition.} The share of all AI-flagged clean-energy work sitting
+in systems topics was 73\% in 1996, rose to 81\% by 2012, and then fell to 55\%
+by 2024. The materials share moved 20\%, 11\%, 33\% over the same three dates.
+The reversal after 2012 is the substantive finding, and it is visible without
+any modelling.
+
+\paragraph{Event study.} Figure~\ref{fig:f1}(b) plots the systems-minus-materials
+gap in log-odds by year, normalised at 2012, from a weighted specification with
+topic and year fixed effects. The gap is flat and imprecisely estimated before
+2012, peaks in 2016, and is significantly negative by 2020 ($-0.84$, s.e.\
+0.35) and 2024 ($-1.08$, s.e.\ 0.48).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figE1_materials_systems.pdf}
+\caption{AI intensity by research domain. Panel (a): AI-flagged share of works,
+by domain. Panel (b): the within-topic systems-minus-materials gap, normalised
+at 2012, with a 95\% confidence band.}
+\label{fig:f1}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{AI intensity by topic, 2024}
+\label{tab:f3}
+\small
+\begin{tabular}{llrr}
+\toprule
+Topic & Domain & Works 2024 & AI share 2024 \\
+\midrule
+Solar Radiation and Photovoltaics           & Systems   & \phantom{0}3{,}076 & 37.9\% \\
+Advanced Battery Technologies Research      & Materials & 12{,}057 & 17.3\% \\
+Smart Grid Energy Management                & Systems   & \phantom{0}7{,}033 & 17.0\% \\
+Photovoltaic System Optimization            & Systems   & \phantom{0}3{,}984 & 15.9\% \\
+Drilling and Well Engineering               & Fossil    & \phantom{0}4{,}235 & 13.3\% \\
+Wind Turbine Control Systems                & Systems   & \phantom{00}\phantom{0}979 & \phantom{0}9.6\% \\
+Power Systems and Renewable Energy          & Systems   & \phantom{0}5{,}247 & \phantom{0}8.2\% \\
+Hydraulic Fracturing and Reservoir Analysis & Fossil    & \phantom{0}3{,}594 & \phantom{0}7.8\% \\
+Microgrid Control and Optimization          & Systems   & \phantom{0}6{,}970 & \phantom{0}7.1\% \\
+Optimal Power Flow Distribution             & Systems   & \phantom{0}1{,}817 & \phantom{0}6.9\% \\
+Enhanced Oil Recovery Techniques            & Fossil    & \phantom{0}2{,}632 & \phantom{0}5.3\% \\
+Advanced Combustion Engine Technologies     & Fossil    & \phantom{0}4{,}218 & \phantom{0}5.2\% \\
+Integrated Energy Systems Optimization      & Systems   & \phantom{0}3{,}936 & \phantom{0}3.8\% \\
+Hybrid Renewable Energy Systems             & Systems   & \phantom{0}5{,}898 & \phantom{0}3.1\% \\
+Silicon and Solar Cell Technologies         & Materials & \phantom{0}1{,}420 & \phantom{0}2.0\% \\
+Perovskite Materials and Applications       & Materials & 13{,}511 & \phantom{0}1.8\% \\
+Mining and Gasification Technologies        & Fossil    & \phantom{0}1{,}324 & \phantom{0}1.4\% \\
+Advanced Battery Materials and Technologies & Materials & \phantom{0}6{,}808 & \phantom{0}1.0\% \\
+Electrocatalysts for Energy Conversion      & Materials & 13{,}508 & \phantom{0}0.9\% \\
+Advancements in Battery Materials           & Materials & 15{,}348 & \phantom{0}0.8\% \\
+Advanced battery technologies research      & Materials & \phantom{0}5{,}946 & \phantom{0}0.6\% \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} Clean and fossil topics only; the five ``other clean''
+topics are omitted for space and reported in the replication output. The two
+battery topics with similar names are distinct OpenAlex topics (T10663 and
+T11690) with markedly different AI intensities, which is one reason the
+domain-level aggregates are more reliable than any single topic.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+%=============================================================================
+\section{The country panel}
+\label{app:panel}
+%=============================================================================
+
+Section~\ref{sec:ai} documents the \emph{direction} of AI research effort in
+energy. This appendix reports our attempt to go further and estimate its
+\emph{effect}, and explains why we do not rely on the result.
+
+The specification is a two-way fixed effects regression with standard errors
+clustered by country,
+\[
+\Delta y_{it} = \delta_i + \delta_t + \theta\,A_{i,t-\ell}
++ \mathbf{x}_{i,t-1}'\boldsymbol{\lambda} + u_{it},
+\]
+where $A$ is the AI-intensive share of a country's clean-energy research,
+$\mathbf{x}$ contains lagged log GDP at purchasing power parity and lagged log
+clean-energy research volume, and $\ell \in \{1,3\}$. Outcomes are the growth
+rates of national onshore wind and solar LCOE, the growth rates of national
+solar and wind capacity, and the change in grid carbon intensity. We also
+instrument $A$ with a shift-share term interacting a country's 1996--2005 share
+of world clean-energy research --- fixed before the deep-learning era begins ---
+with the log global AI compute frontier, following
+\citet{goldsmithpinkham2020}.
+
+Table~\ref{tab:panel} reports the results. They do not support a robust effect
+in either direction. Of the ten fixed-effects specifications, two reach the 5\%
+level and they carry opposite signs: solar capacity growth loads
+\emph{negatively} on three-year-lagged AI intensity, wind capacity growth
+\emph{positively}. Grid carbon intensity loads negatively throughout, which is
+the sign an optimistic account would predict, but never significantly. The
+instrumental-variables estimates are worse behaved still: the first-stage $F$
+statistic ranges from 0.43 to 4.57, so by the standards of \citet{stock2005}
+the instrument is weak in every specification and the second-stage coefficients
+are not interpretable as estimates of anything.
+
+We report this as \emph{inconclusive} rather than as a null. Three features of
+the setting make it unlikely that a panel of this kind could identify the
+effect even if one exists. First, national costs largely track a global
+technological frontier --- Appendix~\ref{app:corr} shows national learning
+elasticities are wildly dispersed, and \citet{baumgartner2026} find national
+costs revert to global costs on a five- to seven-year timescale --- so the
+outcome varies far less across countries than the regressor does. Second,
+research is a global public good with rapid international spillovers, so a
+country's own AI intensity is a poor proxy for the AI intensity of the
+knowledge it draws on. Third, the sample is at most 29 years, and AI intensity
+only becomes non-trivial in the last decade of it.
+
+The honest summary is that the direction of research effort is measurable with
+these data and its causal effect on costs is not.
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{AI research intensity and energy outcomes: country panel}
+\label{tab:panel}
+\small
+\begin{tabular}{lrrcccc}
+\toprule
+& & & \multicolumn{2}{c}{Two-way FE} & \multicolumn{2}{c}{Shift-share IV} \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Outcome & $N$ & Countries & $\hat\theta$ ($\ell=1$) & $\hat\theta$ ($\ell=3$)
+& $\hat\theta$ & First-stage $F$ \\
+\midrule
+$\Delta \ln$ onshore wind LCOE & 483 & 41 & 0.455 & $-0.514$ & $-6.279$ & 2.84 \\
+                               &     &    & (0.945) & (0.723) & (6.967) & \\
+$\Delta \ln$ solar LCOE        & 219 & 22 & 1.964 & 2.832 & $-26.739$ & 0.43 \\
+                               &     &    & (2.709) & (2.690) & (14.248) & \\
+$\Delta \ln$ solar capacity    & 967 & 77 & 0.338 & $-1.584^{*}$ & $-3.501$ & 4.03 \\
+                               &     &    & (0.768) & (0.624) & (8.086) & \\
+$\Delta \ln$ wind capacity     & 949 & 74 & 0.492 & $3.512^{**}$ & 2.381 & 4.57 \\
+                               &     &    & (0.871) & (1.290) & (5.332) & \\
+$\Delta$ grid carbon intensity & 1069 & 78 & $-10.30$ & $-28.49$ & $-209.4$ & 3.73 \\
+                               &      &    & (19.53) & (19.42) & (165.2) & \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} All specifications include country and year fixed effects
+and control for lagged log GDP (PPP) and lagged log clean-energy research
+volume. Standard errors clustered by country in parentheses. $A_{it}$ is the
+AI-intensive share of clean-energy research, measured as a proportion, so
+coefficients are per unit share. The instrument is a country's 1996--2005 share
+of world clean-energy research interacted with the log global AI compute
+frontier. $^{*}p<0.05$, $^{**}p<0.01$. \emph{Every first-stage $F$ statistic is
+below conventional weak-instrument thresholds; the IV column should be read as
+uninformative rather than as a null result.}
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+%=============================================================================
+\section{Summary of the appendices}
+%=============================================================================
+
+Of the fourteen robustness exercises reported here, eleven confirm the corresponding
+result in the text without qualification. Two qualify it: the curvature
+evidence does not survive a calendar-time control for onshore wind
+(Table~\ref{tab:b2}), and the width of the identified set depends on the
+assumed deployment path (Table~\ref{tab:c3}). One --- the cointegration
+analysis of Appendix~\ref{app:spurious} --- strengthens the paper's central
+claim from an independent direction, by showing that the standard
+experience-curve regression cannot be distinguished from a spurious regression
+between two trending series. Taken together they leave the substantive
+conclusions of the paper intact and the methodological conclusion stronger than
+the main text alone would support. Appendix~\ref{app:panel} reports the one
+exercise in the paper that fails outright --- the attempt to estimate a causal
+effect of AI research intensity on national energy outcomes --- and explains why
+we place no weight on it.
+
+\end{document}

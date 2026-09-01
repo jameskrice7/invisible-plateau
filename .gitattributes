@@ -1,0 +1,15 @@
+# Normalise text files in the repository; leave working copies alone.
+* text=auto
+
+# Data files are text but must never be munged.
+*.csv    text
+*.bib    text
+*.tex    text
+*.py     text
+*.md     text
+
+# Binaries
+*.pdf    binary
+*.png    binary
+*.jpg    binary
+*.zip    binary

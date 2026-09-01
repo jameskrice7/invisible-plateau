@@ -1,0 +1,19 @@
+technology,label,extra_doublings,n_obs,extra_years,power
+solar_module,Solar PV module,0,50,0,0.64
+solar_module,Solar PV module,1,53,3,0.724
+solar_module,Solar PV module,2,56,6,0.764
+solar_module,Solar PV module,3,59,9,0.788
+solar_module,Solar PV module,4,62,12,0.8
+solar_module,Solar PV module,6,68,18,0.856
+solar_module,Solar PV module,8,74,24,0.94
+solar_module,Solar PV module,10,80,30,0.956
+solar_module,Solar PV module,12,86,36,0.96
+onshore_wind,Onshore wind,0,41,0,0.04
+onshore_wind,Onshore wind,1,47,6,0.1
+onshore_wind,Onshore wind,2,54,13,0.112
+onshore_wind,Onshore wind,3,60,19,0.092
+onshore_wind,Onshore wind,4,66,25,0.16
+onshore_wind,Onshore wind,6,79,38,0.252
+onshore_wind,Onshore wind,8,92,51,0.316
+onshore_wind,Onshore wind,10,105,64,0.42
+onshore_wind,Onshore wind,12,117,76,0.52

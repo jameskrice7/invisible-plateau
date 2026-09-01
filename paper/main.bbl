@@ -1,0 +1,443 @@
+\begin{thebibliography}{60}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Acemoglu(2025)]{acemoglu2025ai}
+Daron Acemoglu.
+\newblock The simple macroeconomics of {AI}.
+\newblock \emph{Economic Policy}, 40\penalty0 (121):\penalty0 13--58, 2025.
+\newblock \doi{10.1093/epolic/eiae042}.
+
+\bibitem[Acemoglu et~al.(2012)Acemoglu, Aghion, Bursztyn, and
+  Hemous]{acemoglu2012}
+Daron Acemoglu, Philippe Aghion, Leonardo Bursztyn, and David Hemous.
+\newblock The environment and directed technical change.
+\newblock \emph{American Economic Review}, 102\penalty0 (1):\penalty0 131--166,
+  2012.
+\newblock \doi{10.1257/aer.102.1.131}.
+
+\bibitem[Acemoglu et~al.(2016)Acemoglu, Akcigit, Hanley, and
+  Kerr]{acemoglu2016}
+Daron Acemoglu, Ufuk Akcigit, Douglas Hanley, and William Kerr.
+\newblock Transition to clean technology.
+\newblock \emph{Journal of Political Economy}, 124\penalty0 (1):\penalty0
+  52--104, 2016.
+\newblock \doi{10.1086/684511}.
+
+\bibitem[Aghion et~al.(2016)Aghion, Dechezlepr\^{e}tre, H\'{e}mous, Martin, and
+  Van~Reenen]{aghion2016}
+Philippe Aghion, Antoine Dechezlepr\^{e}tre, David H\'{e}mous, Ralf Martin, and
+  John Van~Reenen.
+\newblock Carbon taxes, path dependency, and directed technical change:
+  Evidence from the auto industry.
+\newblock \emph{Journal of Political Economy}, 124\penalty0 (1):\penalty0
+  1--51, 2016.
+\newblock \doi{10.1086/684581}.
+
+\bibitem[Aghion et~al.(2019)Aghion, Jones, and Jones]{aghion2019ai}
+Philippe Aghion, Benjamin~F. Jones, and Charles~I. Jones.
+\newblock Artificial intelligence and economic growth.
+\newblock In Ajay Agrawal, Joshua Gans, and Avi Goldfarb, editors, \emph{The
+  Economics of Artificial Intelligence: An Agenda}, pages 237--282. University
+  of Chicago Press, Chicago, 2019.
+
+\bibitem[Arrow(1962)]{arrow1962}
+Kenneth~J. Arrow.
+\newblock The economic implications of learning by doing.
+\newblock \emph{Review of Economic Studies}, 29\penalty0 (3):\penalty0
+  155--173, 1962.
+\newblock \doi{10.2307/2295952}.
+
+\bibitem[Barrett(1994)]{barrett1994}
+Scott Barrett.
+\newblock Self-enforcing international environmental agreements.
+\newblock \emph{Oxford Economic Papers}, 46:\penalty0 878--894, 1994.
+\newblock \doi{10.1093/oep/46.Supplement_1.878}.
+
+\bibitem[Baumg\"{a}rtner and Farmer(2026)]{baumgartner2026}
+C.~Lennart Baumg\"{a}rtner and J.~Doyne Farmer.
+\newblock Will national renewable costs continue declining?
+\newblock INET Oxford Working Paper 2025-12, Institute for New Economic
+  Thinking at the Oxford Martin School, University of Oxford, 2026.
+\newblock Version 2, 10 March 2026.
+
+\bibitem[Baumg\"{a}rtner et~al.(2024)Baumg\"{a}rtner, Way, Ives, and
+  Farmer]{baumgartner2024}
+C.~Lennart Baumg\"{a}rtner, Rupert Way, Matthew~C. Ives, and J.~Doyne Farmer.
+\newblock The need for better statistical testing in data-driven energy
+  technology modeling.
+\newblock \emph{Joule}, 8\penalty0 (9):\penalty0 2453--2466, 2024.
+\newblock \doi{10.1016/j.joule.2024.07.008}.
+
+\bibitem[Bloom et~al.(2020)Bloom, Jones, Van~Reenen, and Webb]{bloom2020}
+Nicholas Bloom, Charles~I. Jones, John Van~Reenen, and Michael Webb.
+\newblock Are ideas getting harder to find?
+\newblock \emph{American Economic Review}, 110\penalty0 (4):\penalty0
+  1104--1144, 2020.
+\newblock \doi{10.1257/aer.20180338}.
+
+\bibitem[Bolinger et~al.(2022)Bolinger, Wiser, and O'Shaughnessy]{bolinger2022}
+Mark Bolinger, Ryan Wiser, and Eric O'Shaughnessy.
+\newblock Levelized cost-based learning analysis of utility-scale wind and
+  solar in the united states.
+\newblock \emph{iScience}, 25\penalty0 (6):\penalty0 104378, 2022.
+\newblock \doi{10.1016/j.isci.2022.104378}.
+
+\bibitem[Cheetham and Seshadri(2024)]{cheetham2024}
+Anthony~K. Cheetham and Ram Seshadri.
+\newblock Artificial intelligence driving materials discovery? perspective on
+  the article: Scaling deep learning for materials discovery.
+\newblock \emph{Chemistry of Materials}, 36\penalty0 (8):\penalty0 3490--3495,
+  2024.
+\newblock \doi{10.1021/acs.chemmater.4c00643}.
+
+\bibitem[Chow(1960)]{chow1960}
+Gregory~C. Chow.
+\newblock Tests of equality between sets of coefficients in two linear
+  regressions.
+\newblock \emph{Econometrica}, 28\penalty0 (3):\penalty0 591--605, 1960.
+\newblock \doi{10.2307/1910133}.
+
+\bibitem[Cockburn et~al.(2019)Cockburn, Henderson, and Stern]{cockburn2019}
+Iain~M. Cockburn, Rebecca Henderson, and Scott Stern.
+\newblock The impact of artificial intelligence on innovation: An exploratory
+  analysis.
+\newblock In Ajay Agrawal, Joshua Gans, and Avi Goldfarb, editors, \emph{The
+  Economics of Artificial Intelligence: An Agenda}, pages 115--146. University
+  of Chicago Press, Chicago, 2019.
+
+\bibitem[Covert et~al.(2016)Covert, Greenstone, and Knittel]{covert2016}
+Thomas Covert, Michael Greenstone, and Christopher~R. Knittel.
+\newblock Will we ever stop using fossil fuels?
+\newblock \emph{Journal of Economic Perspectives}, 30\penalty0 (1):\penalty0
+  117--138, 2016.
+\newblock \doi{10.1257/jep.30.1.117}.
+
+\bibitem[de~Vries(2023)]{devries2023}
+Alex de~Vries.
+\newblock The growing energy footprint of artificial intelligence.
+\newblock \emph{Joule}, 7\penalty0 (10):\penalty0 2191--2194, 2023.
+\newblock \doi{10.1016/j.joule.2023.09.004}.
+
+\bibitem[Dickey and Fuller(1979)]{dickey1979}
+David~A. Dickey and Wayne~A. Fuller.
+\newblock Distribution of the estimators for autoregressive time series with a
+  unit root.
+\newblock \emph{Journal of the American Statistical Association}, 74\penalty0
+  (366):\penalty0 427--431, 1979.
+\newblock \doi{10.2307/2286348}.
+
+\bibitem[Diebold and Mariano(1995)]{diebold1995}
+Francis~X. Diebold and Roberto~S. Mariano.
+\newblock Comparing predictive accuracy.
+\newblock \emph{Journal of Business \& Economic Statistics}, 13\penalty0
+  (3):\penalty0 253--263, 1995.
+\newblock \doi{10.1080/07350015.1995.10524599}.
+
+\bibitem[Engle and Granger(1987)]{engle1987}
+Robert~F. Engle and C.~W.~J. Granger.
+\newblock Co-integration and error correction: Representation, estimation, and
+  testing.
+\newblock \emph{Econometrica}, 55\penalty0 (2):\penalty0 251--276, 1987.
+\newblock \doi{10.2307/1913236}.
+
+\bibitem[{Epoch AI}(2024)]{epoch2024}
+{Epoch AI}.
+\newblock Data on notable {AI} models, 2024.
+\newblock URL \url{https://epoch.ai/data/notable-ai-models}.
+\newblock https://epoch.ai/data/notable-ai-models.
+
+\bibitem[Farmer and Lafond(2016)]{farmer2016}
+J.~Doyne Farmer and Fran\c{c}ois Lafond.
+\newblock How predictable is technological progress?
+\newblock \emph{Research Policy}, 45\penalty0 (3):\penalty0 647--665, 2016.
+\newblock \doi{10.1016/j.respol.2015.11.001}.
+
+\bibitem[Fischer and Newell(2008)]{fischer2008}
+Carolyn Fischer and Richard~G. Newell.
+\newblock Environmental and technology policies for climate mitigation.
+\newblock \emph{Journal of Environmental Economics and Management}, 55\penalty0
+  (2):\penalty0 142--162, 2008.
+\newblock \doi{10.1016/j.jeem.2007.11.001}.
+
+\bibitem[Friedlingstein et~al.(2023)Friedlingstein, O'Sullivan, Jones,
+  et~al.]{friedlingstein2023}
+Pierre Friedlingstein, Michael O'Sullivan, Matthew~W. Jones, et~al.
+\newblock Global carbon budget 2023.
+\newblock \emph{Earth System Science Data}, 15\penalty0 (12):\penalty0
+  5301--5369, 2023.
+\newblock \doi{10.5194/essd-15-5301-2023}.
+
+\bibitem[Gillingham and Stock(2018)]{gillingham2018}
+Kenneth Gillingham and James~H. Stock.
+\newblock The cost of reducing greenhouse gas emissions.
+\newblock \emph{Journal of Economic Perspectives}, 32\penalty0 (4):\penalty0
+  53--72, 2018.
+\newblock \doi{10.1257/jep.32.4.53}.
+
+\bibitem[Goldsmith-Pinkham et~al.(2020)Goldsmith-Pinkham, Sorkin, and
+  Swift]{goldsmithpinkham2020}
+Paul Goldsmith-Pinkham, Isaac Sorkin, and Henry Swift.
+\newblock Bartik instruments: What, when, why, and how.
+\newblock \emph{American Economic Review}, 110\penalty0 (8):\penalty0
+  2586--2624, 2020.
+\newblock \doi{10.1257/aer.20181047}.
+
+\bibitem[Golosov et~al.(2014)Golosov, Hassler, Krusell, and
+  Tsyvinski]{golosov2014}
+Mikhail Golosov, John Hassler, Per Krusell, and Aleh Tsyvinski.
+\newblock Optimal taxes on fossil fuel in general equilibrium.
+\newblock \emph{Econometrica}, 82\penalty0 (1):\penalty0 41--88, 2014.
+\newblock \doi{10.3982/ECTA10217}.
+
+\bibitem[Goulder and Mathai(2000)]{goulder2000}
+Lawrence~H. Goulder and Koshy Mathai.
+\newblock Optimal {CO2} abatement in the presence of induced technological
+  change.
+\newblock \emph{Journal of Environmental Economics and Management}, 39\penalty0
+  (1):\penalty0 1--38, 2000.
+\newblock \doi{10.1006/jeem.1999.1089}.
+
+\bibitem[Granger and Newbold(1974)]{granger1974}
+C.~W.~J. Granger and P.~Newbold.
+\newblock Spurious regressions in econometrics.
+\newblock \emph{Journal of Econometrics}, 2\penalty0 (2):\penalty0 111--120,
+  1974.
+\newblock \doi{10.1016/0304-4076(74)90034-7}.
+
+\bibitem[Griliches(1957)]{griliches1957}
+Zvi Griliches.
+\newblock Hybrid corn: An exploration in the economics of technological change.
+\newblock \emph{Econometrica}, 25\penalty0 (4):\penalty0 501--522, 1957.
+\newblock \doi{10.2307/1905380}.
+
+\bibitem[{International Energy Agency}(2025)]{iea2025ai}
+{International Energy Agency}.
+\newblock Energy and {AI}.
+\newblock Technical report, International Energy Agency, Paris, 2025.
+\newblock URL \url{https://www.iea.org/reports/energy-and-ai}.
+
+\bibitem[{International Renewable Energy Agency}(2024)]{irena2024}
+{International Renewable Energy Agency}.
+\newblock Renewable power generation costs in 2023.
+\newblock Technical report, International Renewable Energy Agency, Abu Dhabi,
+  2024.
+
+\bibitem[Jones(1995)]{jones1995}
+Charles~I. Jones.
+\newblock R\&d-based models of economic growth.
+\newblock \emph{Journal of Political Economy}, 103\penalty0 (4):\penalty0
+  759--784, 1995.
+\newblock \doi{10.1086/262002}.
+
+\bibitem[Jumper et~al.(2021)Jumper, Evans, Pritzel, et~al.]{jumper2021}
+John Jumper, Richard Evans, Alexander Pritzel, et~al.
+\newblock Highly accurate protein structure prediction with {AlphaFold}.
+\newblock \emph{Nature}, 596:\penalty0 583--589, 2021.
+\newblock \doi{10.1038/s41586-021-03819-2}.
+
+\bibitem[Kavlak et~al.(2018)Kavlak, McNerney, and Trancik]{kavlak2018}
+Goksin Kavlak, James McNerney, and Jessika~E. Trancik.
+\newblock Evaluating the causes of cost reduction in photovoltaic modules.
+\newblock \emph{Energy Policy}, 123:\penalty0 700--710, 2018.
+\newblock \doi{10.1016/j.enpol.2018.08.015}.
+
+\bibitem[K\"{u}nsch(1989)]{kunsch1989}
+Hans~R. K\"{u}nsch.
+\newblock The jackknife and the bootstrap for general stationary observations.
+\newblock \emph{Annals of Statistics}, 17\penalty0 (3):\penalty0 1217--1241,
+  1989.
+\newblock \doi{10.1214/aos/1176347265}.
+
+\bibitem[Lafond et~al.(2018)Lafond, Bailey, Bakerlee, Pares, Goldstein, and
+  Farmer]{lafond2018}
+Fran\c{c}ois Lafond, Aimee~Gotway Bailey, Jan~David Bakerlee, Florian Pares,
+  Amanda Goldstein, and J.~Doyne Farmer.
+\newblock How well do experience curves predict actual costs? evidence from
+  predictions of production costs.
+\newblock \emph{Technological Forecasting and Social Change}, 128:\penalty0
+  104--117, 2018.
+\newblock \doi{10.1016/j.techfore.2017.11.001}.
+
+\bibitem[Masanet et~al.(2020)Masanet, Shehabi, Lei, Smith, and
+  Koomey]{masanet2020}
+Eric Masanet, Arman Shehabi, Nuoa Lei, Sarah Smith, and Jonathan Koomey.
+\newblock Recalibrating global data center energy-use estimates.
+\newblock \emph{Science}, 367\penalty0 (6481):\penalty0 984--986, 2020.
+\newblock \doi{10.1126/science.aba3758}.
+
+\bibitem[Meng et~al.(2021)Meng, Way, Verdolini, and Anadon]{meng2021}
+Jing Meng, Rupert Way, Elena Verdolini, and Laura~Diaz Anadon.
+\newblock Comparing expert elicitation and model-based probabilistic technology
+  cost forecasts for the energy transition.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 118\penalty0
+  (27):\penalty0 e1917165118, 2021.
+\newblock \doi{10.1073/pnas.1917165118}.
+
+\bibitem[Merchant et~al.(2023)Merchant, Batzner, Schoenholz, Aykol, Cheon, and
+  Cubuk]{merchant2023}
+Amil Merchant, Simon Batzner, Samuel~S. Schoenholz, Muratahan Aykol, Gowoon
+  Cheon, and Ekin~Dogus Cubuk.
+\newblock Scaling deep learning for materials discovery.
+\newblock \emph{Nature}, 624\penalty0 (7990):\penalty0 80--85, 2023.
+\newblock \doi{10.1038/s41586-023-06735-9}.
+
+\bibitem[Nemet(2006)]{nemet2006}
+Gregory~F. Nemet.
+\newblock Beyond the learning curve: Factors influencing cost reductions in
+  photovoltaics.
+\newblock \emph{Energy Policy}, 34\penalty0 (17):\penalty0 3218--3232, 2006.
+\newblock \doi{10.1016/j.enpol.2005.06.020}.
+
+\bibitem[Newey and West(1987)]{newey1987}
+Whitney~K. Newey and Kenneth~D. West.
+\newblock A simple, positive semi-definite, heteroskedasticity and
+  autocorrelation consistent covariance matrix.
+\newblock \emph{Econometrica}, 55\penalty0 (3):\penalty0 703--708, 1987.
+\newblock \doi{10.2307/1913610}.
+
+\bibitem[Nordhaus(2015)]{nordhaus2015clubs}
+William Nordhaus.
+\newblock Climate clubs: Overcoming free-riding in international climate
+  policy.
+\newblock \emph{American Economic Review}, 105\penalty0 (4):\penalty0
+  1339--1370, 2015.
+\newblock \doi{10.1257/aer.15000001}.
+
+\bibitem[Nordhaus(2014)]{nordhaus2014learning}
+William~D. Nordhaus.
+\newblock The perils of the learning model for modeling endogenous
+  technological change.
+\newblock \emph{The Energy Journal}, 35\penalty0 (1):\penalty0 1--13, 2014.
+\newblock \doi{10.5547/01956574.35.1.1}.
+
+\bibitem[Nordhaus(2017)]{nordhaus2017}
+William~D. Nordhaus.
+\newblock Revisiting the social cost of carbon.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 114\penalty0
+  (7):\penalty0 1518--1523, 2017.
+\newblock \doi{10.1073/pnas.1609244114}.
+
+\bibitem[Nordhaus(2021)]{nordhaus2021singularity}
+William~D. Nordhaus.
+\newblock Are we approaching an economic singularity? information technology
+  and the future of economic growth.
+\newblock \emph{American Economic Journal: Macroeconomics}, 13\penalty0
+  (1):\penalty0 299--332, 2021.
+\newblock \doi{10.1257/mac.20170105}.
+
+\bibitem[Papageorgiou et~al.(2017)Papageorgiou, Saam, and
+  Schulte]{papageorgiou2017}
+Chris Papageorgiou, Marianne Saam, and Patrick Schulte.
+\newblock Substitution between clean and dirty energy inputs: A macroeconomic
+  perspective.
+\newblock \emph{Review of Economics and Statistics}, 99\penalty0 (2):\penalty0
+  281--290, 2017.
+\newblock \doi{10.1162/REST_a_00592}.
+
+\bibitem[Popp(2002)]{popp2002}
+David Popp.
+\newblock Induced innovation and energy prices.
+\newblock \emph{American Economic Review}, 92\penalty0 (1):\penalty0 160--180,
+  2002.
+\newblock \doi{10.1257/000282802760015658}.
+
+\bibitem[Priem et~al.(2022)Priem, Piwowar, and Orr]{priem2022}
+Jason Priem, Heather Piwowar, and Richard Orr.
+\newblock {OpenAlex}: A fully-open index of scholarly works, authors, venues,
+  institutions, and concepts.
+\newblock arXiv preprint arXiv:2205.01833, 2022.
+
+\bibitem[Ritchie et~al.(2025)Ritchie, Rosado, and Roser]{owid2025energy}
+Hannah Ritchie, Pablo Rosado, and Max Roser.
+\newblock Energy.
+\newblock Our World in Data, 2025.
+\newblock URL \url{https://ourworldindata.org/energy}.
+\newblock https://ourworldindata.org/energy.
+
+\bibitem[Romer(1990)]{romer1990}
+Paul~M. Romer.
+\newblock Endogenous technological change.
+\newblock \emph{Journal of Political Economy}, 98\penalty0 (5):\penalty0
+  S71--S102, 1990.
+\newblock \doi{10.1086/261725}.
+
+\bibitem[Rubin et~al.(2015)Rubin, Azevedo, Jaramillo, and Yeh]{rubin2015}
+Edward~S. Rubin, In\^{e}s M.~L. Azevedo, Paulina Jaramillo, and Sonia Yeh.
+\newblock A review of learning rates for electricity supply technologies.
+\newblock \emph{Energy Policy}, 86:\penalty0 198--218, 2015.
+\newblock \doi{10.1016/j.enpol.2015.06.011}.
+
+\bibitem[Sevilla et~al.(2022)Sevilla, Heim, Ho, Besiroglu, Hobbhahn, and
+  Villalobos]{sevilla2022}
+Jaime Sevilla, Lennart Heim, Anson Ho, Tamay Besiroglu, Marius Hobbhahn, and
+  Pablo Villalobos.
+\newblock Compute trends across three eras of machine learning.
+\newblock In \emph{2022 International Joint Conference on Neural Networks
+  (IJCNN)}, pages 1--8, 2022.
+\newblock \doi{10.1109/IJCNN55064.2022.9891914}.
+
+\bibitem[Stock and Yogo(2005)]{stock2005}
+James~H. Stock and Motohiro Yogo.
+\newblock Testing for weak instruments in linear {IV} regression.
+\newblock In Donald W.~K. Andrews and James~H. Stock, editors,
+  \emph{Identification and Inference for Econometric Models: Essays in Honor of
+  Thomas Rothenberg}, pages 80--108. Cambridge University Press, Cambridge,
+  2005.
+\newblock \doi{10.1017/CBO9780511614491.006}.
+
+\bibitem[Szymanski et~al.(2023)Szymanski, Rendy, Fei, et~al.]{szymanski2023}
+Nathan~J. Szymanski, Bernardus Rendy, Yuxing Fei, et~al.
+\newblock An autonomous laboratory for the accelerated synthesis of novel
+  materials.
+\newblock \emph{Nature}, 624\penalty0 (7990):\penalty0 86--91, 2023.
+\newblock \doi{10.1038/s41586-023-06734-w}.
+
+\bibitem[Way et~al.(2022)Way, Ives, Mealy, and Farmer]{way2022}
+Rupert Way, Matthew~C. Ives, Penny Mealy, and J.~Doyne Farmer.
+\newblock Empirically grounded technology forecasts and the energy transition.
+\newblock \emph{Joule}, 6\penalty0 (9):\penalty0 2057--2082, 2022.
+\newblock \doi{10.1016/j.joule.2022.08.009}.
+
+\bibitem[Weitzman(2009)]{weitzman2009}
+Martin~L. Weitzman.
+\newblock On modeling and interpreting the economics of catastrophic climate
+  change.
+\newblock \emph{Review of Economics and Statistics}, 91\penalty0 (1):\penalty0
+  1--19, 2009.
+\newblock \doi{10.1162/rest.91.1.1}.
+
+\bibitem[Wilson et~al.(2020)Wilson, Grubler, Bento, Healey, De~Stercke, and
+  Zimm]{wilson2020}
+Charlie Wilson, Arnulf Grubler, Nuno Bento, Simon Healey, Simon De~Stercke, and
+  Caroline Zimm.
+\newblock Granular technologies to accelerate decarbonization.
+\newblock \emph{Science}, 368\penalty0 (6486):\penalty0 36--39, 2020.
+\newblock \doi{10.1126/science.aaz8060}.
+
+\bibitem[Witajewski-Baltvilks et~al.(2015)Witajewski-Baltvilks, Verdolini, and
+  Tavoni]{witajewski2015}
+Jan Witajewski-Baltvilks, Elena Verdolini, and Massimo Tavoni.
+\newblock Bending the learning curve.
+\newblock \emph{Energy Economics}, 52:\penalty0 S86--S99, 2015.
+\newblock \doi{10.1016/j.eneco.2015.09.007}.
+
+\bibitem[Wright(1936)]{wright1936}
+T.~P. Wright.
+\newblock Factors affecting the cost of airplanes.
+\newblock \emph{Journal of the Aeronautical Sciences}, 3\penalty0 (4):\penalty0
+  122--128, 1936.
+\newblock \doi{10.2514/8.155}.
+
+\bibitem[Ziegler and Trancik(2021)]{ziegler2021}
+Micah~S. Ziegler and Jessika~E. Trancik.
+\newblock Re-examining rates of lithium-ion battery technology improvement and
+  cost decline.
+\newblock \emph{Energy \& Environmental Science}, 14\penalty0 (4):\penalty0
+  1635--1651, 2021.
+\newblock \doi{10.1039/D0EE02681F}.
+
+\end{thebibliography}

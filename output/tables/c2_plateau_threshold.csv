@@ -1,0 +1,7 @@
+technology,label,model,plateau_0.005,plateau_0.01,plateau_0.02
+solar_module,Solar PV module,no floor,,2097,2074
+solar_module,Solar PV module,highest floor,2085.0,2069,2054
+onshore_wind,Onshore wind,no floor,2073.0,2050,2027
+onshore_wind,Onshore wind,highest floor,2054.0,2035,2025
+offshore_wind,Offshore wind,no floor,2083.0,2060,2038
+offshore_wind,Offshore wind,highest floor,2025.0,2025,2025
