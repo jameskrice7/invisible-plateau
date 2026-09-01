@@ -1,6 +1,9 @@
 # Licence: paper, figures, tables and data
 
-This repository is dual-licensed.
+This repository is dual-licensed. [`LICENSE`](LICENSE) contains the unmodified
+MIT text and covers the **software only** — everything in `code/` and
+`run_all.py`. This file sets out the scope of that licence and the terms
+covering everything else.
 
 | Component | Path | Licence |
 |---|---|---|
