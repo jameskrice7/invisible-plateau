@@ -105,3 +105,25 @@ AI-assistance statement (also in Section 4 of `main.tex`).
 - A cost-of-capital sensitivity of the crossover, linking climate finance
   (Article 2.1(c), the NCQG) to the theory as a "stagnant component".
 - Fifteen new references, each with a DOI where one exists.
+
+## Submission record
+- **Submitted:** 4 December 2026, via Springer Nature SNAPP, as a Research
+  article to *International Environmental Agreements: Politics, Law and
+  Economics*.
+- **Status at submission:** Technical Check.
+- **Review model:** double-anonymous.
+- **Publishing route:** subscription. The open-access choice is made only on
+  acceptance.
+- **Preprint:** declined.
+- **Files uploaded:**
+  - `manuscript_latex.zip`: anonymised LaTeX with figures, compiled by
+    Springer (21 pages)
+  - `ESM_1.pdf`: Online Resource 1
+  - `cover_letter.pdf`
+- **Declarations entered in the system:**
+  - no competing interests
+  - not under consideration elsewhere
+  - no third-party material
+  - data availability statement (repository link withheld during review)
+  - funding: Leverhulme Trust (Leverhulme Sustainable Transitions,
+    University of Essex)
