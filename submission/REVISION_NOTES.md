@@ -29,10 +29,9 @@ Requirements checked against the journal's submission guidelines on
 | `paper/references.bib`, `output/figures/*.pdf` | Source files (Springer requires editable sources) |
 | `submission/COVER_LETTER.md` | Cover letter to the editors |
 
-**Before submitting:** resolve every `[CONFIRM]` in `title_page.tex`
-(ORCID, funding, competing interests, the LLM-use wording). Also check that
-the wording in Section 4 of `main.tex` ("Use of AI tools") describes your
-own use accurately.
+Title page complete: ORCID 0000-0001-9961-3461; funding from Leverhulme
+Sustainable Transitions, University of Essex; no competing interests; short
+AI-assistance statement (also in Section 4 of `main.tex`).
 
 ## Flaws found and corrected
 
