@@ -1,85 +1,62 @@
 # The Invisible Plateau
 
-### Experience Curves, Artificial Intelligence, and the Terminal Cost of the Green Transition
+### Clean-energy cost expectations, artificial intelligence and the foundations of international climate cooperation
 
-**James Rice** · University of Essex · September 2026
+**James Rice** · University of Essex · revised December 2026
+
+Prepared for submission to *International Environmental Agreements: Politics,
+Law and Economics*. Accepted for presentation at the Groningen Sustainability
+Conference 2027.
 
 [![Paper](https://img.shields.io/badge/paper-PDF-b31b1b)](paper/main.pdf)
 [![Code licence: MIT](https://img.shields.io/badge/code-MIT-green)](LICENSE)
 [![Paper & data: CC BY 4.0](https://img.shields.io/badge/paper%20%26%20data-CC%20BY%204.0-lightgrey)](LICENSE-PAPER-AND-DATA.md)
 
-**📄 Read the paper: [`paper/main.pdf`](paper/main.pdf)** — 51 pages, 16 figures,
-24 tables, 60 references.
+* **Manuscript (anonymised for review):** [`paper/main.pdf`](paper/main.pdf)
+* **Online Resource 1 (appendices):** [`paper/si.pdf`](paper/si.pdf)
+* **Title page and declarations:** [`paper/title_page.pdf`](paper/title_page.pdf)
+* **What changed in this revision, and why:** [`submission/REVISION_NOTES.md`](submission/REVISION_NOTES.md)
 
 This is the complete replication package: every line of code, every raw and
 derived dataset, every figure and table, and the manuscript source. All data
-come from public sources requiring no licence, key or registration, so the
-results can be reproduced by anyone with an internet connection.
+come from public sources requiring no licence, key or registration.
 
 ---
 
 ## Abstract
 
-Integrated assessment models, national decarbonisation plans and the ratchet
-mechanism of the Paris Agreement all rest on a projection of where clean energy
-costs eventually stop falling — the technological plateau. This paper asks
-whether that plateau can be identified from available data, and what artificial
-intelligence does to it. We show theoretically that when a technology's cost is
-a sum of components with heterogeneous learning rates, its measured learning
-elasticity must decline at a rate equal to the share-weighted variance of
-component rates: saturation is generic. In the data the opposite happens —
-measured elasticities *rise* — and we show this is an identification artefact,
-because the experience-curve slope is arithmetically the ratio of the
-cost-decline trend to the deployment-growth trend. Monte Carlo experiments
-calibrated to real deployment paths show a cost floor is undetectable until a
-technology is already most of the way to it. We therefore report the plateau as
-an identified set rather than a point forecast, and document that AI has
-diffused rapidly into energy research without being clean-directed.
+International climate cooperation rests on expectations about where the cost
+of clean energy stops falling: its technological plateau. We ask whether
+that plateau can be identified from the data that underpin those
+expectations. A technology built from components that learn at different
+rates must exhibit a falling learning rate, so a plateau is the generic case.
+Yet measured learning rates for solar and wind have risen, because the
+experience-curve slope is almost exactly the ratio of the cost trend to the
+deployment trend. Monte Carlo experiments with the serial correlation the
+data display show that a cost floor at a quarter of terminal cost is detected
+no more often than chance for wind. The data cannot reject a floor at the
+lowest wind cost yet observed. AI's diffusion into energy research has not
+been tilted toward clean technology, and its fastest growth is in materials
+science, which changes the timing of the transition but not its end point.
+The comparison that matters for cooperation is the clean–fossil crossover. It
+has already occurred for most of world electricity demand and is more
+sensitive to the cost of capital than to the plateau.
 
 ---
 
-## What the paper does
+## Headline results
 
-It asks whether the *technological plateau* of clean energy — the cost level at
-which the exponential decline ends — can be identified from the data that
-exist, and what artificial intelligence does to it.
-
-1. **Theory.** When a technology's cost is a sum of components with different
-   learning rates, its measured learning elasticity must fall over time, at a
-   rate exactly equal to the share-weighted variance of the component rates,
-   converging to the slowest component's rate. Saturation is generic.
-   A corollary: innovation in a fast-learning component brings the plateau
-   *forward* but cannot move it *down*.
-
-2. **The data reject the prediction.** Measured elasticities are *rising*
-   (onshore wind: 0.09 → 0.81 across rolling windows). This is an
-   identification artefact: the experience-curve slope equals the ratio of the
-   cost-decline trend to the deployment-growth trend (correlation 0.999), and
-   deployment growth has decelerated significantly.
-
-3. **The plateau is invisible.** Log deployment and calendar time are nearly
-   collinear (VIF up to 134). A pure time trend forecasts onshore wind costs
-   ~2× better than Wright's law out of sample; for solar modules the reverse
-   holds. Monte Carlo experiments show a genuine cost floor at 25% of terminal
-   cost is detected 16% of the time for solar modules and 2% for onshore wind;
-   onshore wind does not reach 80% power this century.
-
-4. **The plateau as an identified set.** Floors up to 13% of 2024 cost cannot
-   be rejected for solar modules, 38% for onshore wind, and 96% for offshore
-   wind.
-
-5. **AI is not clean-directed.** AI-method use in clean-energy research rose
-   30-fold (0.23% → 6.98%, 1996–2024), but fossil-energy research is the more
-   AI-intensive field in 24 of 29 years, by 32 log points on average.
-
-6. **Within clean energy, AI sits in systems — but is moving to materials.**
-   In 2024, 11.5% of system-integration papers use AI methods against 3.9% of
-   materials papers (solar resource forecasting 37.9%; perovskites 1.8%).
-   Systems is where the theory says innovation could lower the terminal cost.
-   But materials AI intensity has grown 37-fold against 15-fold for systems,
-   and materials' share of AI-flagged clean-energy work tripled from 11% (2012)
-   to 33% (2024) — a shift toward the margin that can only change the
-   transition's *timing*, not its endpoint.
+| Claim | Number | Source |
+|---|---|---|
+| Rolling elasticity tracks the ratio of trends g/m | corr. ≥ 0.9987 | `t7_elasticity_test.csv` |
+| Residual autocorrelation (solar / onshore / offshore) | 0.90 / 0.95 / 0.83 | `i1_persistence.csv` |
+| Rise in rolling elasticity, AR(1)-bootstrap p | 0.051 / 0.012 / 0.011 | `i2_rolling_bootstrap.csv` |
+| Size-adjusted power, floor at 25% of terminal cost, AR(1) errors | 0.13 / 0.07 / 0.05 | `i4_power_ar1.csv` |
+| Identified set upper bound, iid → AR(1) (% of 2024 cost) | solar 13 → 51; wind ≥ 96 (edge of grid) | `i5_identified_set_ar1.csv` |
+| Clean vs fossil AI share, 2024 (de-duplicated) | 6.6% vs 7.6%; log ratio 2012–24 mean +0.06 | `e0_direction_dedup.csv` |
+| Materials share of AI-flagged clean work | 11% (2012) → 33% (2024) | `e4_composition.csv` |
+| Clean cheaper than IRENA weighted-average new fossil | 43 of 46 countries, 84% of world demand | `t15_crossover.csv` |
+| Crossover under a +4pp non-OECD financing premium (1c/kWh integration) | 37 countries, 78% | `t15b_finance.csv` |
 
 ---
 
@@ -87,8 +64,8 @@ exist, and what artificial intelligence does to it.
 
 ```bash
 pip install -r requirements.txt
-python run_all.py            # full pipeline (~30-50 min, dominated by Monte Carlo)
-cd paper && latexmk -pdf main.tex
+python run_all.py            # full pipeline (~5 min on 10 cores; Monte Carlo is parallel)
+cd paper && tectonic main.tex && tectonic si.tex && tectonic title_page.tex
 ```
 
 To reuse the shipped raw data instead of re-downloading:
@@ -110,11 +87,13 @@ AI-Green-Transition-Replication/
 │   ├── config.py                    all parameters, topic IDs, query strings
 │   ├── download_data.py             fetches every raw dataset (resumable)
 │   ├── build_panels.py              constructs the analysis datasets
-│   ├── analysis_learning.py         Section 4: experience curves
-│   ├── analysis_identification.py   Section 5: identification + Monte Carlo
-│   ├── analysis_ai.py               Section 6: AI direction and country panels
-│   ├── projection_policy.py         Section 7: plateau projection, policy
-│   ├── analysis_robustness.py       Appendices A–D: robustness, corroboration
+│   ├── analysis_learning.py         Sec. 5: experience curves
+│   ├── analysis_identification.py   Sec. 5: identification + Monte Carlo
+│   ├── analysis_ai.py               Sec. 6: AI direction, country panel
+│   ├── projection_policy.py         Secs. 5, 7: identified set, crossover, finance
+│   ├── analysis_ai_topics.py        AI by topic/domain, de-duplicated counts
+│   ├── analysis_robustness.py       Online Resource: robustness, corroboration
+│   ├── analysis_inference.py        AR(1)-robust inference, size-adjusted power
 │   ├── make_figures.py              the nine main-text figures
 │   ├── make_figures_appendix.py     the six appendix figures
 │   └── make_manifest.py             hashes data/raw and writes MANIFEST.csv
@@ -124,10 +103,14 @@ AI-Green-Transition-Replication/
 ├── output/
 │   ├── tables/             every estimation result as CSV (t1–t16)
 │   └── figures/            fig1–fig9 in PDF and PNG
-└── paper/
-    ├── main.tex
-    ├── references.bib      56 entries, 41 cited
-    └── main.pdf
+├── paper/
+│   ├── main.tex / main.pdf          anonymised manuscript
+│   ├── si.tex / si.pdf              Online Resource 1
+│   ├── title_page.tex / .pdf        title page and declarations
+│   └── references.bib
+└── submission/
+    ├── REVISION_NOTES.md            flaws found and corrected; journal requirements
+    └── COVER_LETTER.md
 ```
 
 ---
@@ -165,72 +148,43 @@ budget resets at 00:00 UTC. `download_data.py` is therefore **resumable**: it
 skips any file already present in `data/raw/` unless `--force` is passed, so an
 interrupted extract can be finished the next day without re-fetching anything.
 
-Two optional extracts in `download_data.py` were not needed for the results in
-the paper and are not shipped:
-
-* `openalex_topic_year.csv` — topic-level AI intensity, which would allow a
-  direct test of Corollary 2 (is AI directed at the *slow-learning*
-  system-integration components, or at fast-learning materials?). The code is
-  written and will run on the next reset of the OpenAlex budget.
-* the `cs_all` series in the country panel, which used an incorrect field-filter
-  syntax and returned empty; it was intended to strengthen the shift-share
-  instrument. The instrument reported in the paper is built from pre-period
-  clean-energy research exposure instead, and is weak — the paper reports the IV
-  results as inconclusive on those grounds.
+The topic-year extract (`openalex_topic_year.csv`) counts each work once and
+is the basis for the AI results in the paper. The country-year extract counts
+a work once per author country, so summing it over countries double-counts
+co-authored work; it is used only for robustness and for the country panel.
+The `cs_all` series in the country extract used an incorrect field-filter
+syntax and returned empty. The shift-share instrument is therefore built from
+pre-period clean-energy research exposure, and it is weak; the panel is
+reported as inconclusive.
 
 ---
 
 ## Results map
 
-| Paper table | CSV |
+| Manuscript item | CSV (`output/tables/`) |
 |---|---|
-| Table 1 (Wright + curvature) | `output/tables/t1_wright_curvature.csv` |
-| Figure 2 (rolling elasticities) | `t2_rolling_windows.csv`, `t2_rolling_test.csv` |
-| Table 2 (structural models) | `t3_structural.csv` |
-| Table 3 (backtests) | `t4_backtest.csv` |
-| Solar decomposition | `t5_solar_decomposition.csv` |
-| Table 4 (Wright vs Moore) | `t6_horserace_insample.csv`, `t6_horserace_oos.csv` |
-| Figure 3 (b = g/m) | `t7_elasticity_windows.csv`, `t7_elasticity_test.csv` |
-| Table 5 (Monte Carlo power) | `t8_power.csv` |
-| Figure 5b (detection horizon) | `t9_detection_horizon.csv` |
-| Figure 6 (AI diffusion) | `t10_ai_diffusion.csv`, `t10_ai_direction.csv` |
-| Table 6 (country panel) | `t11_panel_ols.csv`, `t11_panel_iv.csv` |
-| AI electricity | `t13_ai_energy.csv` |
-| Table 7 (plateau projection) | `t14_plateau_projection.csv` |
-| Table 8 (crossover) | `t15_crossover.csv` |
-| Table 9 (carbon price) | `t16_carbon_price.csv` |
-
-### Appendices
-
-| Paper item | CSV |
-|---|---|
-| Table A.1 (AI definitions) | `a1_ai_definitions.csv`, `a1_ai_gap.csv` |
-| Table A.2 (sample composition) | `a2_ai_composition.csv` |
-| Table A.3 (capacity vs generation) | `a3_alt_experience.csv` |
-| Table B.1, Figure B.1 (window length) | `b1_window_length.csv` |
-| Table B.2 (curvature with time trend) | `b2_curvature_trend.csv` |
-| Table B.3 (sub-sample / Chow) | `b3_subsample.csv` |
-| Table B.4 (leave-one-out influence) | `b4_influence.csv` |
-| Table B.5, Figure B.2 (spurious regression) | `b5_spurious.csv` |
-| Table C.1, Figure C.1 (power under noise) | `c1_power_noise.csv` |
-| Table C.2 (plateau threshold) | `c2_plateau_threshold.csv` |
-| Table C.3 (deployment decay) | `c3_decay.csv` |
-| Table C.4, Figure C.2 (calibration grid) | `c4_solar_calibration.csv` |
-| Table D.1, Figure D.1 (national learning rates) | `d1_national_learning.csv` |
-| Table D.2, Figure D.2 (batteries) | `d2_battery.csv`, `d2_battery_rolling.csv` |
-| Tables E.1–E.3, Figure E.1 (materials vs systems) | `e1_domain_descriptives.csv`, `e2_group_trends.csv`, `e3_event_study.csv`, `e4_composition.csv`, `e5_topics.csv` |
-| Table F.1 (country panel) | `t11_panel_ols.csv`, `t11_panel_iv.csv` |
+| Table 1 (experience curves, identification) | `t1_wright_curvature.csv`, `t2_rolling_*.csv`, `i1_persistence.csv`, `i2_rolling_bootstrap.csv`, `i3_gm_decomposition.csv`, `t6_horserace_*.csv`, `t7_*.csv` |
+| Table 2, Fig. 2 (power) | `i4_power_ar1.csv`, `t9_detection_horizon.csv` |
+| Fig. 3 (identified set) | `../data/processed/floor_identified_sets*.csv`, `i5_identified_set_ar1.csv` |
+| Table 3, Figs. 4–5 (AI) | `e0_direction_dedup.csv`, `e0_topic_gap.csv`, `e1_domain_descriptives.csv`, `e2_group_trends.csv`, `e3_event_study.csv`, `e4_composition.csv` |
+| Table 4, Fig. 6 (crossover, finance) | `t15_crossover.csv`, `t15b_finance.csv`, `t16_carbon_price.csv` |
+| Online Resource 1 | `a*`, `b*`, `c*`, `d*`, `t3`, `t4`, `t8`, `t11`, `t13`, `t14`, `i6` |
 
 ---
 
 ## Reproducibility notes
 
 * Random seeds are fixed in `code/config.py` (`SEED = 20260831`).
-* The Monte Carlo uses 400 replications per cell for the power analysis and 250
-  for the detection horizon; raising these tightens the estimates without
+* The Monte Carlo uses 400 replications per cell for the power analyses and
+  250 for the detection horizon, with a separate seed per cell; raising these tightens the estimates without
   changing any conclusion.
-* Produced with Python 3.11.9, NumPy 1.26.4, pandas 2.2.3, SciPy 1.12.0,
-  statsmodels 0.14.4, matplotlib 3.10.5, on Windows 11; MiKTeX for the PDF.
+* Originally produced with Python 3.11.9 on Windows 11; the December 2026
+  revision was re-run with Python 3.12.4, NumPy 1.26.4, pandas 2.2.3, SciPy
+  1.12.0, statsmodels 0.14.2, matplotlib 3.8.4 on macOS, with tectonic for the
+  PDFs. All deterministic tables reproduce to floating-point precision across
+  the two platforms. The fast-component elasticity of the two-component
+  model is not identified and so varies across platforms (see Online
+  Resource 1).
 * Figures use the Okabe–Ito colour-vision-deficiency-safe palette, and every
   series carries a second encoding (line style and marker) so the figures
   survive greyscale printing.
@@ -244,8 +198,9 @@ If you use this package, please cite the paper:
 ```bibtex
 @unpublished{rice2026plateau,
   author = {Rice, James},
-  title  = {The Invisible Plateau: Experience Curves, Artificial Intelligence,
-            and the Terminal Cost of the Green Transition},
+  title  = {The Invisible Plateau: Clean-Energy Cost Expectations, Artificial
+            Intelligence and the Foundations of International Climate
+            Cooperation},
   year   = {2026},
   note   = {Working paper},
   url    = {https://github.com/jameskrice7/invisible-plateau}

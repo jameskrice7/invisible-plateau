@@ -142,6 +142,34 @@ def a3_alternative_experience(tc) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def a4_wind_observed_capacity(tc) -> pd.DataFrame:
+    """Onshore wind without the pre-2000 capacity back-cast.
+
+    Cumulative capacity before 2000 is reconstructed from generation with a
+    constant capacity factor (Section 3).  Capacity factors rose over the
+    period, so the back-cast is a source of measurement error concentrated in
+    the early windows.  Re-estimate on the observed 2000-2024 IRENA capacity.
+    """
+    g = _series(tc, "onshore_wind")
+    rows = []
+    for name, s in [("1984-2024 (with back-cast)", g),
+                    ("2000-2024 (observed capacity)", g[g.year >= 2000])]:
+        m = hac_ols(s.ln_c.values, s.ln_q.values)
+        mt = hac_ols(s.ln_c.values, (s.year.values - s.year.min()).astype(float))
+        recs = []
+        for i in range(len(s) - 15 + 1):
+            w = s.iloc[i:i + 15]
+            recs.append(-sm.OLS(w.ln_c.values, sm.add_constant(w.ln_q.values))
+                        .fit().params[1])
+        rows.append({"sample": name, "n": len(s), "b_wright": -m.params[1],
+                     "se": m.bse[1], "r2_wright": m.rsquared,
+                     "r2_time": mt.rsquared,
+                     "corr_lnq_t": np.corrcoef(s.ln_q, s.year)[0, 1],
+                     "roll15_first": recs[0] if recs else np.nan,
+                     "roll15_last": recs[-1] if recs else np.nan})
+    return pd.DataFrame(rows)
+
+
 # ===========================================================================
 # B. SPECIFICATION
 # ===========================================================================
@@ -516,6 +544,11 @@ def main() -> None:
     alt = a3_alternative_experience(tc)
     alt.to_csv(T / "a3_alt_experience.csv", index=False)
     print(alt.round(4).to_string(index=False))
+
+    print("\n[A4] Onshore wind on observed capacity only")
+    a4 = a4_wind_observed_capacity(tc)
+    a4.to_csv(T / "a4_wind_observed.csv", index=False)
+    print(a4.round(4).to_string(index=False))
 
     print("\n[B1] Rolling window length")
     b1 = b1_window_length(tc)

@@ -1,0 +1,17 @@
+case,wacc_shift_row,lcoe_multiplier_row,integration_cost,fossil_case,n_countries,n_row_countries,n_row_total,pct_world_demand
+baseline,0.0,1.0,0.0,cheap gas,17,5,20,63.109779655696045
+baseline,0.0,1.0,0.0,IRENA weighted average,43,18,20,83.77002046218215
+baseline,0.0,1.0,0.01,cheap gas,5,2,20,37.33244143351018
+baseline,0.0,1.0,0.01,IRENA weighted average,42,17,20,83.77002046218215
+RoW premium +2pp,0.02,1.144898889107851,0.0,cheap gas,15,3,20,61.494757717611535
+RoW premium +2pp,0.02,1.144898889107851,0.0,IRENA weighted average,42,17,20,83.77002046218215
+RoW premium +2pp,0.02,1.144898889107851,0.01,cheap gas,4,1,20,37.14065495148273
+RoW premium +2pp,0.02,1.144898889107851,0.01,IRENA weighted average,38,13,20,78.22977714682368
+RoW premium +4pp,0.04,1.2977336673255464,0.0,cheap gas,14,2,20,54.91795566990609
+RoW premium +4pp,0.04,1.2977336673255464,0.0,IRENA weighted average,37,12,20,77.7070522915607
+RoW premium +4pp,0.04,1.2977336673255464,0.01,cheap gas,3,0,20,34.69220888431803
+RoW premium +4pp,0.04,1.2977336673255464,0.01,IRENA weighted average,37,12,20,77.7070522915607
+RoW converges to OECD,-0.025,0.8327225601563697,0.0,cheap gas,21,9,20,65.54196331550072
+RoW converges to OECD,-0.025,0.8327225601563697,0.0,IRENA weighted average,45,20,20,83.83170768532919
+RoW converges to OECD,-0.025,0.8327225601563697,0.01,cheap gas,7,4,20,44.054538230074584
+RoW converges to OECD,-0.025,0.8327225601563697,0.01,IRENA weighted average,43,18,20,83.77002046218215

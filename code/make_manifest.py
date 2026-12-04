@@ -26,11 +26,11 @@ import config as C
 SOURCES: dict[str, tuple[str, str]] = {
     "owid_solar_price_capacity.csv": (
         "Our World in Data (Nemet 2009; Farmer & Lafond 2016; IRENA)",
-        "Solar PV module price (2023 USD/W) and cumulative installed capacity "
+        "Solar PV module price (real USD/W) and cumulative installed capacity "
         "(MW), 1975-2024."),
     "owid_lcoe_by_technology.csv": (
         "IRENA via Our World in Data",
-        "Levelised cost of electricity (2023 USD/kWh) by technology and "
+        "Levelised cost of electricity (real USD/kWh) by technology and "
         "country, 1984-2024."),
     "owid_capacity_by_technology.csv": (
         "IRENA via Our World in Data",
@@ -38,7 +38,7 @@ SOURCES: dict[str, tuple[str, str]] = {
         "2000-2024."),
     "owid_battery_prices.csv": (
         "Ziegler & Trancik (2021); BloombergNEF via Our World in Data",
-        "Lithium-ion battery cell price (2023 USD/kWh), 1991-2024."),
+        "Lithium-ion battery cell price (real USD/kWh), 1991-2024."),
     "owid_solar_capacity_country.csv": (
         "IRENA via Our World in Data",
         "Cumulative installed solar PV capacity (GW) by country, 2000-2024."),

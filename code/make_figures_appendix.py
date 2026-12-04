@@ -138,7 +138,7 @@ def figA5_battery():
     ax.plot(b.year, b.cost, color=PAL[0], marker=MARK[0], markevery=3, zorder=3)
     ax.set_yscale("log")
     ax.set_xlabel("Year")
-    ax.set_ylabel("Cell price (2023 USD/kWh, log scale)")
+    ax.set_ylabel("Cell price (real USD/kWh, log scale)")
     ax.set_title("(a) Lithium-ion cell prices, 1991–2024", loc="left")
     grid(ax)
 

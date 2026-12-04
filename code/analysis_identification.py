@@ -156,51 +156,94 @@ def simulate_series(lq, b1, floor_frac, c0, sigma, rng):
     return np.log(c) + rng.normal(0, sigma, len(x))
 
 
+def _power_cell(args):
+    """One (technology, floor) cell of the power experiment.
+
+    Each cell has its own seed so cells can run in parallel and the results do
+    not depend on execution order.  Every replication uses the full multi-start
+    fit, which is the conservative choice (it can only find a better
+    two-component fit and so raise power).
+    """
+    tech, label, lq, b1, c0, sigma, floor_frac, n_sim, seed = args
+    rng = np.random.default_rng(seed)
+    n = len(lq)
+    det_lr = det_bic = det_curv = ok = 0
+    lqc = lq - lq.mean()
+    for _ in range(n_sim):
+        y = simulate_series(lq, b1, floor_frac, c0, sigma, rng)
+        try:
+            _, ssr2 = fit_two_component(lq, y)
+            ssr1 = float(((sm.OLS(y, sm.add_constant(lq)).fit().resid) ** 2).sum())
+        except Exception:
+            continue
+        ssr2 = min(ssr2, ssr1)
+        ok += 1
+        # F test, Wright nested in two-component
+        F = (ssr1 - ssr2) / 2 / (ssr2 / (n - 4))
+        if 1 - stats.f.cdf(max(F, 0), 2, n - 4) < 0.05:
+            det_lr += 1
+        if n * np.log(ssr2 / n) + 4 * np.log(n) < n * np.log(ssr1 / n) + 2 * np.log(n):
+            det_bic += 1
+        mq = sm.OLS(y, sm.add_constant(np.column_stack([lqc, lqc ** 2]))).fit()
+        if mq.params[2] > 0 and mq.pvalues[2] < 0.05:
+            det_curv += 1
+    return {"technology": tech, "label": label, "n_obs": n,
+            "floor_frac": floor_frac, "n_sim": ok,
+            "power_LR": det_lr / max(ok, 1),
+            "power_BIC": det_bic / max(ok, 1),
+            "power_curvature": det_curv / max(ok, 1)}
+
+
+def _calib(tc, tech):
+    g = (tc[tc.technology == tech].dropna(subset=["ln_c", "ln_q"])
+         .sort_values("year").reset_index(drop=True))
+    lq, lc = g.ln_q.values, g.ln_c.values
+    m = sm.OLS(lc, sm.add_constant(lq)).fit()
+    return g, lq, float(-m.params[1]), float(np.exp(lc[0])), float(np.std(m.resid, ddof=2))
+
+
 def power_analysis(tc: pd.DataFrame, n_sim: int = 400) -> pd.DataFrame:
     """For each real technology's deployment path, how often is a real floor found?"""
-    rows = []
-    for tech in ("solar_module", "onshore_wind"):
-        g = (tc[tc.technology == tech].dropna(subset=["ln_c", "ln_q"])
-             .sort_values("year").reset_index(drop=True))
-        lq, lc = g.ln_q.values, g.ln_c.values
-        n = len(lq)
-        # noise level and slope taken from the real series
-        m = sm.OLS(lc, sm.add_constant(lq)).fit()
-        sigma = float(np.std(m.resid, ddof=2))
-        b1 = float(-m.params[1])
-        c0 = float(np.exp(lc[0]))
+    from multiprocessing import Pool
+    jobs = []
+    for k, tech in enumerate(("solar_module", "onshore_wind")):
+        g, lq, b1, c0, sigma = _calib(tc, tech)
+        for i, ff in enumerate((0.0, 0.25, 0.50, 0.75, 0.90)):
+            jobs.append((tech, g.label.iloc[0], lq, b1, c0, sigma, ff, n_sim,
+                         C.SEED + 10 * k + i))
+    with Pool(min(10, len(jobs))) as pool:
+        rows = pool.map(_power_cell, jobs)
+    out = pd.DataFrame(rows)
+    print(out.round(3).to_string(index=False))
+    return out
 
-        for floor_frac in (0.0, 0.25, 0.50, 0.75, 0.90):
-            det_lr, det_bic, det_curv = 0, 0, 0
-            ok = 0
-            for _ in range(n_sim):
-                y = simulate_series(lq, b1, floor_frac, c0, sigma, RNG)
-                try:
-                    th2, ssr2 = fit_two_component(lq, y)
-                    _, ssr1 = None, float(((sm.OLS(y, sm.add_constant(lq))
-                                            .fit().resid) ** 2).sum())
-                except Exception:
-                    continue
-                ok += 1
-                # likelihood-ratio style F test, Wright nested in two-component
-                F = (ssr1 - ssr2) / 2 / (ssr2 / (n - 4))
-                if 1 - stats.f.cdf(max(F, 0), 2, n - 4) < 0.05:
-                    det_lr += 1
-                if n * np.log(ssr2 / n) + 4 * np.log(n) < n * np.log(ssr1 / n) + 2 * np.log(n):
-                    det_bic += 1
-                lqc = lq - lq.mean()
-                mq = sm.OLS(y, sm.add_constant(np.column_stack([lqc, lqc ** 2]))).fit()
-                if mq.params[2] > 0 and mq.pvalues[2] < 0.05:
-                    det_curv += 1
-            rows.append({"technology": tech, "label": g.label.iloc[0], "n_obs": n,
-                         "floor_frac": floor_frac, "n_sim": ok,
-                         "power_LR": det_lr / max(ok, 1),
-                         "power_BIC": det_bic / max(ok, 1),
-                         "power_curvature": det_curv / max(ok, 1)})
-            print(f"      {tech:14s} floor={floor_frac:.2f}  "
-                  f"LR={det_lr/max(ok,1):.3f}  BIC={det_bic/max(ok,1):.3f}  "
-                  f"curv={det_curv/max(ok,1):.3f}")
-    return pd.DataFrame(rows)
+
+def _horizon_cell(args):
+    tech, label, lq, b1, c0, sigma, mgr, extra_dbl, floor_frac, n_sim, seed = args
+    rng = np.random.default_rng(seed)
+    step = np.log(2) * extra_dbl
+    n_extra = max(1, int(round(step / mgr))) if extra_dbl > 0 else 0
+    lq_ext = (np.concatenate([lq, lq[-1] + mgr * np.arange(1, n_extra + 1)])
+              if extra_dbl > 0 else lq)
+    n = len(lq_ext)
+    det = ok = 0
+    # one multi-start fit on a noiseless path seeds every replication
+    y_seed = simulate_series(lq_ext, b1, floor_frac, c0, 0.0, rng)
+    th_seed, _ = fit_two_component(lq_ext, y_seed)
+    for _ in range(n_sim):
+        y = simulate_series(lq_ext, b1, floor_frac, c0, sigma, rng)
+        try:
+            _, ssr2 = fit_two_component(lq_ext, y, x0=th_seed)
+            ssr1 = float(((sm.OLS(y, sm.add_constant(lq_ext)).fit().resid) ** 2).sum())
+        except Exception:
+            continue
+        ssr2 = min(ssr2, ssr1)
+        ok += 1
+        F = (ssr1 - ssr2) / 2 / (ssr2 / (n - 4))
+        if 1 - stats.f.cdf(max(F, 0), 2, n - 4) < 0.05:
+            det += 1
+    return {"technology": tech, "label": label, "extra_doublings": extra_dbl,
+            "n_obs": n, "extra_years": n_extra, "power": det / max(ok, 1)}
 
 
 def detection_horizon(tc: pd.DataFrame, floor_frac: float = 0.5,
@@ -208,54 +251,26 @@ def detection_horizon(tc: pd.DataFrame, floor_frac: float = 0.5,
     """How many further doublings of deployment are needed to see a floor?
 
     We extend each technology's deployment path forward by a growing number of
-    doublings, simulate cost paths with a genuine floor, and record the
-    detection rate.  The first extension at which power reaches `target_power`
-    is the detection horizon.
+    doublings, at its recent growth rate, simulate cost paths with a genuine
+    floor, and record the detection rate (iid errors, nominal critical values,
+    which makes this an optimistic bound: see analysis_inference.py).
     """
-    rows = []
-    for tech in ("solar_module", "onshore_wind"):
-        g = (tc[tc.technology == tech].dropna(subset=["ln_c", "ln_q"])
-             .sort_values("year").reset_index(drop=True))
-        lq, lc = g.ln_q.values, g.ln_c.values
-        m = sm.OLS(lc, sm.add_constant(lq)).fit()
-        sigma = float(np.std(m.resid, ddof=2))
-        b1 = float(-m.params[1])
-        c0 = float(np.exp(lc[0]))
-        # recent annual growth in log deployment, for converting doublings to years
+    from multiprocessing import Pool
+    jobs = []
+    for k, tech in enumerate(("solar_module", "onshore_wind")):
+        g, lq, b1, c0, sigma = _calib(tc, tech)
         recent = g.tail(11)
         mgr = sm.OLS(recent.ln_q.values,
                      sm.add_constant(recent.year.values - recent.year.min())
                      ).fit().params[1]
-
-        for extra_dbl in (0, 1, 2, 3, 4, 6, 8, 10, 12):
-            step = np.log(2) * extra_dbl
-            n_extra = max(1, int(round(step / mgr))) if extra_dbl > 0 else 0
-            lq_ext = (np.concatenate([lq, lq[-1] + mgr * np.arange(1, n_extra + 1)])
-                      if extra_dbl > 0 else lq)
-            n = len(lq_ext)
-            det = ok = 0
-            # one multi-start fit on a noiseless path seeds every replication
-            y_seed = simulate_series(lq_ext, b1, floor_frac, c0, 0.0, RNG)
-            th_seed, _ = fit_two_component(lq_ext, y_seed)
-            for _ in range(n_sim):
-                y = simulate_series(lq_ext, b1, floor_frac, c0, sigma, RNG)
-                try:
-                    _, ssr2 = fit_two_component(lq_ext, y, x0=th_seed)
-                    ssr1 = float(((sm.OLS(y, sm.add_constant(lq_ext))
-                                   .fit().resid) ** 2).sum())
-                except Exception:
-                    continue
-                ok += 1
-                F = (ssr1 - ssr2) / 2 / (ssr2 / (n - 4))
-                if 1 - stats.f.cdf(max(F, 0), 2, n - 4) < 0.05:
-                    det += 1
-            rows.append({"technology": tech, "label": g.label.iloc[0],
-                         "extra_doublings": extra_dbl, "n_obs": n,
-                         "extra_years": n_extra,
-                         "power": det / max(ok, 1)})
-            print(f"      {tech:14s} +{extra_dbl:>2} doublings "
-                  f"(+{n_extra:>3} yr, n={n:>3})  power={det/max(ok,1):.3f}")
-    return pd.DataFrame(rows)
+        for i, extra in enumerate((0, 1, 2, 3, 4, 6, 8, 10, 12)):
+            jobs.append((tech, g.label.iloc[0], lq, b1, c0, sigma, mgr, extra,
+                         floor_frac, n_sim, C.SEED + 500 + 20 * k + i))
+    with Pool(min(10, len(jobs))) as pool:
+        rows = pool.map(_horizon_cell, jobs)
+    out = pd.DataFrame(rows)
+    print(out.round(3).to_string(index=False))
+    return out
 
 
 # ===========================================================================
