@@ -28,7 +28,9 @@ STEPS = [
     ("analysis_identification.py", "Identification and power (Section 5)"),
     ("analysis_ai.py",             "AI direction and panels (Section 6)"),
     ("projection_policy.py",       "Plateau projection and policy (Section 7)"),
+    ("analysis_ai_topics.py",      "AI by research domain, de-duplicated (Section 5)"),
     ("analysis_robustness.py",     "Robustness and corroboration (Appendices)"),
+    ("analysis_inference.py",      "Inference under serially dependent errors"),
     ("make_figures.py",            "Figures"),
     ("make_figures_appendix.py",   "Appendix figures"),
 ]
@@ -66,7 +68,7 @@ def main() -> None:
     print("Tables : output/tables/")
     print("Figures: output/figures/")
     print("\nTo build the paper:")
-    print("    cd paper && latexmk -pdf main.tex")
+    print("    cd paper && latexmk -pdf main.tex   (or: tectonic main.tex)")
 
 
 if __name__ == "__main__":

@@ -40,15 +40,34 @@ from scipy.optimize import least_squares
 import config as CFG
 from analysis_learning import fit_two_component, fit_floor, two_component, hac_ols
 
-# IRENA (2024) reports the 2023 global weighted-average cost range for newly
-# commissioned fossil-fired generation. We use the midpoint as the benchmark
-# and carry the range through as a sensitivity.
-FOSSIL_LCOE_LO, FOSSIL_LCOE_HI = 0.045, 0.191      # 2023 USD/kWh
-FOSSIL_LCOE_MID = 0.5 * (FOSSIL_LCOE_LO + FOSSIL_LCOE_HI)
+# Fossil benchmarks.  IRENA (2024, Renewable Power Generation Costs in 2023,
+# p. 20) reports that the weighted-average LCOE of new fossil fuel-fired
+# capacity additions was USD 0.100/kWh in 2023 (onshore wind at USD 0.033/kWh
+# was "67% lower").  That is the central benchmark.  The demanding comparison
+# is a new combined-cycle gas plant in a low-gas-price system, for which we use
+# USD 0.045/kWh as a stress test; it is a stylised value, not an IRENA
+# statistic, and the text reports it as such.
+FOSSIL_WAVG = 0.100                                 # IRENA weighted average, 2023
+FOSSIL_CHEAP_GAS = 0.045                            # stress test: cheap new CCGT
 
 # Integration cost added to variable renewables at high penetration. Range from
 # the systems literature; carried as a sensitivity band.
-INTEGRATION_LO, INTEGRATION_HI = 0.010, 0.040      # 2023 USD/kWh
+INTEGRATION_LO, INTEGRATION_HI = 0.010, 0.040      # USD/kWh
+
+# Emission intensities of displaced generation (tCO2/kWh)
+EF_COAL, EF_GAS = 820e-6, 490e-6
+
+# Cost of capital.  IRENA's standardised real WACC assumption is 5% for the
+# OECD and China and 7.5% for the rest of the world (RPGC 2023, Annex I, Table
+# A1); since 2022 it uses country-specific benchmarks for solar and wind.  The
+# finance sensitivity below rescales the capital part of each national LCOE.
+OECD_CHN = {"AUS", "AUT", "BEL", "CAN", "CHL", "COL", "CRI", "CZE", "DNK", "EST",
+            "FIN", "FRA", "DEU", "GRC", "HUN", "ISL", "IRL", "ISR", "ITA", "JPN",
+            "KOR", "LVA", "LTU", "LUX", "MEX", "NLD", "NZL", "NOR", "POL", "PRT",
+            "SVK", "SVN", "ESP", "SWE", "CHE", "TUR", "GBR", "USA", "CHN"}
+WACC_BASE_OECD, WACC_BASE_ROW = 0.05, 0.075
+CAPITAL_SHARE = 0.80        # capital share of solar / wind LCOE (stylised)
+LIFE = 25
 
 
 # ===========================================================================
@@ -171,6 +190,10 @@ def plateau_table(tc: pd.DataFrame, to_year: int = 2060) -> tuple[pd.DataFrame, 
 # ===========================================================================
 # (B)-(C) crossover and the coordination threshold
 # ===========================================================================
+def _crf(r, n=LIFE):
+    return r * (1 + r) ** n / ((1 + r) ** n - 1)
+
+
 def crossover() -> tuple[pd.DataFrame, pd.DataFrame]:
     lcoe = pd.read_csv(CFG.RAW / "owid_lcoe_by_technology.csv")
     energy = pd.read_csv(CFG.RAW / "owid_energy_data.csv")
@@ -186,20 +209,62 @@ def crossover() -> tuple[pd.DataFrame, pd.DataFrame]:
     d = latest.rename(columns={"code": "iso3"}).merge(dem, on="iso3", how="left")
     d["cheapest_clean"] = d[["solar_photovoltaic", "onshore_wind"]].min(axis=1)
     d = d.dropna(subset=["cheapest_clean"])
+    d["oecd_chn"] = d.iso3.isin(OECD_CHN)
 
     rows = []
     for integ in (0.0, INTEGRATION_LO, INTEGRATION_HI):
-        for fossil in (FOSSIL_LCOE_LO, FOSSIL_LCOE_MID, FOSSIL_LCOE_HI):
+        for fname, fossil in (("cheap gas", FOSSIL_CHEAP_GAS),
+                              ("IRENA weighted average", FOSSIL_WAVG)):
             below = d.cheapest_clean + integ < fossil
             share = (d.loc[below, "electricity_demand"].sum() / world_demand * 100)
-            rows.append({"integration_cost": integ, "fossil_benchmark": fossil,
+            rows.append({"integration_cost": integ, "fossil_case": fname,
+                         "fossil_benchmark": fossil,
                          "n_countries": int(below.sum()),
                          "n_total": len(d),
                          "pct_countries": 100 * below.mean(),
-                         "pct_world_demand": share})
+                         "pct_world_demand": share,
+                         "pct_world_demand_covered": 100 * d.electricity_demand.sum()
+                         / world_demand})
     return pd.DataFrame(rows), d[["entity", "iso3", "year", "solar_photovoltaic",
-                                  "onshore_wind", "cheapest_clean",
+                                  "onshore_wind", "cheapest_clean", "oecd_chn",
                                   "electricity_demand"]]
+
+
+def finance_sensitivity(d: pd.DataFrame) -> pd.DataFrame:
+    """How much does the crossover depend on the cost of capital?
+
+    The capital part of a renewable LCOE scales with the capital recovery
+    factor, so a change in the real WACC from w to w' multiplies the LCOE by
+        kappa * CRF(w') / CRF(w) + (1 - kappa),
+    with kappa the capital share.  Two experiments, applied to the
+    non-OECD-and-China countries only:
+      * a risk premium Delta added to their baseline WACC (finance gets dearer);
+      * convergence of their WACC to the OECD baseline (the 'cost-of-capital
+        gap' closed, e.g. by concessional finance or guarantees).
+    """
+    world = pd.read_csv(CFG.RAW / "owid_energy_data.csv")
+    wd = float(world[(world.country == "World") & (world.year == 2024)]
+               .electricity_demand.iloc[0])
+    rows = []
+    cases = [("baseline", 0.0), ("RoW premium +2pp", 0.02),
+             ("RoW premium +4pp", 0.04), ("RoW converges to OECD", -0.025)]
+    for name, delta in cases:
+        row_mult = (CAPITAL_SHARE * _crf(WACC_BASE_ROW + delta) / _crf(WACC_BASE_ROW)
+                    + (1 - CAPITAL_SHARE))
+        mult = np.where(d.oecd_chn, 1.0, row_mult)
+        clean = d.cheapest_clean * mult
+        for integ in (0.0, INTEGRATION_LO):
+            for fname, fossil in (("cheap gas", FOSSIL_CHEAP_GAS),
+                                  ("IRENA weighted average", FOSSIL_WAVG)):
+                below = clean + integ < fossil
+                rows.append({"case": name, "wacc_shift_row": delta,
+                             "lcoe_multiplier_row": row_mult,
+                             "integration_cost": integ, "fossil_case": fname,
+                             "n_countries": int(below.sum()),
+                             "n_row_countries": int((below & ~d.oecd_chn).sum()),
+                             "n_row_total": int((~d.oecd_chn).sum()),
+                             "pct_world_demand": 100 * d.loc[below, "electricity_demand"].sum() / wd})
+    return pd.DataFrame(rows)
 
 
 # ===========================================================================
@@ -210,7 +275,9 @@ def carbon_price_equivalence(tc: pd.DataFrame) -> pd.DataFrame:
 
     A gap of dC USD/kWh is closed by a carbon price tau (USD/tCO2) when
     tau * I = dC, with I the emissions intensity of the displaced generation
-    (tCO2/kWh).  Reported for coal and gas displacement.
+    (tCO2/kWh).  Against the IRENA weighted average (a coal-gas mix) both
+    intensities are reported; against the cheap-gas stress test only the gas
+    intensity is relevant, since that is the plant being displaced.
     """
     lcoe = pd.read_csv(CFG.RAW / "owid_lcoe_by_technology.csv")
     w = lcoe[lcoe.entity == "World"].sort_values("year")
@@ -224,18 +291,17 @@ def carbon_price_equivalence(tc: pd.DataFrame) -> pd.DataFrame:
         for integ_name, integ in [("none", 0.0),
                                   ("low", INTEGRATION_LO),
                                   ("high", INTEGRATION_HI)]:
-            # the mid benchmark is the global average of new fossil build; the
-            # low benchmark is the cheapest new fossil, which is the demanding
-            # comparison and the one that binds in gas-rich systems
-            for fb_name, fb in [("mid", FOSSIL_LCOE_MID), ("low", FOSSIL_LCOE_LO)]:
+            for fb_name, fb in [("IRENA weighted average", FOSSIL_WAVG),
+                                ("cheap gas", FOSSIL_CHEAP_GAS)]:
                 gap = (c + integ) - fb
                 rows.append({
-                    "technology": tech, "clean_lcoe_2024": c,
+                    "technology": tech, "clean_lcoe_latest": c,
                     "integration": integ_name, "integration_cost": integ,
                     "fossil_case": fb_name, "fossil_benchmark": fb,
                     "gap_usd_per_kwh": gap,
-                    "carbon_price_coal": gap / (820e-6) if gap > 0 else 0.0,
-                    "carbon_price_gas": gap / (490e-6) if gap > 0 else 0.0,
+                    "carbon_price_vs_coal": (max(gap, 0) / EF_COAL
+                                             if fb_name != "cheap gas" else np.nan),
+                    "carbon_price_vs_gas": max(gap, 0) / EF_GAS,
                 })
     return pd.DataFrame(rows)
 
@@ -266,6 +332,11 @@ def main() -> None:
     cx.to_csv(CFG.TAB / "t15_crossover.csv", index=False)
     detail.to_csv(CFG.PROC / "country_crossover_detail.csv", index=False)
     print(cx.round(3).to_string(index=False))
+
+    print("\n[15b] Crossover and the cost of capital")
+    fs = finance_sensitivity(detail)
+    fs.to_csv(CFG.TAB / "t15b_finance.csv", index=False)
+    print(fs.round(3).to_string(index=False))
 
     print("\n[16] Carbon-price equivalence of the remaining gap")
     cp = carbon_price_equivalence(tc)

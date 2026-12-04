@@ -177,34 +177,39 @@ def fig4_horserace():
 
 
 def fig5_power():
-    pw = pd.read_csv(CFG.TAB / "t8_power.csv")
+    pw = pd.read_csv(CFG.TAB / "i4_power_ar1.csv")
     dh = pd.read_csv(CFG.TAB / "t9_detection_horizon.csv")
     fig, axes = plt.subplots(1, 2, figsize=(9.2, 3.7))
 
     ax = axes[0]
-    for i, (lab, g) in enumerate(pw.groupby("label")):
-        g = g.sort_values("floor_frac")
-        ax.plot(100 * g.floor_frac, g.power_LR, color=PAL[i], ls=DASH[i],
-                marker=MARK[i], label=lab, zorder=3)
+    order = ["Solar PV module", "Onshore wind", "Offshore wind"]
+    for i, lab in enumerate(order):
+        for err, ls, mk in (("iid", DASH[0], MARK[i]), ("ar1", DASH[1], None)):
+            g = pw[(pw.label == lab) & (pw.errors == err)].sort_values("floor_frac")
+            ax.plot(100 * g.floor_frac, g.power_size_adjusted, color=PAL[i],
+                    ls=ls, marker=mk if mk else MARK[i], mfc="white" if err == "ar1" else PAL[i],
+                    label=f"{lab}, {'iid' if err == 'iid' else 'AR(1)'} errors",
+                    zorder=3)
     ax.axhline(0.8, color=MUTED, lw=0.9, ls=DASH[2], zorder=2)
-    ax.text(2, 0.83, "80% power", fontsize=8, color=MUTED)
+    ax.text(62, 0.83, "80% power", fontsize=8, color=MUTED)
     ax.set_xlabel("True floor, as % of terminal cost")
-    ax.set_ylabel("Probability the floor is detected")
+    ax.set_ylabel("Size-adjusted detection probability")
     ax.set_title("(a) Power to detect a cost floor", loc="left")
     ax.set_ylim(0, 1.05)
-    ax.legend(loc="upper left")
+    ax.legend(loc="upper left", fontsize=6.8)
     grid(ax)
 
     ax = axes[1]
-    for i, (lab, g) in enumerate(dh.groupby("label")):
+    for i, (lab, g) in enumerate(dh.groupby("label", sort=False)):
         g = g.sort_values("extra_doublings")
-        ax.plot(g.extra_doublings, g.power, color=PAL[i], ls=DASH[i],
-                marker=MARK[i], label=lab, zorder=3)
+        k = order.index(lab) if lab in order else i
+        ax.plot(g.extra_doublings, g.power, color=PAL[k], ls=DASH[k],
+                marker=MARK[k], label=lab, zorder=3)
     ax.axhline(0.8, color=MUTED, lw=0.9, ls=DASH[2], zorder=2)
     ax.text(0.2, 0.83, "80% power", fontsize=8, color=MUTED)
     ax.set_xlabel("Further doublings of cumulative deployment")
     ax.set_ylabel("Probability the floor is detected")
-    ax.set_title("(b) How much more data would be needed", loc="left")
+    ax.set_title("(b) How much more data would be needed (iid)", loc="left")
     ax.set_ylim(0, 1.05)
     ax.legend(loc="upper left")
     grid(ax)
@@ -212,16 +217,18 @@ def fig5_power():
 
 
 def fig6_ai_direction():
-    g = pd.read_csv(CFG.PROC / "ai_global.csv")
+    g = pd.read_csv(CFG.PROC / "ai_global_dedup.csv")
     fig, axes = plt.subplots(1, 2, figsize=(9.2, 3.7))
 
     ax = axes[0]
     for i, (col, lab) in enumerate([("ai_clean", "Clean energy research"),
-                                    ("ai_fossil", "Fossil energy research")]):
+                                    ("ai_fossil", "Fossil energy research"),
+                                    ("ai_clean_nomech",
+                                     "Clean, excl. resource forecasting")]):
         ax.plot(g.year, 100 * g[col], color=PAL[i], ls=DASH[i], marker=MARK[i],
                 markevery=3, label=lab, zorder=3)
     ax.axvline(CFG.AI_ERA_START, color=MUTED, lw=0.8, ls=DASH[2], zorder=1)
-    ax.text(CFG.AI_ERA_START + 0.4, 0.3, "deep-learning era", fontsize=8,
+    ax.text(CFG.AI_ERA_START + 0.4, 2.5, "deep-learning era", fontsize=8,
             color=MUTED, rotation=90, va="bottom")
     ax.set_xlabel("Year")
     ax.set_ylabel("AI-method papers (% of field)")
@@ -231,15 +238,14 @@ def fig6_ai_direction():
 
     ax = axes[1]
     ax.axhline(0, color=MUTED, lw=0.9, zorder=2)
-    ax.plot(g.year, 100 * g.ai_gap, color=PAL[2], ls=DASH[0], marker=MARK[2],
+    ax.axvline(CFG.AI_ERA_START, color=MUTED, lw=0.8, ls=DASH[2], zorder=1)
+    ax.plot(g.year, g.log_ratio, color=PAL[2], ls=DASH[0], marker=MARK[2],
             markevery=2, zorder=3)
-    ax.fill_between(g.year, 100 * g.ai_gap, 0, where=(g.ai_gap < 0),
+    ax.fill_between(g.year, g.log_ratio, 0, where=(g.log_ratio < 0),
                     color=PAL[2], alpha=0.15, lw=0, zorder=2)
     ax.set_xlabel("Year")
-    ax.set_ylabel("Clean minus fossil AI intensity (pp)")
-    ax.set_title("(b) AI is not clean-directed", loc="left")
-    ax.annotate("fossil research is the\nmore AI-intensive field",
-                xy=(2004, -1.3), fontsize=8, color=MUTED)
+    ax.set_ylabel("ln(clean AI share / fossil AI share)")
+    ax.set_title("(b) No tilt toward clean research", loc="left")
     grid(ax, axis="y")
     save(fig, "fig6_ai_direction")
 
@@ -281,7 +287,7 @@ def fig7_plateau():
         ax.set_title(f"({'abc'[k]}) {g.label.iloc[0]}", loc="left")
         ax.set_xlabel("Year")
         if k == 0:
-            ax.set_ylabel("Cost (2023 USD, log scale)")
+            ax.set_ylabel("Cost (real USD, log scale)")
             ax.legend(loc="lower left", fontsize=7.8)
         grid(ax)
     fig.suptitle("Projected cost paths and the identified set for the plateau",
@@ -291,18 +297,25 @@ def fig7_plateau():
 
 def fig8_identified_set():
     fs = pd.read_csv(CFG.PROC / "floor_identified_sets.csv")
-    fig, ax = plt.subplots(figsize=(6.4, 3.8))
-    for i, (lab, g) in enumerate(fs.groupby("label")):
-        g = g.sort_values("phi")
+    ar = pd.read_csv(CFG.PROC / "floor_identified_sets_ar1.csv")
+    ar = ar[ar.errors == "ar1"]
+    fig, ax = plt.subplots(figsize=(6.6, 3.9))
+    order = ["solar_module", "onshore_wind", "offshore_wind"]
+    for i, tech in enumerate(order):
+        g = fs[fs.technology == tech].sort_values("phi")
+        lab = g.label.iloc[0]
         c24 = g.cost_2024.iloc[0]
-        ax.plot(100 * g.phi / c24, g.p, color=PAL[i], ls=DASH[i],
-                marker=MARK[i], markevery=6, label=lab, zorder=3)
+        ax.plot(100 * g.phi / c24, g.p, color=PAL[i], ls=DASH[0],
+                marker=MARK[i], markevery=6, label=f"{lab}, iid", zorder=3)
+        h = ar[ar.technology == tech].sort_values("phi")
+        ax.plot(h.pct_of_2024, h.p, color=PAL[i], ls=DASH[1], marker=MARK[i],
+                mfc="white", markevery=6, label=f"{lab}, AR(1)", zorder=3)
     ax.axhline(0.05, color=MUTED, lw=0.9, ls=DASH[2], zorder=2)
     ax.text(1, 0.075, "5% level", fontsize=8, color=MUTED)
     ax.set_xlabel("Candidate cost floor, as % of the 2024 cost")
     ax.set_ylabel("$p$-value of the restriction")
     ax.set_title("Floors the data cannot reject", loc="left")
-    ax.legend(loc="upper right")
+    ax.legend(loc="upper right", fontsize=7)
     grid(ax)
     save(fig, "fig8_identified_set")
 
@@ -314,9 +327,9 @@ def fig9_crossover():
     y = np.arange(len(d))
     ax.barh(y, 100 * d.cheapest_clean, color=PAL[0], height=0.72, zorder=3)
     ax.axvline(100 * 0.045, color=PAL[1], lw=1.3, ls=DASH[1], zorder=4,
-               label="cheapest new fossil (4.5c)")
-    ax.axvline(100 * 0.118, color=PAL[3], lw=1.3, ls=DASH[3], zorder=4,
-               label="average new fossil (11.8c)")
+               label="cheap new gas, stress test (4.5c)")
+    ax.axvline(100 * 0.100, color=PAL[3], lw=1.3, ls=DASH[3], zorder=4,
+               label="IRENA weighted-average new fossil (10.0c)")
     ax.set_yticks(y)
     ax.set_yticklabels(d.entity, fontsize=6.4)
     ax.set_xlabel("Cheapest clean LCOE, US cents per kWh (latest year)")

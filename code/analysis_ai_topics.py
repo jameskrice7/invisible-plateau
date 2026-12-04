@@ -195,6 +195,105 @@ def topic_table(d: pd.DataFrame) -> pd.DataFrame:
                                           ascending=[True, False])
 
 
+def global_dedup(d: pd.DataFrame) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Clean vs fossil AI intensity from de-duplicated global counts.
+
+    The country-year extract counts a work once for every country on its
+    author list, so summing it over countries double-counts internationally
+    co-authored work and drops works with no country affiliation.  The
+    topic-year extract counts every work exactly once, so it is the preferred
+    basis for the global comparison; the country-based figures are kept as a
+    robustness check (Appendix A).
+    """
+    d = d.copy()
+    d["corpus"] = np.where(d.group == "fossil", "fossil", "clean")
+    g = d.groupby(["year", "corpus"])[["n_all", "n_ai"]].sum().unstack()
+    out = pd.DataFrame({"year": g.index,
+                        "clean_all": g[("n_all", "clean")].values,
+                        "clean_ai": g[("n_ai", "clean")].values,
+                        "fossil_all": g[("n_all", "fossil")].values,
+                        "fossil_ai": g[("n_ai", "fossil")].values})
+    nm = d[(d.corpus == "clean") & ~d.topic_id.isin(CFG.MECHANICAL_AI_TOPICS)]
+    nm = nm.groupby("year")[["n_all", "n_ai"]].sum()
+    out["ai_clean"] = out.clean_ai / out.clean_all
+    out["ai_fossil"] = out.fossil_ai / out.fossil_all
+    out["ai_clean_nomech"] = (nm.n_ai / nm.n_all).values
+    out["gap"] = out.ai_clean - out.ai_fossil
+    out["log_ratio"] = np.log(out.ai_clean / out.ai_fossil)
+    # the clean share of AI-flagged energy work relative to the clean share of
+    # all energy work: > 1 means AI is tilted toward clean research
+    out["direction_index"] = ((out.clean_ai / (out.clean_ai + out.fossil_ai))
+                              / (out.clean_all / (out.clean_all + out.fossil_all)))
+    out.to_csv(CFG.PROC / "ai_global_dedup.csv", index=False)
+
+    rows = []
+    t = (out.year - out.year.min()).values.astype(float)
+    for name, col in [("gap (pp)", "gap"), ("log ratio", "log_ratio")]:
+        y = out[col].values * (100 if col == "gap" else 1)
+        m0 = sm.OLS(y, np.ones(len(y))).fit(cov_type="HAC", cov_kwds={"maxlags": 3})
+        m1 = sm.OLS(y, sm.add_constant(t)).fit(cov_type="HAC", cov_kwds={"maxlags": 3})
+        rows.append({"measure": name, "mean": float(y.mean()),
+                     "t_mean": m0.tvalues[0], "p_mean": m0.pvalues[0],
+                     "trend": m1.params[1], "t_trend": m1.tvalues[1],
+                     "p_trend": m1.pvalues[1],
+                     "years_negative": int((y < 0).sum()), "n_years": len(y),
+                     "value_1996": float(y[0]), "value_2024": float(y[-1])})
+    # sub-periods
+    for lo, hi in [(1996, 2011), (2012, 2024), (2020, 2024)]:
+        s = out[(out.year >= lo) & (out.year <= hi)]
+        rows.append({"measure": f"log ratio {lo}-{hi}",
+                     "mean": float(s.log_ratio.mean()),
+                     "years_negative": int((s.log_ratio < 0).sum()),
+                     "n_years": len(s)})
+    return out, pd.DataFrame(rows)
+
+
+def topic_level_gap(d: pd.DataFrame) -> pd.DataFrame:
+    """Clean-fossil gap estimated on the topic-year panel.
+
+    Year fixed effects absorb the global AI wave; standard errors are clustered
+    by topic (26 clusters), which is the level at which the clean/fossil
+    classification is assigned.  The second and third specifications replace
+    the clean indicator with domain indicators, which shows how much of the
+    aggregate gap is composition (the clean corpus is dominated by materials
+    chemistry, the least computational domain).
+    """
+    d = d.copy()
+    d["clean"] = (d.group != "fossil").astype(int)
+    rows = []
+    specs = [
+        ("clean vs fossil", "log_odds ~ clean + C(year)", ["clean"], d),
+        ("clean vs fossil, ex. T11276", "log_odds ~ clean + C(year)", ["clean"],
+         d[~d.topic_id.isin(CFG.MECHANICAL_AI_TOPICS)]),
+        ("by domain (fossil = base)",
+         "log_odds ~ systems + materials + other_clean + C(year)",
+         ["systems", "materials", "other_clean"], d),
+        ("by domain, ex. T11276",
+         "log_odds ~ systems + materials + other_clean + C(year)",
+         ["systems", "materials", "other_clean"],
+         d[~d.topic_id.isin(CFG.MECHANICAL_AI_TOPICS)]),
+        ("clean vs fossil, 2012-2024", "log_odds ~ clean + C(year)", ["clean"],
+         d[d.year >= CFG.AI_ERA_START]),
+    ]
+    for name, f, terms, dd in specs:
+        for wname, w in [("works-weighted", dd.n_all), ("unweighted", None)]:
+            m = (smf.wls(f, data=dd, weights=w) if w is not None
+                 else smf.ols(f, data=dd)).fit(
+                cov_type="cluster", cov_kwds={"groups": dd.topic_id})
+            for k in terms:
+                rows.append({"spec": name, "weights": wname, "term": k,
+                             "coef": m.params[k], "se": m.bse[k],
+                             "p": m.pvalues[k], "n": int(m.nobs),
+                             "n_topics": dd.topic_id.nunique()})
+    return pd.DataFrame(rows)
+
+
+def trend_models_ex_mech(d: pd.DataFrame) -> pd.DataFrame:
+    """Trend models dropping the mechanically AI-classified topic T11276."""
+    return trend_models(d[~d.topic_id.isin(CFG.MECHANICAL_AI_TOPICS)]).assign(
+        sample="ex. T11276")
+
+
 # ---------------------------------------------------------------------------
 def make_figure(ev: pd.DataFrame, desc: pd.DataFrame, d: pd.DataFrame) -> None:
     import matplotlib.pyplot as plt
@@ -242,8 +341,23 @@ def main() -> None:
     desc.to_csv(CFG.TAB / "e1_domain_descriptives.csv", index=False)
     print(desc.round(5).to_string(index=False))
 
+    print("\n[E0] Clean vs fossil from de-duplicated global counts")
+    gd, gtest = global_dedup(d)
+    gtest.to_csv(CFG.TAB / "e0_direction_dedup.csv", index=False)
+    print(gd[gd.year.isin([1996, 2005, 2012, 2018, 2024])]
+          [["year", "ai_clean", "ai_fossil", "ai_clean_nomech",
+            "direction_index"]].round(4).to_string(index=False))
+    print(gtest.round(4).to_string(index=False))
+
+    print("\n[E0b] Topic-level clean-fossil gap, year FE, clustered by topic")
+    tg = topic_level_gap(d)
+    tg.to_csv(CFG.TAB / "e0_topic_gap.csv", index=False)
+    print(tg.round(4).to_string(index=False))
+
     print("\n[E2] Group-specific trends (materials is the base group)")
     tr = trend_models(d)
+    tr = pd.concat([tr.assign(sample="all topics"), trend_models_ex_mech(d)],
+                   ignore_index=True)
     tr.to_csv(CFG.TAB / "e2_group_trends.csv", index=False)
     print(tr.round(5).to_string(index=False))
 

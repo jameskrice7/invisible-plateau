@@ -134,7 +134,7 @@ def build_tech_costs() -> pd.DataFrame:
         d = cost.merge(q, on="year", how="inner")
         d["technology"] = tech
         d["label"] = label
-        d["cost_unit"] = "2023 USD/kWh"
+        d["cost_unit"] = "real USD/kWh"
         rows.append(d)
 
     # Solar PV modules (price per watt) and lithium-ion cells (price per kWh)
@@ -145,7 +145,7 @@ def build_tech_costs() -> pd.DataFrame:
         "year": sol.year, "cost": sol.price_usd_per_w,
         "capacity_gw": sol.cum_capacity_mw / 1000.0,
         "technology": "solar_module", "label": "Solar PV module",
-        "cost_unit": "2023 USD/W"}))
+        "cost_unit": "real USD/W"}))
 
     bat = _load("owid_battery_prices.csv")
     bat = bat[bat.entity == "World"][["year", "price"]].dropna()
@@ -155,7 +155,7 @@ def build_tech_costs() -> pd.DataFrame:
     rows.append(pd.DataFrame({
         "year": bat.year, "cost": bat.price, "capacity_gw": np.nan,
         "technology": "battery", "label": "Li-ion battery cell",
-        "cost_unit": "2023 USD/kWh"}))
+        "cost_unit": "real USD/kWh"}))
 
     out = pd.concat(rows, ignore_index=True).sort_values(["technology", "year"])
     out["ln_c"] = np.log(out.cost)

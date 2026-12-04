@@ -1,10 +1,10 @@
 technology,label,noise_multiple,sigma,floor_frac,n_sim,power
-solar_module,Solar PV module,0.5,0.1186145480243384,0.25,200,0.495
-solar_module,Solar PV module,0.5,0.1186145480243384,0.5,200,1.0
-solar_module,Solar PV module,1.0,0.2372290960486768,0.25,200,0.15
-solar_module,Solar PV module,1.0,0.2372290960486768,0.5,200,0.635
-solar_module,Solar PV module,2.0,0.4744581920973536,0.25,200,0.065
-solar_module,Solar PV module,2.0,0.4744581920973536,0.5,200,0.155
+solar_module,Solar PV module,0.5,0.11861454802433839,0.25,200,0.495
+solar_module,Solar PV module,0.5,0.11861454802433839,0.5,200,1.0
+solar_module,Solar PV module,1.0,0.23722909604867679,0.25,200,0.15
+solar_module,Solar PV module,1.0,0.23722909604867679,0.5,200,0.635
+solar_module,Solar PV module,2.0,0.47445819209735357,0.25,200,0.065
+solar_module,Solar PV module,2.0,0.47445819209735357,0.5,200,0.155
 onshore_wind,Onshore wind,0.5,0.1430668547535476,0.25,200,0.05
 onshore_wind,Onshore wind,0.5,0.1430668547535476,0.5,200,0.185
 onshore_wind,Onshore wind,1.0,0.2861337095070952,0.25,200,0.025

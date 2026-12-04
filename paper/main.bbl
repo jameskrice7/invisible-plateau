@@ -1,443 +1,1152 @@
-\begin{thebibliography}{60}
-\providecommand{\natexlab}[1]{#1}
-\providecommand{\url}[1]{\texttt{#1}}
-\expandafter\ifx\csname urlstyle\endcsname\relax
-  \providecommand{\doi}[1]{doi: #1}\else
-  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+\begin{thebibliography}{}
 
-\bibitem[Acemoglu(2025)]{acemoglu2025ai}
-Daron Acemoglu.
-\newblock The simple macroeconomics of {AI}.
-\newblock \emph{Economic Policy}, 40\penalty0 (121):\penalty0 13--58, 2025.
-\newblock \doi{10.1093/epolic/eiae042}.
+\bibitem [\protect \citeauthoryear {%
+Acemoglu%
+}{%
+Acemoglu%
+}{%
+{\protect \APACyear {2025}}%
+}]{%
+acemoglu2025ai}
+\APACinsertmetastar {%
+acemoglu2025ai}%
+\begin{APACrefauthors}%
+Acemoglu, D.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2025}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {The Simple Macroeconomics of {AI}} {The simple
+  macroeconomics of {AI}}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Economic Policy}{40}{121}{13--58}.
+\newblock
+\begin{APACrefDOI} \doi{10.1093/epolic/eiae042} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Acemoglu et~al.(2012)Acemoglu, Aghion, Bursztyn, and
-  Hemous]{acemoglu2012}
-Daron Acemoglu, Philippe Aghion, Leonardo Bursztyn, and David Hemous.
-\newblock The environment and directed technical change.
-\newblock \emph{American Economic Review}, 102\penalty0 (1):\penalty0 131--166,
-  2012.
-\newblock \doi{10.1257/aer.102.1.131}.
+\bibitem [\protect \citeauthoryear {%
+Acemoglu%
+, Aghion%
+, Bursztyn%
+\BCBL {}\ \BBA {} Hemous%
+}{%
+Acemoglu%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2012}}%
+}]{%
+acemoglu2012}
+\APACinsertmetastar {%
+acemoglu2012}%
+\begin{APACrefauthors}%
+Acemoglu, D.%
+, Aghion, P.%
+, Bursztyn, L.%
+\BCBL {}\ \BBA {} Hemous, D.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2012}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {The Environment and Directed Technical Change} {The
+  environment and directed technical change}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{American Economic Review}{102}{1}{131--166}.
+\newblock
+\begin{APACrefDOI} \doi{10.1257/aer.102.1.131} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Acemoglu et~al.(2016)Acemoglu, Akcigit, Hanley, and
-  Kerr]{acemoglu2016}
-Daron Acemoglu, Ufuk Akcigit, Douglas Hanley, and William Kerr.
-\newblock Transition to clean technology.
-\newblock \emph{Journal of Political Economy}, 124\penalty0 (1):\penalty0
-  52--104, 2016.
-\newblock \doi{10.1086/684511}.
+\bibitem [\protect \citeauthoryear {%
+Aghion%
+, Dechezlepr\^{e}tre%
+, H\'{e}mous%
+, Martin%
+\BCBL {}\ \BBA {} Van~Reenen%
+}{%
+Aghion%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2016}}%
+}]{%
+aghion2016}
+\APACinsertmetastar {%
+aghion2016}%
+\begin{APACrefauthors}%
+Aghion, P.%
+, Dechezlepr\^{e}tre, A.%
+, H\'{e}mous, D.%
+, Martin, R.%
+\BCBL {}\ \BBA {} Van~Reenen, J.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2016}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Carbon Taxes, Path Dependency, and Directed Technical
+  Change: Evidence from the Auto Industry} {Carbon taxes, path dependency, and
+  directed technical change: Evidence from the auto industry}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of Political Economy}{124}{1}{1--51}.
+\newblock
+\begin{APACrefDOI} \doi{10.1086/684581} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Aghion et~al.(2016)Aghion, Dechezlepr\^{e}tre, H\'{e}mous, Martin, and
-  Van~Reenen]{aghion2016}
-Philippe Aghion, Antoine Dechezlepr\^{e}tre, David H\'{e}mous, Ralf Martin, and
-  John Van~Reenen.
-\newblock Carbon taxes, path dependency, and directed technical change:
-  Evidence from the auto industry.
-\newblock \emph{Journal of Political Economy}, 124\penalty0 (1):\penalty0
-  1--51, 2016.
-\newblock \doi{10.1086/684581}.
+\bibitem [\protect \citeauthoryear {%
+Aklin%
+\ \BBA {} Mildenberger%
+}{%
+Aklin%
+\ \BBA {} Mildenberger%
+}{%
+{\protect \APACyear {2020}}%
+}]{%
+aklin2020}
+\APACinsertmetastar {%
+aklin2020}%
+\begin{APACrefauthors}%
+Aklin, M.%
+\BCBT {}\ \BBA {} Mildenberger, M.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2020}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Prisoners of the Wrong Dilemma: Why Distributive
+  Conflict, Not Collective Action, Characterizes the Politics of Climate
+  Change} {Prisoners of the wrong dilemma: Why distributive conflict, not
+  collective action, characterizes the politics of climate change}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Global Environmental Politics}{20}{4}{4--27}.
+\newblock
+\begin{APACrefDOI} \doi{10.1162/glep_a_00578} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Aghion et~al.(2019)Aghion, Jones, and Jones]{aghion2019ai}
-Philippe Aghion, Benjamin~F. Jones, and Charles~I. Jones.
-\newblock Artificial intelligence and economic growth.
-\newblock In Ajay Agrawal, Joshua Gans, and Avi Goldfarb, editors, \emph{The
-  Economics of Artificial Intelligence: An Agenda}, pages 237--282. University
-  of Chicago Press, Chicago, 2019.
+\bibitem [\protect \citeauthoryear {%
+Ameli%
+\ \protect \BOthers {.}}{%
+Ameli%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2021}}%
+}]{%
+ameli2021}
+\APACinsertmetastar {%
+ameli2021}%
+\begin{APACrefauthors}%
+Ameli, N.%
+, Dessens, O.%
+, Winning, M.%
+, Cronin, J.%
+, Chenet, H.%
+, Drummond, P.%
+\BDBL {}Grubb, M.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2021}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Higher Cost of Finance Exacerbates a Climate Investment
+  Trap in Developing Economies} {Higher cost of finance exacerbates a climate
+  investment trap in developing economies}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Nature Communications}{12}{}{4046}.
+\newblock
+\begin{APACrefDOI} \doi{10.1038/s41467-021-24305-3} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Arrow(1962)]{arrow1962}
-Kenneth~J. Arrow.
-\newblock The economic implications of learning by doing.
-\newblock \emph{Review of Economic Studies}, 29\penalty0 (3):\penalty0
-  155--173, 1962.
-\newblock \doi{10.2307/2295952}.
+\bibitem [\protect \citeauthoryear {%
+Barrett%
+}{%
+Barrett%
+}{%
+{\protect \APACyear {1994}}%
+}]{%
+barrett1994}
+\APACinsertmetastar {%
+barrett1994}%
+\begin{APACrefauthors}%
+Barrett, S.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{1994}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Self-Enforcing International Environmental Agreements}
+  {Self-enforcing international environmental agreements}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Oxford Economic Papers}{46}{}{878--894}.
+\newblock
+\begin{APACrefDOI} \doi{10.1093/oep/46.Supplement_1.878} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Barrett(1994)]{barrett1994}
-Scott Barrett.
-\newblock Self-enforcing international environmental agreements.
-\newblock \emph{Oxford Economic Papers}, 46:\penalty0 878--894, 1994.
-\newblock \doi{10.1093/oep/46.Supplement_1.878}.
+\bibitem [\protect \citeauthoryear {%
+Barrett%
+}{%
+Barrett%
+}{%
+{\protect \APACyear {2003}}%
+}]{%
+barrett2003}
+\APACinsertmetastar {%
+barrett2003}%
+\begin{APACrefauthors}%
+Barrett, S.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYear{2003}.
+\newblock
+\APACrefbtitle {Environment and Statecraft: The Strategy of Environmental
+  Treaty-Making} {Environment and statecraft: The strategy of environmental
+  treaty-making}.
+\newblock
+\APACaddressPublisher{Oxford}{Oxford University Press}.
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Baumg\"{a}rtner and Farmer(2026)]{baumgartner2026}
-C.~Lennart Baumg\"{a}rtner and J.~Doyne Farmer.
-\newblock Will national renewable costs continue declining?
-\newblock INET Oxford Working Paper 2025-12, Institute for New Economic
-  Thinking at the Oxford Martin School, University of Oxford, 2026.
-\newblock Version 2, 10 March 2026.
+\bibitem [\protect \citeauthoryear {%
+Baumg\"{a}rtner%
+\ \BBA {} Farmer%
+}{%
+Baumg\"{a}rtner%
+\ \BBA {} Farmer%
+}{%
+{\protect \APACyear {2026}}%
+}]{%
+baumgartner2026}
+\APACinsertmetastar {%
+baumgartner2026}%
+\begin{APACrefauthors}%
+Baumg\"{a}rtner, C\BPBI L.%
+\BCBT {}\ \BBA {} Farmer, J\BPBI D.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2026}{}{}.
+\newblock
+\APACrefbtitle {Will National Renewable Costs Continue Declining?} {Will
+  national renewable costs continue declining?}\ \APACbVolEdTR {}{INET Oxford
+  Working Paper\ \BNUM\ 2025-12}.
+\newblock
+\APACaddressInstitution{}{Institute for New Economic Thinking at the Oxford
+  Martin School, University of Oxford}.
+\newblock
+\APACrefnote{Version 2, 10 March 2026}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Baumg\"{a}rtner et~al.(2024)Baumg\"{a}rtner, Way, Ives, and
-  Farmer]{baumgartner2024}
-C.~Lennart Baumg\"{a}rtner, Rupert Way, Matthew~C. Ives, and J.~Doyne Farmer.
-\newblock The need for better statistical testing in data-driven energy
-  technology modeling.
-\newblock \emph{Joule}, 8\penalty0 (9):\penalty0 2453--2466, 2024.
-\newblock \doi{10.1016/j.joule.2024.07.008}.
+\bibitem [\protect \citeauthoryear {%
+Baumg\"{a}rtner%
+, Way%
+, Ives%
+\BCBL {}\ \BBA {} Farmer%
+}{%
+Baumg\"{a}rtner%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2024}}%
+}]{%
+baumgartner2024}
+\APACinsertmetastar {%
+baumgartner2024}%
+\begin{APACrefauthors}%
+Baumg\"{a}rtner, C\BPBI L.%
+, Way, R.%
+, Ives, M\BPBI C.%
+\BCBL {}\ \BBA {} Farmer, J\BPBI D.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2024}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {The Need for Better Statistical Testing in Data-Driven
+  Energy Technology Modeling} {The need for better statistical testing in
+  data-driven energy technology modeling}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Joule}{8}{9}{2453--2466}.
+\newblock
+\begin{APACrefDOI} \doi{10.1016/j.joule.2024.07.008} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Bloom et~al.(2020)Bloom, Jones, Van~Reenen, and Webb]{bloom2020}
-Nicholas Bloom, Charles~I. Jones, John Van~Reenen, and Michael Webb.
-\newblock Are ideas getting harder to find?
-\newblock \emph{American Economic Review}, 110\penalty0 (4):\penalty0
-  1104--1144, 2020.
-\newblock \doi{10.1257/aer.20180338}.
+\bibitem [\protect \citeauthoryear {%
+Bloom%
+, Jones%
+, Van~Reenen%
+\BCBL {}\ \BBA {} Webb%
+}{%
+Bloom%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2020}}%
+}]{%
+bloom2020}
+\APACinsertmetastar {%
+bloom2020}%
+\begin{APACrefauthors}%
+Bloom, N.%
+, Jones, C\BPBI I.%
+, Van~Reenen, J.%
+\BCBL {}\ \BBA {} Webb, M.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2020}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Are Ideas Getting Harder to Find?} {Are ideas getting
+  harder to find?}{\BBCQ}
+\newblock
+\APACjournalVolNumPages{American Economic Review}{110}{4}{1104--1144}.
+\newblock
+\begin{APACrefDOI} \doi{10.1257/aer.20180338} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Bolinger et~al.(2022)Bolinger, Wiser, and O'Shaughnessy]{bolinger2022}
-Mark Bolinger, Ryan Wiser, and Eric O'Shaughnessy.
-\newblock Levelized cost-based learning analysis of utility-scale wind and
-  solar in the united states.
-\newblock \emph{iScience}, 25\penalty0 (6):\penalty0 104378, 2022.
-\newblock \doi{10.1016/j.isci.2022.104378}.
+\bibitem [\protect \citeauthoryear {%
+Bolinger%
+, Wiser%
+\BCBL {}\ \BBA {} O'Shaughnessy%
+}{%
+Bolinger%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2022}}%
+}]{%
+bolinger2022}
+\APACinsertmetastar {%
+bolinger2022}%
+\begin{APACrefauthors}%
+Bolinger, M.%
+, Wiser, R.%
+\BCBL {}\ \BBA {} O'Shaughnessy, E.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2022}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Levelized Cost-Based Learning Analysis of Utility-Scale
+  Wind and Solar in the United States} {Levelized cost-based learning analysis
+  of utility-scale wind and solar in the united states}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{iScience}{25}{6}{104378}.
+\newblock
+\begin{APACrefDOI} \doi{10.1016/j.isci.2022.104378} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Cheetham and Seshadri(2024)]{cheetham2024}
-Anthony~K. Cheetham and Ram Seshadri.
-\newblock Artificial intelligence driving materials discovery? perspective on
-  the article: Scaling deep learning for materials discovery.
-\newblock \emph{Chemistry of Materials}, 36\penalty0 (8):\penalty0 3490--3495,
-  2024.
-\newblock \doi{10.1021/acs.chemmater.4c00643}.
+\bibitem [\protect \citeauthoryear {%
+Cockburn%
+, Henderson%
+\BCBL {}\ \BBA {} Stern%
+}{%
+Cockburn%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2019}}%
+}]{%
+cockburn2019}
+\APACinsertmetastar {%
+cockburn2019}%
+\begin{APACrefauthors}%
+Cockburn, I\BPBI M.%
+, Henderson, R.%
+\BCBL {}\ \BBA {} Stern, S.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2019}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {The Impact of Artificial Intelligence on Innovation: An
+  Exploratory Analysis} {The impact of artificial intelligence on innovation:
+  An exploratory analysis}.{\BBCQ}
+\newblock
+\BIn{} A.~Agrawal, J.~Gans\BCBL {}\ \BBA {} A.~Goldfarb\ (\BEDS),
+  \APACrefbtitle {The Economics of Artificial Intelligence: An Agenda} {The
+  economics of artificial intelligence: An agenda}\ (\BPGS\ 115--146).
+\newblock
+\APACaddressPublisher{Chicago}{University of Chicago Press}.
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Chow(1960)]{chow1960}
-Gregory~C. Chow.
-\newblock Tests of equality between sets of coefficients in two linear
-  regressions.
-\newblock \emph{Econometrica}, 28\penalty0 (3):\penalty0 591--605, 1960.
-\newblock \doi{10.2307/1910133}.
+\bibitem [\protect \citeauthoryear {%
+Colgan%
+, Green%
+\BCBL {}\ \BBA {} Hale%
+}{%
+Colgan%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2021}}%
+}]{%
+colgan2021}
+\APACinsertmetastar {%
+colgan2021}%
+\begin{APACrefauthors}%
+Colgan, J\BPBI D.%
+, Green, J\BPBI F.%
+\BCBL {}\ \BBA {} Hale, T\BPBI N.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2021}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Asset Revaluation and the Existential Politics of
+  Climate Change} {Asset revaluation and the existential politics of climate
+  change}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{International Organization}{75}{2}{586--610}.
+\newblock
+\begin{APACrefDOI} \doi{10.1017/S0020818320000296} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Cockburn et~al.(2019)Cockburn, Henderson, and Stern]{cockburn2019}
-Iain~M. Cockburn, Rebecca Henderson, and Scott Stern.
-\newblock The impact of artificial intelligence on innovation: An exploratory
-  analysis.
-\newblock In Ajay Agrawal, Joshua Gans, and Avi Goldfarb, editors, \emph{The
-  Economics of Artificial Intelligence: An Agenda}, pages 115--146. University
-  of Chicago Press, Chicago, 2019.
+\bibitem [\protect \citeauthoryear {%
+Davies%
+}{%
+Davies%
+}{%
+{\protect \APACyear {1987}}%
+}]{%
+davies1987}
+\APACinsertmetastar {%
+davies1987}%
+\begin{APACrefauthors}%
+Davies, R\BPBI B.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{1987}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Hypothesis Testing When a Nuisance Parameter Is Present
+  Only under the Alternative} {Hypothesis testing when a nuisance parameter is
+  present only under the alternative}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Biometrika}{74}{1}{33--43}.
+\newblock
+\begin{APACrefDOI} \doi{10.1093/biomet/74.1.33} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Covert et~al.(2016)Covert, Greenstone, and Knittel]{covert2016}
-Thomas Covert, Michael Greenstone, and Christopher~R. Knittel.
-\newblock Will we ever stop using fossil fuels?
-\newblock \emph{Journal of Economic Perspectives}, 30\penalty0 (1):\penalty0
-  117--138, 2016.
-\newblock \doi{10.1257/jep.30.1.117}.
+\bibitem [\protect \citeauthoryear {%
+Farmer%
+\ \BBA {} Lafond%
+}{%
+Farmer%
+\ \BBA {} Lafond%
+}{%
+{\protect \APACyear {2016}}%
+}]{%
+farmer2016}
+\APACinsertmetastar {%
+farmer2016}%
+\begin{APACrefauthors}%
+Farmer, J\BPBI D.%
+\BCBT {}\ \BBA {} Lafond, F.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2016}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {How Predictable Is Technological Progress?} {How
+  predictable is technological progress?}{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Research Policy}{45}{3}{647--665}.
+\newblock
+\begin{APACrefDOI} \doi{10.1016/j.respol.2015.11.001} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[de~Vries(2023)]{devries2023}
-Alex de~Vries.
-\newblock The growing energy footprint of artificial intelligence.
-\newblock \emph{Joule}, 7\penalty0 (10):\penalty0 2191--2194, 2023.
-\newblock \doi{10.1016/j.joule.2023.09.004}.
+\bibitem [\protect \citeauthoryear {%
+Ferioli%
+, Schoots%
+\BCBL {}\ \BBA {} van~der Zwaan%
+}{%
+Ferioli%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2009}}%
+}]{%
+ferioli2009}
+\APACinsertmetastar {%
+ferioli2009}%
+\begin{APACrefauthors}%
+Ferioli, F.%
+, Schoots, K.%
+\BCBL {}\ \BBA {} van~der Zwaan, B\BPBI C\BPBI C.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2009}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Use and Limitations of Learning Curves for Energy
+  Technology Policy: A Component-Learning Hypothesis} {Use and limitations of
+  learning curves for energy technology policy: A component-learning
+  hypothesis}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Energy Policy}{37}{7}{2525--2535}.
+\newblock
+\begin{APACrefDOI} \doi{10.1016/j.enpol.2008.10.043} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Dickey and Fuller(1979)]{dickey1979}
-David~A. Dickey and Wayne~A. Fuller.
-\newblock Distribution of the estimators for autoregressive time series with a
-  unit root.
-\newblock \emph{Journal of the American Statistical Association}, 74\penalty0
-  (366):\penalty0 427--431, 1979.
-\newblock \doi{10.2307/2286348}.
+\bibitem [\protect \citeauthoryear {%
+Hale%
+}{%
+Hale%
+}{%
+{\protect \APACyear {2016}}%
+}]{%
+hale2016}
+\APACinsertmetastar {%
+hale2016}%
+\begin{APACrefauthors}%
+Hale, T.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2016}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {``All Hands on Deck'': The {Paris Agreement} and
+  Nonstate Climate Action} {``all hands on deck'': The {Paris Agreement} and
+  nonstate climate action}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Global Environmental Politics}{16}{3}{12--22}.
+\newblock
+\begin{APACrefDOI} \doi{10.1162/GLEP_a_00362} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Diebold and Mariano(1995)]{diebold1995}
-Francis~X. Diebold and Roberto~S. Mariano.
-\newblock Comparing predictive accuracy.
-\newblock \emph{Journal of Business \& Economic Statistics}, 13\penalty0
-  (3):\penalty0 253--263, 1995.
-\newblock \doi{10.1080/07350015.1995.10524599}.
+\bibitem [\protect \citeauthoryear {%
+Hirth%
+, Ueckerdt%
+\BCBL {}\ \BBA {} Edenhofer%
+}{%
+Hirth%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2015}}%
+}]{%
+hirth2015}
+\APACinsertmetastar {%
+hirth2015}%
+\begin{APACrefauthors}%
+Hirth, L.%
+, Ueckerdt, F.%
+\BCBL {}\ \BBA {} Edenhofer, O.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2015}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Integration Costs Revisited: An Economic Framework for
+  Wind and Solar Variability} {Integration costs revisited: An economic
+  framework for wind and solar variability}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Renewable Energy}{74}{}{925--939}.
+\newblock
+\begin{APACrefDOI} \doi{10.1016/j.renene.2014.08.065} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Engle and Granger(1987)]{engle1987}
-Robert~F. Engle and C.~W.~J. Granger.
-\newblock Co-integration and error correction: Representation, estimation, and
-  testing.
-\newblock \emph{Econometrica}, 55\penalty0 (2):\penalty0 251--276, 1987.
-\newblock \doi{10.2307/1913236}.
+\bibitem [\protect \citeauthoryear {%
+{International Energy Agency}%
+}{%
+{International Energy Agency}%
+}{%
+{\protect \APACyear {2025}}%
+}]{%
+iea2025ai}
+\APACinsertmetastar {%
+iea2025ai}%
+\begin{APACrefauthors}%
+{International Energy Agency}.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2025}{}{}.
+\newblock
+\APACrefbtitle {Energy and {AI}} {Energy and {AI}}\ \APACbVolEdTR{}{\BTR{}}.
+\newblock
+\APACaddressInstitution{Paris}{International Energy Agency}.
+\newblock
+\begin{APACrefURL} \url{https://www.iea.org/reports/energy-and-ai}
+  \end{APACrefURL}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[{Epoch AI}(2024)]{epoch2024}
-{Epoch AI}.
-\newblock Data on notable {AI} models, 2024.
-\newblock URL \url{https://epoch.ai/data/notable-ai-models}.
-\newblock https://epoch.ai/data/notable-ai-models.
+\bibitem [\protect \citeauthoryear {%
+{International Renewable Energy Agency}%
+}{%
+{International Renewable Energy Agency}%
+}{%
+{\protect \APACyear {2024}}%
+}]{%
+irena2024}
+\APACinsertmetastar {%
+irena2024}%
+\begin{APACrefauthors}%
+{International Renewable Energy Agency}.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2024}{}{}.
+\newblock
+\APACrefbtitle {Renewable Power Generation Costs in 2023} {Renewable power
+  generation costs in 2023}\ \APACbVolEdTR{}{\BTR{}}.
+\newblock
+\APACaddressInstitution{Abu Dhabi}{International Renewable Energy Agency}.
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Farmer and Lafond(2016)]{farmer2016}
-J.~Doyne Farmer and Fran\c{c}ois Lafond.
-\newblock How predictable is technological progress?
-\newblock \emph{Research Policy}, 45\penalty0 (3):\penalty0 647--665, 2016.
-\newblock \doi{10.1016/j.respol.2015.11.001}.
+\bibitem [\protect \citeauthoryear {%
+Joskow%
+}{%
+Joskow%
+}{%
+{\protect \APACyear {2011}}%
+}]{%
+joskow2011}
+\APACinsertmetastar {%
+joskow2011}%
+\begin{APACrefauthors}%
+Joskow, P\BPBI L.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2011}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Comparing the Costs of Intermittent and Dispatchable
+  Electricity Generating Technologies} {Comparing the costs of intermittent and
+  dispatchable electricity generating technologies}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{American Economic Review}{101}{3}{238--241}.
+\newblock
+\begin{APACrefDOI} \doi{10.1257/aer.101.3.238} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Fischer and Newell(2008)]{fischer2008}
-Carolyn Fischer and Richard~G. Newell.
-\newblock Environmental and technology policies for climate mitigation.
-\newblock \emph{Journal of Environmental Economics and Management}, 55\penalty0
-  (2):\penalty0 142--162, 2008.
-\newblock \doi{10.1016/j.jeem.2007.11.001}.
+\bibitem [\protect \citeauthoryear {%
+Keohane%
+\ \BBA {} Victor%
+}{%
+Keohane%
+\ \BBA {} Victor%
+}{%
+{\protect \APACyear {2016}}%
+}]{%
+keohane2016}
+\APACinsertmetastar {%
+keohane2016}%
+\begin{APACrefauthors}%
+Keohane, R\BPBI O.%
+\BCBT {}\ \BBA {} Victor, D\BPBI G.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2016}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Cooperation and Discord in Global Climate Policy}
+  {Cooperation and discord in global climate policy}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Nature Climate Change}{6}{}{570--575}.
+\newblock
+\begin{APACrefDOI} \doi{10.1038/nclimate2937} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Friedlingstein et~al.(2023)Friedlingstein, O'Sullivan, Jones,
-  et~al.]{friedlingstein2023}
-Pierre Friedlingstein, Michael O'Sullivan, Matthew~W. Jones, et~al.
-\newblock Global carbon budget 2023.
-\newblock \emph{Earth System Science Data}, 15\penalty0 (12):\penalty0
-  5301--5369, 2023.
-\newblock \doi{10.5194/essd-15-5301-2023}.
+\bibitem [\protect \citeauthoryear {%
+Lafond%
+, Greenwald%
+\BCBL {}\ \BBA {} Farmer%
+}{%
+Lafond%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2022}}%
+}]{%
+lafond2022}
+\APACinsertmetastar {%
+lafond2022}%
+\begin{APACrefauthors}%
+Lafond, F.%
+, Greenwald, D\BPBI S.%
+\BCBL {}\ \BBA {} Farmer, J\BPBI D.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2022}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Can Stimulating Demand Drive Costs Down? {World War II}
+  as a Natural Experiment} {Can stimulating demand drive costs down? {World War
+  II} as a natural experiment}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of Economic History}{82}{3}{727--764}.
+\newblock
+\begin{APACrefDOI} \doi{10.1017/S0022050722000249} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Gillingham and Stock(2018)]{gillingham2018}
-Kenneth Gillingham and James~H. Stock.
-\newblock The cost of reducing greenhouse gas emissions.
-\newblock \emph{Journal of Economic Perspectives}, 32\penalty0 (4):\penalty0
-  53--72, 2018.
-\newblock \doi{10.1257/jep.32.4.53}.
+\bibitem [\protect \citeauthoryear {%
+Meckling%
+, Kelsey%
+, Biber%
+\BCBL {}\ \BBA {} Zysman%
+}{%
+Meckling%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2015}}%
+}]{%
+meckling2015}
+\APACinsertmetastar {%
+meckling2015}%
+\begin{APACrefauthors}%
+Meckling, J.%
+, Kelsey, N.%
+, Biber, E.%
+\BCBL {}\ \BBA {} Zysman, J.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2015}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Winning Coalitions for Climate Policy} {Winning
+  coalitions for climate policy}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Science}{349}{6253}{1170--1171}.
+\newblock
+\begin{APACrefDOI} \doi{10.1126/science.aab1336} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Goldsmith-Pinkham et~al.(2020)Goldsmith-Pinkham, Sorkin, and
-  Swift]{goldsmithpinkham2020}
-Paul Goldsmith-Pinkham, Isaac Sorkin, and Henry Swift.
-\newblock Bartik instruments: What, when, why, and how.
-\newblock \emph{American Economic Review}, 110\penalty0 (8):\penalty0
-  2586--2624, 2020.
-\newblock \doi{10.1257/aer.20181047}.
+\bibitem [\protect \citeauthoryear {%
+Meng%
+, Way%
+, Verdolini%
+\BCBL {}\ \BBA {} Anadon%
+}{%
+Meng%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2021}}%
+}]{%
+meng2021}
+\APACinsertmetastar {%
+meng2021}%
+\begin{APACrefauthors}%
+Meng, J.%
+, Way, R.%
+, Verdolini, E.%
+\BCBL {}\ \BBA {} Anadon, L\BPBI D.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2021}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Comparing Expert Elicitation and Model-Based
+  Probabilistic Technology Cost Forecasts for the Energy Transition} {Comparing
+  expert elicitation and model-based probabilistic technology cost forecasts
+  for the energy transition}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Proceedings of the National Academy of
+  Sciences}{118}{27}{e1917165118}.
+\newblock
+\begin{APACrefDOI} \doi{10.1073/pnas.1917165118} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Golosov et~al.(2014)Golosov, Hassler, Krusell, and
-  Tsyvinski]{golosov2014}
-Mikhail Golosov, John Hassler, Per Krusell, and Aleh Tsyvinski.
-\newblock Optimal taxes on fossil fuel in general equilibrium.
-\newblock \emph{Econometrica}, 82\penalty0 (1):\penalty0 41--88, 2014.
-\newblock \doi{10.3982/ECTA10217}.
+\bibitem [\protect \citeauthoryear {%
+Merchant%
+\ \protect \BOthers {.}}{%
+Merchant%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2023}}%
+}]{%
+merchant2023}
+\APACinsertmetastar {%
+merchant2023}%
+\begin{APACrefauthors}%
+Merchant, A.%
+, Batzner, S.%
+, Schoenholz, S\BPBI S.%
+, Aykol, M.%
+, Cheon, G.%
+\BCBL {}\ \BBA {} Cubuk, E\BPBI D.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2023}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Scaling Deep Learning for Materials Discovery} {Scaling
+  deep learning for materials discovery}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Nature}{624}{7990}{80--85}.
+\newblock
+\begin{APACrefDOI} \doi{10.1038/s41586-023-06735-9} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Goulder and Mathai(2000)]{goulder2000}
-Lawrence~H. Goulder and Koshy Mathai.
-\newblock Optimal {CO2} abatement in the presence of induced technological
-  change.
-\newblock \emph{Journal of Environmental Economics and Management}, 39\penalty0
-  (1):\penalty0 1--38, 2000.
-\newblock \doi{10.1006/jeem.1999.1089}.
+\bibitem [\protect \citeauthoryear {%
+Nemet%
+}{%
+Nemet%
+}{%
+{\protect \APACyear {2006}}%
+}]{%
+nemet2006}
+\APACinsertmetastar {%
+nemet2006}%
+\begin{APACrefauthors}%
+Nemet, G\BPBI F.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2006}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Beyond the Learning Curve: Factors Influencing Cost
+  Reductions in Photovoltaics} {Beyond the learning curve: Factors influencing
+  cost reductions in photovoltaics}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Energy Policy}{34}{17}{3218--3232}.
+\newblock
+\begin{APACrefDOI} \doi{10.1016/j.enpol.2005.06.020} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Granger and Newbold(1974)]{granger1974}
-C.~W.~J. Granger and P.~Newbold.
-\newblock Spurious regressions in econometrics.
-\newblock \emph{Journal of Econometrics}, 2\penalty0 (2):\penalty0 111--120,
-  1974.
-\newblock \doi{10.1016/0304-4076(74)90034-7}.
+\bibitem [\protect \citeauthoryear {%
+W.~Nordhaus%
+}{%
+W.~Nordhaus%
+}{%
+{\protect \APACyear {2015}}%
+}]{%
+nordhaus2015clubs}
+\APACinsertmetastar {%
+nordhaus2015clubs}%
+\begin{APACrefauthors}%
+Nordhaus, W.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2015}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Climate Clubs: Overcoming Free-Riding in International
+  Climate Policy} {Climate clubs: Overcoming free-riding in international
+  climate policy}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{American Economic Review}{105}{4}{1339--1370}.
+\newblock
+\begin{APACrefDOI} \doi{10.1257/aer.15000001} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Griliches(1957)]{griliches1957}
-Zvi Griliches.
-\newblock Hybrid corn: An exploration in the economics of technological change.
-\newblock \emph{Econometrica}, 25\penalty0 (4):\penalty0 501--522, 1957.
-\newblock \doi{10.2307/1905380}.
+\bibitem [\protect \citeauthoryear {%
+W\BPBI D.~Nordhaus%
+}{%
+W\BPBI D.~Nordhaus%
+}{%
+{\protect \APACyear {2014}}%
+}]{%
+nordhaus2014learning}
+\APACinsertmetastar {%
+nordhaus2014learning}%
+\begin{APACrefauthors}%
+Nordhaus, W\BPBI D.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2014}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {The Perils of the Learning Model for Modeling Endogenous
+  Technological Change} {The perils of the learning model for modeling
+  endogenous technological change}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{The Energy Journal}{35}{1}{1--13}.
+\newblock
+\begin{APACrefDOI} \doi{10.5547/01956574.35.1.1} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[{International Energy Agency}(2025)]{iea2025ai}
-{International Energy Agency}.
-\newblock Energy and {AI}.
-\newblock Technical report, International Energy Agency, Paris, 2025.
-\newblock URL \url{https://www.iea.org/reports/energy-and-ai}.
+\bibitem [\protect \citeauthoryear {%
+Papageorgiou%
+, Saam%
+\BCBL {}\ \BBA {} Schulte%
+}{%
+Papageorgiou%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2017}}%
+}]{%
+papageorgiou2017}
+\APACinsertmetastar {%
+papageorgiou2017}%
+\begin{APACrefauthors}%
+Papageorgiou, C.%
+, Saam, M.%
+\BCBL {}\ \BBA {} Schulte, P.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2017}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Substitution between Clean and Dirty Energy Inputs: A
+  Macroeconomic Perspective} {Substitution between clean and dirty energy
+  inputs: A macroeconomic perspective}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Review of Economics and Statistics}{99}{2}{281--290}.
+\newblock
+\begin{APACrefDOI} \doi{10.1162/REST_a_00592} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[{International Renewable Energy Agency}(2024)]{irena2024}
-{International Renewable Energy Agency}.
-\newblock Renewable power generation costs in 2023.
-\newblock Technical report, International Renewable Energy Agency, Abu Dhabi,
-  2024.
+\bibitem [\protect \citeauthoryear {%
+Priem%
+, Piwowar%
+\BCBL {}\ \BBA {} Orr%
+}{%
+Priem%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2022}}%
+}]{%
+priem2022}
+\APACinsertmetastar {%
+priem2022}%
+\begin{APACrefauthors}%
+Priem, J.%
+, Piwowar, H.%
+\BCBL {}\ \BBA {} Orr, R.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2022}{}{}.
+\newblock
+\APACrefbtitle {{OpenAlex}: A Fully-Open Index of Scholarly Works, Authors,
+  Venues, Institutions, and Concepts.} {{OpenAlex}: A fully-open index of
+  scholarly works, authors, venues, institutions, and concepts.}
+\newblock
+\APAChowpublished {arXiv preprint arXiv:2205.01833}.
+\newblock
+\begin{APACrefDOI} \doi{10.48550/arXiv.2205.01833} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Jones(1995)]{jones1995}
-Charles~I. Jones.
-\newblock R\&d-based models of economic growth.
-\newblock \emph{Journal of Political Economy}, 103\penalty0 (4):\penalty0
-  759--784, 1995.
-\newblock \doi{10.1086/262002}.
+\bibitem [\protect \citeauthoryear {%
+Rennert%
+, Errickson%
+, Prest%
+\BCBL {}\ \protect \BOthers {.}}{%
+Rennert%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2022}}%
+}]{%
+rennert2022}
+\APACinsertmetastar {%
+rennert2022}%
+\begin{APACrefauthors}%
+Rennert, K.%
+, Errickson, F.%
+, Prest, B\BPBI C.%
+\BCBL {}\ \BOthersPeriod {.}\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2022}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Comprehensive Evidence Implies a Higher Social Cost of
+  {CO$_2$}} {Comprehensive evidence implies a higher social cost of
+  {CO$_2$}}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Nature}{610}{}{687--692}.
+\newblock
+\begin{APACrefDOI} \doi{10.1038/s41586-022-05224-9} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Jumper et~al.(2021)Jumper, Evans, Pritzel, et~al.]{jumper2021}
-John Jumper, Richard Evans, Alexander Pritzel, et~al.
-\newblock Highly accurate protein structure prediction with {AlphaFold}.
-\newblock \emph{Nature}, 596:\penalty0 583--589, 2021.
-\newblock \doi{10.1038/s41586-021-03819-2}.
+\bibitem [\protect \citeauthoryear {%
+Ritchie%
+, Rosado%
+\BCBL {}\ \BBA {} Roser%
+}{%
+Ritchie%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2025}}%
+}]{%
+owid2025energy}
+\APACinsertmetastar {%
+owid2025energy}%
+\begin{APACrefauthors}%
+Ritchie, H.%
+, Rosado, P.%
+\BCBL {}\ \BBA {} Roser, M.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2025}{}{}.
+\newblock
+\APACrefbtitle {Energy.} {Energy.}
+\newblock
+\APAChowpublished {Our World in Data}.
+\newblock
+\begin{APACrefURL} \url{https://ourworldindata.org/energy} \end{APACrefURL}
+\newblock
+\APACrefnote{https://ourworldindata.org/energy}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Kavlak et~al.(2018)Kavlak, McNerney, and Trancik]{kavlak2018}
-Goksin Kavlak, James McNerney, and Jessika~E. Trancik.
-\newblock Evaluating the causes of cost reduction in photovoltaic modules.
-\newblock \emph{Energy Policy}, 123:\penalty0 700--710, 2018.
-\newblock \doi{10.1016/j.enpol.2018.08.015}.
+\bibitem [\protect \citeauthoryear {%
+Rubin%
+, Azevedo%
+, Jaramillo%
+\BCBL {}\ \BBA {} Yeh%
+}{%
+Rubin%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2015}}%
+}]{%
+rubin2015}
+\APACinsertmetastar {%
+rubin2015}%
+\begin{APACrefauthors}%
+Rubin, E\BPBI S.%
+, Azevedo, I\BPBI M\BPBI L.%
+, Jaramillo, P.%
+\BCBL {}\ \BBA {} Yeh, S.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2015}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {A Review of Learning Rates for Electricity Supply
+  Technologies} {A review of learning rates for electricity supply
+  technologies}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Energy Policy}{86}{}{198--218}.
+\newblock
+\begin{APACrefDOI} \doi{10.1016/j.enpol.2015.06.011} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[K\"{u}nsch(1989)]{kunsch1989}
-Hans~R. K\"{u}nsch.
-\newblock The jackknife and the bootstrap for general stationary observations.
-\newblock \emph{Annals of Statistics}, 17\penalty0 (3):\penalty0 1217--1241,
-  1989.
-\newblock \doi{10.1214/aos/1176347265}.
+\bibitem [\protect \citeauthoryear {%
+Sabel%
+\ \BBA {} Victor%
+}{%
+Sabel%
+\ \BBA {} Victor%
+}{%
+{\protect \APACyear {2022}}%
+}]{%
+sabel2022}
+\APACinsertmetastar {%
+sabel2022}%
+\begin{APACrefauthors}%
+Sabel, C\BPBI F.%
+\BCBT {}\ \BBA {} Victor, D\BPBI G.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYear{2022}.
+\newblock
+\APACrefbtitle {Fixing the Climate: Strategies for an Uncertain World} {Fixing
+  the climate: Strategies for an uncertain world}.
+\newblock
+\APACaddressPublisher{Princeton, NJ}{Princeton University Press}.
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Lafond et~al.(2018)Lafond, Bailey, Bakerlee, Pares, Goldstein, and
-  Farmer]{lafond2018}
-Fran\c{c}ois Lafond, Aimee~Gotway Bailey, Jan~David Bakerlee, Florian Pares,
-  Amanda Goldstein, and J.~Doyne Farmer.
-\newblock How well do experience curves predict actual costs? evidence from
-  predictions of production costs.
-\newblock \emph{Technological Forecasting and Social Change}, 128:\penalty0
-  104--117, 2018.
-\newblock \doi{10.1016/j.techfore.2017.11.001}.
+\bibitem [\protect \citeauthoryear {%
+Steffen%
+}{%
+Steffen%
+}{%
+{\protect \APACyear {2020}}%
+}]{%
+steffen2020}
+\APACinsertmetastar {%
+steffen2020}%
+\begin{APACrefauthors}%
+Steffen, B.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2020}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Estimating the Cost of Capital for Renewable Energy
+  Projects} {Estimating the cost of capital for renewable energy
+  projects}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Energy Economics}{88}{}{104783}.
+\newblock
+\begin{APACrefDOI} \doi{10.1016/j.eneco.2020.104783} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Masanet et~al.(2020)Masanet, Shehabi, Lei, Smith, and
-  Koomey]{masanet2020}
-Eric Masanet, Arman Shehabi, Nuoa Lei, Sarah Smith, and Jonathan Koomey.
-\newblock Recalibrating global data center energy-use estimates.
-\newblock \emph{Science}, 367\penalty0 (6481):\penalty0 984--986, 2020.
-\newblock \doi{10.1126/science.aba3758}.
+\bibitem [\protect \citeauthoryear {%
+Szymanski%
+, Rendy%
+, Fei%
+\BCBL {}\ \protect \BOthers {.}}{%
+Szymanski%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2023}}%
+}]{%
+szymanski2023}
+\APACinsertmetastar {%
+szymanski2023}%
+\begin{APACrefauthors}%
+Szymanski, N\BPBI J.%
+, Rendy, B.%
+, Fei, Y.%
+\BCBL {}\ \BOthersPeriod {.}\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2023}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {An Autonomous Laboratory for the Accelerated Synthesis
+  of Novel Materials} {An autonomous laboratory for the accelerated synthesis
+  of novel materials}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Nature}{624}{7990}{86--91}.
+\newblock
+\begin{APACrefDOI} \doi{10.1038/s41586-023-06734-w} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Meng et~al.(2021)Meng, Way, Verdolini, and Anadon]{meng2021}
-Jing Meng, Rupert Way, Elena Verdolini, and Laura~Diaz Anadon.
-\newblock Comparing expert elicitation and model-based probabilistic technology
-  cost forecasts for the energy transition.
-\newblock \emph{Proceedings of the National Academy of Sciences}, 118\penalty0
-  (27):\penalty0 e1917165118, 2021.
-\newblock \doi{10.1073/pnas.1917165118}.
+\bibitem [\protect \citeauthoryear {%
+Way%
+, Ives%
+, Mealy%
+\BCBL {}\ \BBA {} Farmer%
+}{%
+Way%
+\ \protect \BOthers {.}}{%
+{\protect \APACyear {2022}}%
+}]{%
+way2022}
+\APACinsertmetastar {%
+way2022}%
+\begin{APACrefauthors}%
+Way, R.%
+, Ives, M\BPBI C.%
+, Mealy, P.%
+\BCBL {}\ \BBA {} Farmer, J\BPBI D.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2022}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Empirically Grounded Technology Forecasts and the Energy
+  Transition} {Empirically grounded technology forecasts and the energy
+  transition}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Joule}{6}{9}{2057--2082}.
+\newblock
+\begin{APACrefDOI} \doi{10.1016/j.joule.2022.08.009} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Merchant et~al.(2023)Merchant, Batzner, Schoenholz, Aykol, Cheon, and
-  Cubuk]{merchant2023}
-Amil Merchant, Simon Batzner, Samuel~S. Schoenholz, Muratahan Aykol, Gowoon
-  Cheon, and Ekin~Dogus Cubuk.
-\newblock Scaling deep learning for materials discovery.
-\newblock \emph{Nature}, 624\penalty0 (7990):\penalty0 80--85, 2023.
-\newblock \doi{10.1038/s41586-023-06735-9}.
+\bibitem [\protect \citeauthoryear {%
+Weitzman%
+}{%
+Weitzman%
+}{%
+{\protect \APACyear {2009}}%
+}]{%
+weitzman2009}
+\APACinsertmetastar {%
+weitzman2009}%
+\begin{APACrefauthors}%
+Weitzman, M\BPBI L.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{2009}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {On Modeling and Interpreting the Economics of
+  Catastrophic Climate Change} {On modeling and interpreting the economics of
+  catastrophic climate change}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Review of Economics and Statistics}{91}{1}{1--19}.
+\newblock
+\begin{APACrefDOI} \doi{10.1162/rest.91.1.1} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
-\bibitem[Nemet(2006)]{nemet2006}
-Gregory~F. Nemet.
-\newblock Beyond the learning curve: Factors influencing cost reductions in
-  photovoltaics.
-\newblock \emph{Energy Policy}, 34\penalty0 (17):\penalty0 3218--3232, 2006.
-\newblock \doi{10.1016/j.enpol.2005.06.020}.
-
-\bibitem[Newey and West(1987)]{newey1987}
-Whitney~K. Newey and Kenneth~D. West.
-\newblock A simple, positive semi-definite, heteroskedasticity and
-  autocorrelation consistent covariance matrix.
-\newblock \emph{Econometrica}, 55\penalty0 (3):\penalty0 703--708, 1987.
-\newblock \doi{10.2307/1913610}.
-
-\bibitem[Nordhaus(2015)]{nordhaus2015clubs}
-William Nordhaus.
-\newblock Climate clubs: Overcoming free-riding in international climate
-  policy.
-\newblock \emph{American Economic Review}, 105\penalty0 (4):\penalty0
-  1339--1370, 2015.
-\newblock \doi{10.1257/aer.15000001}.
-
-\bibitem[Nordhaus(2014)]{nordhaus2014learning}
-William~D. Nordhaus.
-\newblock The perils of the learning model for modeling endogenous
-  technological change.
-\newblock \emph{The Energy Journal}, 35\penalty0 (1):\penalty0 1--13, 2014.
-\newblock \doi{10.5547/01956574.35.1.1}.
-
-\bibitem[Nordhaus(2017)]{nordhaus2017}
-William~D. Nordhaus.
-\newblock Revisiting the social cost of carbon.
-\newblock \emph{Proceedings of the National Academy of Sciences}, 114\penalty0
-  (7):\penalty0 1518--1523, 2017.
-\newblock \doi{10.1073/pnas.1609244114}.
-
-\bibitem[Nordhaus(2021)]{nordhaus2021singularity}
-William~D. Nordhaus.
-\newblock Are we approaching an economic singularity? information technology
-  and the future of economic growth.
-\newblock \emph{American Economic Journal: Macroeconomics}, 13\penalty0
-  (1):\penalty0 299--332, 2021.
-\newblock \doi{10.1257/mac.20170105}.
-
-\bibitem[Papageorgiou et~al.(2017)Papageorgiou, Saam, and
-  Schulte]{papageorgiou2017}
-Chris Papageorgiou, Marianne Saam, and Patrick Schulte.
-\newblock Substitution between clean and dirty energy inputs: A macroeconomic
-  perspective.
-\newblock \emph{Review of Economics and Statistics}, 99\penalty0 (2):\penalty0
-  281--290, 2017.
-\newblock \doi{10.1162/REST_a_00592}.
-
-\bibitem[Popp(2002)]{popp2002}
-David Popp.
-\newblock Induced innovation and energy prices.
-\newblock \emph{American Economic Review}, 92\penalty0 (1):\penalty0 160--180,
-  2002.
-\newblock \doi{10.1257/000282802760015658}.
-
-\bibitem[Priem et~al.(2022)Priem, Piwowar, and Orr]{priem2022}
-Jason Priem, Heather Piwowar, and Richard Orr.
-\newblock {OpenAlex}: A fully-open index of scholarly works, authors, venues,
-  institutions, and concepts.
-\newblock arXiv preprint arXiv:2205.01833, 2022.
-
-\bibitem[Ritchie et~al.(2025)Ritchie, Rosado, and Roser]{owid2025energy}
-Hannah Ritchie, Pablo Rosado, and Max Roser.
-\newblock Energy.
-\newblock Our World in Data, 2025.
-\newblock URL \url{https://ourworldindata.org/energy}.
-\newblock https://ourworldindata.org/energy.
-
-\bibitem[Romer(1990)]{romer1990}
-Paul~M. Romer.
-\newblock Endogenous technological change.
-\newblock \emph{Journal of Political Economy}, 98\penalty0 (5):\penalty0
-  S71--S102, 1990.
-\newblock \doi{10.1086/261725}.
-
-\bibitem[Rubin et~al.(2015)Rubin, Azevedo, Jaramillo, and Yeh]{rubin2015}
-Edward~S. Rubin, In\^{e}s M.~L. Azevedo, Paulina Jaramillo, and Sonia Yeh.
-\newblock A review of learning rates for electricity supply technologies.
-\newblock \emph{Energy Policy}, 86:\penalty0 198--218, 2015.
-\newblock \doi{10.1016/j.enpol.2015.06.011}.
-
-\bibitem[Sevilla et~al.(2022)Sevilla, Heim, Ho, Besiroglu, Hobbhahn, and
-  Villalobos]{sevilla2022}
-Jaime Sevilla, Lennart Heim, Anson Ho, Tamay Besiroglu, Marius Hobbhahn, and
-  Pablo Villalobos.
-\newblock Compute trends across three eras of machine learning.
-\newblock In \emph{2022 International Joint Conference on Neural Networks
-  (IJCNN)}, pages 1--8, 2022.
-\newblock \doi{10.1109/IJCNN55064.2022.9891914}.
-
-\bibitem[Stock and Yogo(2005)]{stock2005}
-James~H. Stock and Motohiro Yogo.
-\newblock Testing for weak instruments in linear {IV} regression.
-\newblock In Donald W.~K. Andrews and James~H. Stock, editors,
-  \emph{Identification and Inference for Econometric Models: Essays in Honor of
-  Thomas Rothenberg}, pages 80--108. Cambridge University Press, Cambridge,
-  2005.
-\newblock \doi{10.1017/CBO9780511614491.006}.
-
-\bibitem[Szymanski et~al.(2023)Szymanski, Rendy, Fei, et~al.]{szymanski2023}
-Nathan~J. Szymanski, Bernardus Rendy, Yuxing Fei, et~al.
-\newblock An autonomous laboratory for the accelerated synthesis of novel
-  materials.
-\newblock \emph{Nature}, 624\penalty0 (7990):\penalty0 86--91, 2023.
-\newblock \doi{10.1038/s41586-023-06734-w}.
-
-\bibitem[Way et~al.(2022)Way, Ives, Mealy, and Farmer]{way2022}
-Rupert Way, Matthew~C. Ives, Penny Mealy, and J.~Doyne Farmer.
-\newblock Empirically grounded technology forecasts and the energy transition.
-\newblock \emph{Joule}, 6\penalty0 (9):\penalty0 2057--2082, 2022.
-\newblock \doi{10.1016/j.joule.2022.08.009}.
-
-\bibitem[Weitzman(2009)]{weitzman2009}
-Martin~L. Weitzman.
-\newblock On modeling and interpreting the economics of catastrophic climate
-  change.
-\newblock \emph{Review of Economics and Statistics}, 91\penalty0 (1):\penalty0
-  1--19, 2009.
-\newblock \doi{10.1162/rest.91.1.1}.
-
-\bibitem[Wilson et~al.(2020)Wilson, Grubler, Bento, Healey, De~Stercke, and
-  Zimm]{wilson2020}
-Charlie Wilson, Arnulf Grubler, Nuno Bento, Simon Healey, Simon De~Stercke, and
-  Caroline Zimm.
-\newblock Granular technologies to accelerate decarbonization.
-\newblock \emph{Science}, 368\penalty0 (6486):\penalty0 36--39, 2020.
-\newblock \doi{10.1126/science.aaz8060}.
-
-\bibitem[Witajewski-Baltvilks et~al.(2015)Witajewski-Baltvilks, Verdolini, and
-  Tavoni]{witajewski2015}
-Jan Witajewski-Baltvilks, Elena Verdolini, and Massimo Tavoni.
-\newblock Bending the learning curve.
-\newblock \emph{Energy Economics}, 52:\penalty0 S86--S99, 2015.
-\newblock \doi{10.1016/j.eneco.2015.09.007}.
-
-\bibitem[Wright(1936)]{wright1936}
-T.~P. Wright.
-\newblock Factors affecting the cost of airplanes.
-\newblock \emph{Journal of the Aeronautical Sciences}, 3\penalty0 (4):\penalty0
-  122--128, 1936.
-\newblock \doi{10.2514/8.155}.
-
-\bibitem[Ziegler and Trancik(2021)]{ziegler2021}
-Micah~S. Ziegler and Jessika~E. Trancik.
-\newblock Re-examining rates of lithium-ion battery technology improvement and
-  cost decline.
-\newblock \emph{Energy \& Environmental Science}, 14\penalty0 (4):\penalty0
-  1635--1651, 2021.
-\newblock \doi{10.1039/D0EE02681F}.
+\bibitem [\protect \citeauthoryear {%
+Wright%
+}{%
+Wright%
+}{%
+{\protect \APACyear {1936}}%
+}]{%
+wright1936}
+\APACinsertmetastar {%
+wright1936}%
+\begin{APACrefauthors}%
+Wright, T\BPBI P.%
+\end{APACrefauthors}%
+\unskip\
+\newblock
+\APACrefYearMonthDay{1936}{}{}.
+\newblock
+{\BBOQ}\APACrefatitle {Factors Affecting the Cost of Airplanes} {Factors
+  affecting the cost of airplanes}.{\BBCQ}
+\newblock
+\APACjournalVolNumPages{Journal of the Aeronautical Sciences}{3}{4}{122--128}.
+\newblock
+\begin{APACrefDOI} \doi{10.2514/8.155} \end{APACrefDOI}
+\PrintBackRefs{\CurrentBib}
 
 \end{thebibliography}

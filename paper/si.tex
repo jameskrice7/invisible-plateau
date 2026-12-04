@@ -1,0 +1,733 @@
+%=============================================================================
+%  Online Resource 1 -- Supplementary Information
+%  The invisible plateau (anonymised for review)
+%  Compile:  tectonic si.tex
+%=============================================================================
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{caption}
+\usepackage[natbibapa]{apacite}
+\usepackage{setspace}
+\usepackage[hidelinks]{hyperref}
+\bibliographystyle{apacite}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{../output/figures/}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thesection}{\Alph{section}}
+\onehalfspacing
+
+\begin{document}
+
+\begin{center}
+{\large\bfseries Online Resource 1: Supplementary Information}\\[0.4em]
+The invisible plateau: clean-energy cost expectations, artificial intelligence
+and the foundations of international climate cooperation\\[0.3em]
+\emph{International Environmental Agreements: Politics, Law and Economics}
+\end{center}
+
+\noindent
+This resource reports the evidence behind the main text. Every number is
+produced by the replication package; the CSV file behind each table is named
+in its notes. Section~\ref{app:meas} varies measurement choices,
+Section~\ref{app:spec} the specification, and Section~\ref{app:sim} the
+simulation and projection assumptions. Section~\ref{app:corr} brings in
+corroborating evidence, Section~\ref{app:matsys} reports the
+materials--systems analysis, Section~\ref{app:panel} the country panel, and
+Section~\ref{app:policy} the policy calculations.
+
+Three exercises change conclusions of the earlier working-paper version rather
+than confirming them, and are flagged where they arise. (i) With
+serially correlated errors, the nested $F$-test used in the experience-curve
+literature is severely over-sized, and size-adjusted power is lower than
+previously reported (Table~\ref{tab:powerold}, main-text Table~2). (ii) Once
+works are de-duplicated, the clean--fossil AI gap closes after 2012
+(Table~\ref{tab:a1}). (iii) The rise in onshore and offshore wind elasticities
+is only partly due to deployment deceleration (main-text Table~1).
+
+%=============================================================================
+\section{Measurement}
+\label{app:meas}
+%=============================================================================
+
+\subsection{De-duplicated versus country-attributed AI counts}
+
+The main text uses OpenAlex counts by primary topic and year, in which each
+work is counted once. An earlier version used counts attributed to author
+countries (\texttt{authorships.countries}) and summed across countries.
+That procedure counts a work co-authored across $j$ countries $j$ times and
+omits works with no country affiliation, so the aggregate is weighted toward
+internationally collaborative research. Table~\ref{tab:a1} compares the two.
+The country-attributed series makes fossil research more AI-intensive in 24 of
+29 years, with no closing trend. The de-duplicated series does so in 22 of 29
+years, but the log ratio trends upward ($0.035$ per year, $t=3.84$), averages
+$+0.06$ over 2012--2024, and stands at $-0.14$ in 2024. The narrow
+(deep-learning only) query and the exclusion of the mechanically AI-classified
+topic are available only in the country-attributed extract and are reported
+there.
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{AI intensity under alternative counting rules and definitions}
+\label{tab:a1}
+\small
+\begin{tabular}{llccc}
+\toprule
+Counting rule / definition & Corpus & 1996 & 2024 & Ratio \\
+\midrule
+De-duplicated (main text)          & Clean  & 0.287\% & 6.618\% & 23.1 \\
+De-duplicated, excl.\ T11276       & Clean  & 0.261\% & 5.816\% & 22.3 \\
+De-duplicated                      & Fossil & 0.874\% & 7.642\% & \phantom{0}8.7 \\
+\addlinespace
+Country-attributed, baseline       & Clean  & 0.226\% & 6.977\% & 30.8 \\
+Country-attributed, narrow query   & Clean  & 0.032\% & 2.569\% & 79.4 \\
+Country-attributed, excl.\ T11276  & Clean  & 0.236\% & 6.095\% & 25.8 \\
+Country-attributed, baseline       & Fossil & 1.197\% & 8.698\% & \phantom{0}7.3 \\
+\midrule
+\multicolumn{5}{l}{\emph{Clean-minus-fossil gap}}\\
+& Mean log ratio & Trend ($t$) & Years negative & 2012--24 mean \\
+De-duplicated                     & $-0.272$ & 0.035 (3.84) & 22 of 29 & $+0.061$ \\
+Country-attributed                & $-0.380$ & --- & 24 of 29 & --- \\
+\midrule
+& Mean gap (pp) & $t$ & Years negative & \\
+Country-attributed, baseline      & $-0.559$ & $-3.50$ & 24 of 29 & \\
+Country-attributed, narrow        & $-1.885$ & $-4.37$ & 29 of 29 & \\
+Country-attributed, excl.\ T11276 & $-0.845$ & $-4.29$ & 26 of 29 & \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} Shares are AI-flagged works as a percentage of all works
+whose OpenAlex primary topic falls in the corpus. $t$-statistics use
+Newey--West standard errors (3 lags). The narrow query uses deep learning,
+reinforcement learning, convolutional and graph neural networks and
+transformers. T11276 (``Solar Radiation and Photovoltaics'') sits inside
+OpenAlex's AI subfield. Files: \texttt{e0\_direction\_dedup.csv},
+\texttt{a1\_ai\_definitions.csv}, \texttt{a1\_ai\_gap.csv},
+\texttt{t10\_ai\_direction.csv}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Sample composition (country-attributed extract)}
+
+Table~\ref{tab:a2} recomputes the country-attributed gap dropping each of the
+five largest producers of clean-energy research and then all five. The gap
+survives every exclusion, narrowing to $-0.39$ percentage points ($t=-2.85$)
+without China, the United States, India, Germany and Japan.
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{The country-attributed clean--fossil AI gap and sample composition}
+\label{tab:a2}
+\small
+\begin{tabular}{lcccrc}
+\toprule
+Sample & Clean 2024 & Fossil 2024 & Mean gap (pp) & $t$ & Years negative \\
+\midrule
+All countries           & 6.98\% & 8.70\% & $-0.559$ & $-3.50$ & 24 \\
+Excluding China         & 7.94\% & 9.12\% & $-0.519$ & $-3.39$ & 23 \\
+Excluding United States & 6.89\% & 8.37\% & $-0.442$ & $-3.32$ & 22 \\
+Excluding India         & 6.61\% & 8.57\% & $-0.610$ & $-3.49$ & 25 \\
+Excluding Germany       & 7.05\% & 8.73\% & $-0.529$ & $-3.38$ & 24 \\
+Excluding Japan         & 7.03\% & 8.77\% & $-0.579$ & $-3.56$ & 25 \\
+Excluding all five      & 7.72\% & 8.63\% & $-0.388$ & $-2.85$ & 19 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} 29 years throughout. File: \texttt{a2\_ai\_composition.csv}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Experience measures}
+
+Table~\ref{tab:a3} re-estimates Wright's law with cumulative generation in
+place of cumulative capacity, and onshore wind on observed IRENA capacity
+alone (2000--2024), dropping the back-cast. For solar modules the generation
+measure yields a lower elasticity (0.32 against 0.39); for onshore wind the
+two are close (0.18 against 0.19), and generation fits slightly better,
+consistent with the role of rising capacity factors \citep{bolinger2022}.
+On observed capacity alone the onshore wind elasticity is 0.38, but the
+rolling elasticity still rises, from 0.18 to 0.81, and log capacity and time
+are even more collinear (0.986).
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{Alternative experience measures and samples}
+\label{tab:a3}
+\small
+\begin{tabular}{lrcccc}
+\toprule
+Specification & $N$ & $\hat b$ & $R^2$ & Rolling $\hat b$ first$\to$last & $\rho(\ln Q,t)$ \\
+\midrule
+Solar module, cumulative capacity, 1983--2024   & 42 & 0.394 (0.016) & 0.966 & --- & --- \\
+Solar module, cumulative generation, 1983--2024 & 42 & 0.322 (0.037) & 0.893 & --- & --- \\
+Onshore wind, cumulative capacity, 1984--2024   & 41 & 0.194 (0.030) & 0.822 & 0.09 $\to$ 0.81 & 0.965 \\
+Onshore wind, cumulative generation, 1984--2024 & 41 & 0.181 (0.026) & 0.850 & --- & --- \\
+Onshore wind, observed capacity, 2000--2024     & 25 & 0.384 (0.052) & 0.831 & 0.18 $\to$ 0.81 & 0.986 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} Newey--West standard errors in parentheses. The solar
+sample is shorter than in the main text because global generation data begin
+in 1983. Files: \texttt{a3\_alt\_experience.csv}, \texttt{a4\_wind\_observed.csv}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+%=============================================================================
+\section{Specification}
+\label{app:spec}
+%=============================================================================
+
+\subsection{Wright's law and curvature for all seven technologies}
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{Wright's law, curvature and the experience--time horse race}
+\label{tab:wright}
+\small
+\begin{tabular}{lrccccccc}
+\toprule
+Technology & $N$ & $\hat b$ & $R^2_W$ & $\hat\gamma$ & $p_\gamma$ & $R^2_{\text{time}}$ & VIF & OOS ratio \\
+\midrule
+Solar PV module    & 50 & 0.387 & 0.979 & $-0.006$ & 0.069 & 0.949 & 65.6 & 1.93 \\
+Onshore wind       & 41 & 0.194 & 0.822 & $-0.022$ & 0.000 & 0.945 & 14.7 & 0.55 \\
+Offshore wind      & 25 & 0.124 & 0.513 & $-0.046$ & 0.000 & 0.584 & 46.3 & 1.08 \\
+Solar PV (utility) & 15 & 0.665 & 0.987 & $\phantom{-}0.029$ & 0.190 & 0.973 & 76.7 & --- \\
+CSP                & 15 & 0.759 & 0.690 & $-0.848$ & 0.000 & 0.906 & \phantom{0}4.4 & --- \\
+Geothermal         & 17 & 0.060 & 0.004 & $-3.006$ & 0.003 & 0.006 & 134.2 & --- \\
+Bioenergy          & 15 & 0.194 & 0.177 & $\phantom{-}0.284$ & 0.541 & 0.147 & 85.2 & --- \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} $\hat\gamma$ is the coefficient on squared centred
+$\ln Q$; Proposition~1 predicts $\gamma>0$. $p$-values use Newey--West
+standard errors with $4(N/100)^{2/9}$ lags; given residual autocorrelation of
+0.83--0.95 they should be read as indicative. VIF $=1/(1-\rho^2_{\ln Q,t})$.
+OOS ratio is ten-year-ahead RMSE of a time trend divided by that of Wright's
+law (expanding windows, minimum 15 observations); one-year ratios are 1.58,
+0.56 and 0.94 for the three long series. Files:
+\texttt{t1\_wright\_curvature.csv}, \texttt{t6\_horserace\_*.csv}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig1_experience_curve.pdf}
+\caption{The solar photovoltaic experience curve, 1975--2024. (a) Module price
+against cumulative capacity, log scales, with the fitted Wright's law. (b)
+Residuals against calendar time; the long swings reflect residual
+autocorrelation of 0.90}
+\label{fig:curve}
+\end{figure}
+
+\subsection{Structural models and out-of-sample validation}
+
+Table~\ref{tab:struct} reports the two-component model
+$\ln c=\ln[a_1Q^{-b_1}+a_2Q^{-b_2}]$ and an explicit floor model
+$c=\phi+(c_0-\phi)Q^{-\beta}$, both by nonlinear least squares in logs. In
+every case the fast component's weight is driven to zero, so its elasticity
+$b_1$ is not identified: different starting values and platforms return
+different $b_1$ with the same fit. This is the Davies problem that motivates
+size adjustment in the main text. The estimated floor is zero in every case,
+and the Bayesian information criterion prefers Wright's law throughout.
+Out of sample (Table~\ref{tab:backtest}), the saturating models are worse for
+solar modules at every horizon and indistinguishable for wind.
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{Structural estimates}
+\label{tab:struct}
+\small
+\begin{tabular}{lrcccccc}
+\toprule
+& & \multicolumn{2}{c}{Two-component} & & \multicolumn{3}{c}{BIC} \\
+\cmidrule(lr){3-4}\cmidrule(lr){6-8}
+Technology & $N$ & $\hat b_1$ & $\hat b_2$ & $\hat\phi$ & Wright & 2-comp. & Floor \\
+\midrule
+Solar PV module & 50 & n.i. & 0.386 & 0 & $-138.1$ & $-130.5$ & $-134.2$ \\
+Onshore wind    & 41 & n.i. & 0.176--0.194 & 0 & $-97.2$ & $-89.8$ & $-93.5$ \\
+Offshore wind   & 25 & n.i. & 0.124 & 0 & $-63.1$ & $-56.7$ & $-59.9$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} n.i.: not identified (the fast component's weight is
+estimated at zero). Lower BIC is preferred. File: \texttt{t3\_structural.csv}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{Out-of-sample forecast accuracy (RMSE, log points)}
+\label{tab:backtest}
+\small
+\begin{tabular}{llrccc}
+\toprule
+Technology & Horizon & $N$ & Wright & Two-comp. & Floor \\
+\midrule
+Solar PV module & 1 yr  & 34 & 0.289 & 0.305 & 0.314 \\
+                & 5 yr  & 31 & 0.402 & 0.588 & 0.644 \\
+                & 10 yr & 26 & 0.492 & 0.862 & 1.117 \\
+Onshore wind    & 1 yr  & 25 & 0.346 & 0.347 & 0.346 \\
+                & 10 yr & 17 & 0.619 & 0.623 & 0.621 \\
+Offshore wind   & 1 yr  &  9 & 0.390 & 0.381 & 0.381 \\
+                & 5 yr  &  6 & 0.690 & 0.663 & 0.663 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} Expanding windows, minimum 15 training observations.
+Paired tests of equal squared error (two-component vs Wright, HAC) never
+reject at 5\%. File: \texttt{t4\_backtest.csv}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Rolling elasticities: window length and inference}
+
+Table~\ref{tab:b1} compares naive Newey--West $t$-statistics for the trend in
+rolling elasticities with parametric-bootstrap $p$-values under a
+constant-elasticity null with AR(1) errors. Overlapping windows inflate the
+naive statistics by an order of magnitude. Under the bootstrap the rise is
+significant at 5\% for offshore wind at every window length and for onshore
+wind at 10 and 15 years, and borderline (0.05--0.16) for solar modules.
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{Trend in rolling learning elasticities, naive and bootstrap inference}
+\label{tab:b1}
+\small
+\begin{tabular}{llcccc}
+\toprule
+Technology & Window & Slope & Naive NW $t$ & $p$, AR(1) bootstrap & $p$, iid bootstrap \\
+\midrule
+Solar PV module & 10 & 0.021 & \phantom{0}2.23 & 0.097 & 0.000 \\
+                & 15 & 0.026 & \phantom{0}2.58 & 0.051 & 0.000 \\
+                & 20 & 0.021 & \phantom{0}2.36 & 0.160 & 0.001 \\
+Onshore wind    & 10 & 0.099 & \phantom{0}3.07 & 0.001 & 0.000 \\
+                & 15 & 0.077 & \phantom{0}3.30 & 0.012 & 0.000 \\
+                & 20 & 0.060 & \phantom{0}4.34 & 0.055 & 0.001 \\
+Offshore wind   & 10 & 0.148 & \phantom{0}8.35 & 0.016 & 0.000 \\
+                & 15 & 0.155 & 17.62 & 0.011 & 0.000 \\
+                & 20 & 0.124 & 33.67 & 0.013 & 0.001 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} Slope of the rolling Wright elasticity on mean log
+experience. Bootstrap: 2{,}000 draws from the full-sample Wright fit plus
+AR(1) (or iid) errors calibrated to its residuals, two-sided. Files:
+\texttt{b1\_window\_length.csv}, \texttt{i2\_rolling\_bootstrap.csv}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{fig2_rolling_learning.pdf}
+\caption{Rolling fifteen-year learning elasticities with 95\% Newey--West
+bands (which understate uncertainty; see Table~\ref{tab:b1})}
+\label{fig:rolling}
+\end{figure}
+
+\subsection{Curvature controlling for calendar time}
+
+Adding a linear time trend to the curvature regression changes the sign of
+$\hat\gamma$ for onshore wind (from $-0.022$, $p<0.001$, to $+0.014$,
+$p=0.134$) and for bioenergy. With $\rho(\ln Q,t)$ between 0.965 and 0.996 the
+specification asks the data to separate three nearly collinear functions of
+one trend, so the curvature evidence in either direction is weak
+(Table~\ref{tab:b2}).
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{Curvature with and without a time trend}
+\label{tab:b2}
+\small
+\begin{tabular}{lrcccc}
+\toprule
+& & \multicolumn{2}{c}{No time control} & \multicolumn{2}{c}{With time trend} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Technology & $N$ & $\hat\gamma$ & $p$ & $\hat\gamma$ & $p$ \\
+\midrule
+Solar PV module    & 50 & $-0.006$ & 0.069 & $-0.006$ & 0.013 \\
+Onshore wind       & 41 & $-0.022$ & 0.000 & $\phantom{-}0.014$ & 0.134 \\
+Offshore wind      & 25 & $-0.046$ & 0.000 & $-0.090$ & 0.000 \\
+Solar PV (utility) & 15 & $\phantom{-}0.029$ & 0.190 & $\phantom{-}0.116$ & 0.000 \\
+CSP                & 15 & $-0.848$ & 0.000 & $-0.174$ & 0.473 \\
+Geothermal         & 17 & $-3.006$ & 0.003 & $-2.748$ & 0.013 \\
+Bioenergy          & 15 & $\phantom{-}0.284$ & 0.541 & $-0.970$ & 0.068 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} Newey--West standard errors. File:
+\texttt{b2\_curvature\_trend.csv}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Sub-sample stability, influence and spurious regression}
+
+Splitting at 2010, the Wright elasticity moves from 0.336 to 0.570 for solar
+modules, 0.125 to 0.812 for onshore wind and $-0.062$ to 0.340 for offshore
+wind. A HAC Wald test of equal intercept and slope rejects for all three
+($F=18$--$432$, $p<0.001$, with 3 or 8 Newey--West lags; file
+\texttt{i6\_chow\_hac.csv}), so the instability does not depend on the
+classical Chow test's independence assumption. Leave-one-out estimates move
+the elasticity by at most 0.003 (solar), 0.007 (onshore) and 0.014
+(offshore), and dropping 2008--2012 moves it by less than 0.01
+(\texttt{b4\_influence.csv}).
+
+Log cost and log deployment are individually indistinguishable from unit-root
+processes for the three long series (Table~\ref{tab:b5}). The Durbin--Watson
+statistics of 0.10--0.31 and Engle--Granger $p$-values of 0.155 (onshore) and
+0.055 (solar) mean that the standard experience-curve regression cannot be
+distinguished from a spurious regression between trending series
+\citep{granger1974}. Unit-root tests have low power at these sample sizes,
+and $I(1)$ costs are what a genuine learning process driven by $I(1)$
+deployment would produce, so this is consistent with, rather than evidence
+against, learning. It is the same identification problem viewed from a
+different angle.
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{Unit-root, cointegration and serial-correlation diagnostics}
+\label{tab:b5}
+\small
+\begin{tabular}{lrcccccc}
+\toprule
+& & \multicolumn{2}{c}{ADF $p$, levels} & \multicolumn{2}{c}{ADF $p$, differences} & EG & \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Technology & $N$ & $\ln c$ & $\ln Q$ & $\Delta\ln c$ & $\Delta\ln Q$ & resid.\ $p$ & DW \\
+\midrule
+Solar PV module & 50 & 0.640 & 0.013 & 0.001 & 0.097 & 0.055 & 0.22 \\
+Onshore wind    & 41 & 0.941 & 1.000 & 0.000 & 0.925 & 0.155 & 0.10 \\
+Offshore wind   & 25 & 0.797 & 0.905 & 0.000 & 0.004 & 0.000 & 0.31 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} ADF with constant and trend in levels, constant in
+differences. EG: ADF on the Wright residual (standard ADF $p$-values, which
+are too liberal for residuals; Engle--Granger critical values would make
+non-rejection more likely). File: \texttt{b5\_spurious.csv}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+%=============================================================================
+\section{Simulation and projection}
+\label{app:sim}
+%=============================================================================
+
+\subsection{Power under independent errors: three tests}
+
+Table~\ref{tab:powerold} reports nominal rejection rates for the three tests
+used in the experience-curve literature, under independent errors and full
+multi-start estimation in every replication. The main-text Table~2 adds AR(1)
+errors and size adjustment. Under independent errors the tests are
+under-sized (0.005--0.038), so their nominal power understates size-adjusted
+power; under AR(1) errors they are heavily over-sized (main text). Table~\ref{tab:c1}
+varies the noise level. For onshore wind, halving the noise raises power
+against a quarter-cost floor only to 0.05: the obstacle is the narrow range of
+experience, not measurement error.
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{Nominal power of three tests, independent errors}
+\label{tab:powerold}
+\small
+\begin{tabular}{lcccccc}
+\toprule
+& \multicolumn{3}{c}{Solar PV module ($N=50$)} & \multicolumn{3}{c}{Onshore wind ($N=41$)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Floor (\% terminal cost) & $F$ & BIC & Curvature & $F$ & BIC & Curvature \\
+\midrule
+0 (size) & 0.008 & 0.005 & 0.028 & 0.022 & 0.015 & 0.038 \\
+25\%     & 0.118 & 0.080 & 0.192 & 0.030 & 0.025 & 0.070 \\
+50\%     & 0.632 & 0.540 & 0.712 & 0.052 & 0.045 & 0.108 \\
+75\%     & 0.998 & 0.995 & 1.000 & 0.092 & 0.070 & 0.162 \\
+90\%     & 1.000 & 1.000 & 1.000 & 0.060 & 0.042 & 0.135 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} 400 replications per cell, 5\% level (BIC: frequency the
+two-component model is preferred). Onshore wind power is non-monotone in the
+floor because a nearly flat path is fitted about as well by Wright's law with
+a small elasticity. File: \texttt{t8\_power.csv}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{Power under alternative noise levels and further deployment}
+\label{tab:c1}
+\small
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{Solar PV module} & \multicolumn{2}{c}{Onshore wind} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Residual noise & Floor 25\% & Floor 50\% & Floor 25\% & Floor 50\% \\
+\midrule
+$0.5\times$ observed & 0.495 & 1.000 & 0.050 & 0.185 \\
+$1.0\times$ observed & 0.150 & 0.635 & 0.025 & 0.065 \\
+$2.0\times$ observed & 0.065 & 0.155 & 0.040 & 0.045 \\
+\midrule
+Further doublings (floor 50\%) & \multicolumn{2}{c}{Power (extra years)} & \multicolumn{2}{c}{Power (extra years)} \\
+0  & \multicolumn{2}{c}{0.604 (0)}  & \multicolumn{2}{c}{0.060 (0)} \\
+3  & \multicolumn{2}{c}{0.800 (9)}  & \multicolumn{2}{c}{0.116 (19)} \\
+6  & \multicolumn{2}{c}{0.864 (18)} & \multicolumn{2}{c}{0.200 (38)} \\
+12 & \multicolumn{2}{c}{0.960 (36)} & \multicolumn{2}{c}{0.504 (76)} \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} Nominal $F$-test, independent errors; 200 (noise) and 250
+(horizon) replications per cell. Extra years convert doublings at each
+technology's 2014--2024 log deployment growth. Files:
+\texttt{c1\_power\_noise.csv}, \texttt{t9\_detection\_horizon.csv}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\subsection{Identified sets and projections}
+
+Table~\ref{tab:proj} reports projections to 2050 under the extremes of the
+independent-errors identified set, anchored at observed 2024 costs, with
+deployment growth extrapolated from 2014--2024 and decaying at 3\% a year.
+Table~\ref{tab:idset} compares the upper bounds of the identified set under
+independent and AR(1) errors. Under AR(1) errors the profile likelihood is
+maximised at autocorrelation 0.89 (solar), 0.99 (onshore) and 0.84 (offshore).
+Near-unit-root residuals for onshore wind mean the floor is essentially
+unrestricted.
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{Projected costs and plateau dates, independent-errors identified set}
+\label{tab:proj}
+\small
+\begin{tabular}{llcccc}
+\toprule
+Technology & Bound & Floor $\phi$ & 2024 & 2050 (\% of 2024) & Plateau year \\
+\midrule
+Solar PV module (USD/W) & no floor & 0 & 0.258 & 0.051 (20\%) & after 2060 \\
+                        & highest floor & 0.035 & 0.258 & 0.078 (30\%) & after 2060 \\
+Onshore wind (USD/kWh)  & no floor & 0 & 0.034 & 0.023 (68\%) & 2050 \\
+                        & highest floor & 0.013 & 0.034 & 0.027 (79\%) & 2035 \\
+Offshore wind (USD/kWh) & no floor & 0 & 0.079 & 0.047 (59\%) & 2060 \\
+                        & highest floor & 0.076 & 0.079 & 0.077 (98\%) & 2025 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} Plateau: first year the annual decline falls below 1\%.
+Plateau dates are sensitive to that threshold (onshore wind, no floor: 2027 at
+2\%, 2073 at 0.5\%), but the ordering across technologies and bounds is not.
+The 2050 band widens with faster assumed deployment: for offshore wind it is
+50 percentage points with no decay and 30 with 6\% decay. Files:
+\texttt{t14\_plateau\_projection.csv}, \texttt{c2\_plateau\_threshold.csv},
+\texttt{c3\_decay.csv}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{Upper bound of the identified set for the cost floor}
+\label{tab:idset}
+\small
+\begin{tabular}{lccc}
+\toprule
+& \multicolumn{3}{c}{Highest floor not rejected at 5\% (\% of 2024 cost)} \\
+\cmidrule(lr){2-4}
+Error model and test & Solar PV module & Onshore wind & Offshore wind \\
+\midrule
+Independent, $F$-test (main text) & 13 & 38 & 96 \\
+Independent, profile LR           & 13 & 35 & 86 \\
+AR(1), exact profile LR           & 51 & 97$^{\dagger}$ & 96$^{\dagger}$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} $^{\dagger}$Edge of the admissible grid (99.5\% of the
+lowest cost observed in the sample, which for both wind technologies is below
+the 2024 cost): no floor below the lowest observed cost is rejected. Files:
+\texttt{floor\_identified\_sets.csv},
+\texttt{i5\_identified\_set\_ar1.csv}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{fig7_plateau.pdf}
+\caption{Observed costs and projected paths to 2060 under the extremes of the
+independent-errors identified set}
+\label{fig:proj}
+\end{figure}
+
+\subsection{The solar decomposition}
+
+The levelised cost is split as $L=M\cdot\mathrm{CRF}/Y+L_{\text{residual}}$,
+with $M$ the module price, $\mathrm{CRF}$ the capital recovery factor and $Y$
+annual yield. Over 2010--2024 the module experience elasticity is 0.570 and
+the residual's 0.718 at IRENA-style assumptions (7.5\% real WACC, 25 years,
+16.5\% capacity factor). Across a grid of 5--10\% WACC and 14--19\% capacity
+factor the module share of 2024 LCOE ranges from 26\% to 54\%, but the
+residual elasticity (0.695--0.766) exceeds the module elasticity in all nine
+cells (\texttt{c4\_solar\_calibration.csv}).
+
+%=============================================================================
+\section{Corroborating evidence}
+\label{app:corr}
+%=============================================================================
+
+\paragraph{National learning rates.} Estimating Wright's law separately for
+33 countries with at least ten years of national onshore wind LCOE and
+capacity gives elasticities from 0.07 (Portugal) to 1.33 (Denmark), median
+0.22, interquartile range $[0.15,0.38]$ (\texttt{d1\_national\_learning.csv}).
+If national costs track a global frontier while national deployment follows
+domestic policy, a national ``elasticity'' is a ratio of unrelated trends and
+should be dispersed, as it is. National costs revert to global costs within
+five to seven years \citep{baumgartner2026}.
+
+\paragraph{Batteries.} No public series of cumulative cell production
+exists, so Wright's law cannot be estimated. Cell prices fell 118-fold from
+USD~9{,}210/kWh (1991) to USD~78/kWh (2024), 13.3\% a year. Rolling
+fifteen-year decline rates run 16.4\% (earliest), 8.7\% (minimum, centred
+2009) and 13.9\% (latest), with no monotone slowdown
+(\texttt{d2\_battery*.csv}).
+
+%=============================================================================
+\section{Materials versus systems}
+\label{app:matsys}
+%=============================================================================
+
+Seven topics are classified as materials, nine as systems, and five (wind
+R\&D, solar thermal, geothermal, electric vehicles, general renewables) are
+left unclassified. Table~\ref{tab:f2} reports within-topic trend models with
+topic and year fixed effects, materials as the base group, with and without
+the mechanically AI-classified topic. The direction is consistent in the
+Poisson and works-weighted specifications, but the unweighted specification
+reverses sign without significance, and the post-2012 difference-in-differences
+is imprecise. The materials share of AI-flagged clean work was 20\% in 1996,
+11\% in 2012 and 33\% in 2024. The event study (main text Fig.~5b) is
+significantly negative in 2020 ($-0.84$, s.e.\ 0.35) and 2024 ($-1.08$, s.e.\
+0.48).
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{Differential trends in AI intensity, materials as base}
+\label{tab:f2}
+\small
+\begin{tabular}{llcccc}
+\toprule
+& & \multicolumn{2}{c}{All topics} & \multicolumn{2}{c}{Excl.\ T11276} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Specification & Term & Coef. & $p$ & Coef. & $p$ \\
+\midrule
+Poisson, offset, topic+year FE & Systems $\times$ trend & $-0.062$ & 0.000 & $-0.058$ & 0.000 \\
+                               & Fossil $\times$ trend  & $-0.061$ & 0.001 & $-0.055$ & 0.001 \\
+WLS log-odds, topic+year FE    & Systems $\times$ trend & $-0.027$ & 0.035 & $-0.031$ & 0.021 \\
+                               & Fossil $\times$ trend  & $-0.031$ & 0.016 & $-0.030$ & 0.021 \\
+OLS log-odds, unweighted       & Systems $\times$ trend & $\phantom{-}0.036$ & 0.138 & $\phantom{-}0.029$ & 0.230 \\
+                               & Fossil $\times$ trend  & $\phantom{-}0.026$ & 0.232 & $\phantom{-}0.026$ & 0.233 \\
+WLS log-odds, post-2012 DiD    & Systems $\times$ post  & $\phantom{-}0.264$ & 0.230 & $\phantom{-}0.218$ & 0.340 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} Topic-years 1996--2024; standard errors clustered by topic.
+File: \texttt{e2\_group\_trends.csv}; per-topic shares in
+\texttt{e5\_topics.csv}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+%=============================================================================
+\section{The country panel}
+\label{app:panel}
+%=============================================================================
+
+We estimate $\Delta y_{it}=\delta_i+\delta_t+\theta A_{i,t-\ell}+
+\mathbf{x}_{i,t-1}'\boldsymbol\lambda+u_{it}$ with country-clustered standard
+errors, where $A$ is the AI share of a country's (country-attributed)
+clean-energy research, $\mathbf{x}$ contains lagged log GDP (PPP) and lagged
+log research volume, and $\ell\in\{1,3\}$. The instrument interacts a country's
+1996--2005 share of world clean-energy research with the log global AI
+compute frontier \citep{goldsmithpinkham2020}. Of ten fixed-effects
+coefficients two reach 5\%, with opposite signs (solar capacity growth
+negative, wind capacity growth positive, both at $\ell=3$). Every first-stage
+$F$ lies between 0.43 and 4.57, far below weak-instrument thresholds
+\citep{stock2005}. We regard the exercise as uninformative
+(\texttt{t11\_panel\_ols.csv}, \texttt{t11\_panel\_iv.csv}).
+
+%=============================================================================
+\section{Policy calculations}
+\label{app:policy}
+%=============================================================================
+
+Table~\ref{tab:carbon} translates the remaining gap between global average
+clean LCOEs and the two fossil benchmarks into carbon prices, at 820 (coal)
+and 490 (gas) gCO$_2$/kWh. Against the cheap-gas stress test only the gas
+intensity is relevant.
+
+\begin{table}[h]
+\centering
+\begin{threeparttable}
+\caption{Carbon price required to close the clean--fossil gap (USD/tCO$_2$)}
+\label{tab:carbon}
+\small
+\begin{tabular}{llccc}
+\toprule
+& & \multicolumn{2}{c}{vs IRENA weighted average} & vs cheap gas \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-5}
+Technology (latest LCOE) & Integration & coal & gas & gas \\
+\midrule
+Solar PV (0.043)      & none & 0 & 0 & 0 \\
+                      & 1c   & 0 & 0 & 15.6 \\
+                      & 4c   & 0 & 0 & 76.8 \\
+Onshore wind (0.034)  & none & 0 & 0 & 0 \\
+                      & 1c   & 0 & 0 & 0 \\
+                      & 4c   & 0 & 0 & 59.1 \\
+Offshore wind (0.079) & none & 0 & 0 & 69.6 \\
+                      & 1c   & 0 & 0 & 90.0 \\
+                      & 4c   & 23.3 & 39.0 & 151.3 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes.} LCOEs in USD/kWh, IRENA global averages via Our World in
+Data. File: \texttt{t16\_carbon\_price.csv}. The full crossover and finance
+grids are in \texttt{t15\_crossover.csv} and \texttt{t15b\_finance.csv}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\paragraph{AI electricity.} Data-centre demand of 415~TWh in 2024 and 945~TWh
+in 2030 \citep{iea2025ai} at 471~gCO$_2$/kWh gives 0.195 and 0.445~GtCO$_2$
+(1.3\% and 3.1\% of 2024 world electricity demand). Offsetting the 2030 debit
+requires 543~TWh of displaced coal or 909~TWh of gas, 4.3\% and 7.2\% of
+2024 low-carbon generation (\texttt{t13\_ai\_energy.csv}). Earlier estimates
+overstated data-centre growth \citep{masanet2020}, while generative AI may
+mark a break \citep{devries2023}.
+
+\bibliography{references}
+
+\end{document}

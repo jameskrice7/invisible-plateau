@@ -1,8 +1,8 @@
 """
 config.py -- shared configuration for the replication package.
 
-Paper: "The Terminal Cost of Clean Energy: Artificial Intelligence, Saturating
-        Learning Curves, and the Plateau of the Green Transition"
+Paper: "The Invisible Plateau: Clean-Energy Cost Expectations, Artificial
+        Intelligence and the Foundations of International Climate Cooperation"
 
 All paths are resolved relative to the package root so the folder can be moved
 or copied to any machine without editing code.

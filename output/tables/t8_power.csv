@@ -1,11 +1,11 @@
 technology,label,n_obs,floor_frac,n_sim,power_LR,power_BIC,power_curvature
-solar_module,Solar PV module,50,0.0,400,0.02,0.01,0.0225
-solar_module,Solar PV module,50,0.25,400,0.16,0.1125,0.21
-solar_module,Solar PV module,50,0.5,400,0.655,0.565,0.7375
-solar_module,Solar PV module,50,0.75,400,1.0,0.99,1.0
+solar_module,Solar PV module,50,0.0,400,0.0075,0.005,0.0275
+solar_module,Solar PV module,50,0.25,400,0.1175,0.08,0.1925
+solar_module,Solar PV module,50,0.5,400,0.6325,0.54,0.7125
+solar_module,Solar PV module,50,0.75,400,0.9975,0.995,1.0
 solar_module,Solar PV module,50,0.9,400,1.0,1.0,1.0
-onshore_wind,Onshore wind,41,0.0,400,0.0175,0.0175,0.0175
-onshore_wind,Onshore wind,41,0.25,400,0.0175,0.0175,0.0425
-onshore_wind,Onshore wind,41,0.5,400,0.065,0.04,0.0925
-onshore_wind,Onshore wind,41,0.75,400,0.095,0.075,0.16
-onshore_wind,Onshore wind,41,0.9,400,0.0475,0.0375,0.1225
+onshore_wind,Onshore wind,41,0.0,400,0.0225,0.015,0.0375
+onshore_wind,Onshore wind,41,0.25,400,0.03,0.025,0.07
+onshore_wind,Onshore wind,41,0.5,400,0.0525,0.045,0.1075
+onshore_wind,Onshore wind,41,0.75,400,0.0925,0.07,0.1625
+onshore_wind,Onshore wind,41,0.9,400,0.06,0.0425,0.135

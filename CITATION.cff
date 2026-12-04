@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this replication package, please cite the paper below."
-title: "The Invisible Plateau: Experience Curves, Artificial Intelligence, and the Terminal Cost of the Green Transition — replication package"
+title: "The Invisible Plateau: Clean-Energy Cost Expectations, Artificial Intelligence and the Foundations of International Climate Cooperation — replication package"
 abstract: >-
   Replication package for "The Invisible Plateau". Contains all code, raw and
   derived data, figures, tables and the manuscript. The paper asks whether the
@@ -15,7 +15,7 @@ authors:
     affiliation: University of Essex
 repository-code: "https://github.com/jameskrice7/invisible-plateau"
 license: MIT
-date-released: 2026-09-01
+date-released: 2026-12-04
 keywords:
   - experience curves
   - learning by doing
@@ -23,15 +23,16 @@ keywords:
   - artificial intelligence
   - climate policy
   - partial identification
-  - energy economics
+  - international environmental agreements
+  - climate finance
 preferred-citation:
   type: manuscript
-  title: "The Invisible Plateau: Experience Curves, Artificial Intelligence, and the Terminal Cost of the Green Transition"
+  title: "The Invisible Plateau: Clean-Energy Cost Expectations, Artificial Intelligence and the Foundations of International Climate Cooperation"
   authors:
     - family-names: Rice
       given-names: James
       email: ricejames0@gmail.com
       affiliation: University of Essex
   year: 2026
-  month: 9
+  month: 12
   url: "https://github.com/jameskrice7/invisible-plateau"
