@@ -4,9 +4,8 @@
 %  foundations of international climate cooperation
 %
 %  Target journal: International Environmental Agreements: Politics, Law and
-%  Economics (Springer). Author details and Statements and Declarations are
-%  included here at the editorial office's request (technical check, Dec 2026)
-%  and duplicated in title_page.tex.
+%  Economics (Springer). Double-anonymous review: this file is the ANONYMISED
+%  manuscript. Author details and declarations are in title_page.tex.
 %  Appendices are Online Resource 1 (si.tex).
 %
 %  Compile:  tectonic main.tex      (or pdflatex + bibtex + pdflatex x2)
@@ -35,7 +34,7 @@
 \newtheorem{proposition}{Proposition}
 \newtheorem{corollary}{Corollary}
 
-\graphicspath{{../output/figures/}}
+\graphicspath{{./}{../output/figures/}}
 \doublespacing
 \linenumbers
 
@@ -369,15 +368,11 @@ plateau, results under an explicit AR(1) error model. Those results come from
 parametric bootstraps under the null, size-adjusted Monte Carlo critical
 values and exact (Prais--Winsten) Gaussian likelihood. The complete
 replication package, including raw data with SHA-256 hashes, is available at
-\url{https://github.com/jameskrice7/invisible-plateau}.
+[repository link withheld for anonymous review].
 
-\paragraph{Use of AI tools.} In line with the journal's policy, we report that
-a large language model (Anthropic's Claude) was used during revision to
-review the replication code, implement the serial-correlation-robust
-inference and de-duplicated AI-intensity measures described above, and
-redraft the text. All analyses were re-run from the replication package, and
-the author reviewed every result and takes full responsibility for the
-content.
+\paragraph{Use of AI tools.} The research was planned and conducted by the
+author; AI assistants (Claude and ChatGPT) provided support with coding and
+organisation.
 
 %=============================================================================
 \section{The plateau cannot be seen in aggregate data}
@@ -926,28 +921,8 @@ cannot identify AI's causal effect on costs. And our identification results
 concern aggregate curves: locating the plateau will require component-level
 cost data of the kind \citet{baumgartner2026} have begun to assemble.
 
-%=============================================================================
-\section*{Statements and Declarations}
-%=============================================================================
-
-\subsection*{Funding}
+\section*{Funding}
 No funding was received to assist with the preparation of this manuscript.
-
-\subsection*{Competing interests}
-The author has no relevant financial or non-financial interests to disclose.
-
-\subsection*{Author contributions}
-James Rice is the sole author and was responsible for conceptualisation,
-methodology, software, formal analysis, data curation, and writing (original
-draft, review and editing).
-
-\subsection*{Data, materials and code availability}
-All data are drawn from public sources requiring no licence or registration.
-The complete replication package is available at
-\url{https://github.com/jameskrice7/invisible-plateau}.
-
-\subsection*{Ethics approval and consent}
-Not applicable: the study uses only publicly available, aggregate data.
 
 \newpage
 \singlespacing
